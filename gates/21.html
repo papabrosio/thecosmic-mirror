@@ -8,7 +8,55 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../css/global.css">
+    <!-- Tailwind CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            cosmic: {
+              midnight: '#0a0a2e',
+              deep: '#12123e',
+              nebula: '#1a1050',
+              violet: '#2d1b69',
+              amethyst: '#4a1e8a',
+              glow: '#7c3aed',
+              gold: '#d4a843',
+              goldlight: '#f0d78c',
+              stardust: '#e8e0f0',
+              mist: '#c4b5fd',
+            }
+          },
+          fontFamily: {
+            display: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+            body: ['Inter', 'system-ui', 'sans-serif'],
+          },
+          animation: {
+            'float': 'float 6s ease-in-out infinite',
+            'glow': 'glow 3s ease-in-out infinite alternate',
+            'twinkle': 'twinkle 4s ease-in-out infinite',
+          },
+          keyframes: {
+            float: {
+              '0%, 100%': { transform: 'translateY(0px)' },
+              '50%': { transform: 'translateY(-20px)' },
+            },
+            glow: {
+              '0%': { boxShadow: '0 0 20px rgba(212,168,67,0.3)' },
+              '100%': { boxShadow: '0 0 40px rgba(212,168,67,0.6)' },
+            },
+            twinkle: {
+              '0%, 100%': { opacity: '0.3' },
+              '50%': { opacity: '1' },
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+<link rel="stylesheet" href="../css/global.css">
 </head>
 <body class="bg-cosmic-midnight text-cosmic-stardust font-body antialiased relative">
   <div class="fixed inset-0 bg-gradient-to-b from-slate-950/30 via-transparent to-slate-950/20 pointer-events-none z-0" aria-hidden="true"></div>
@@ -41,7 +89,7 @@
       <p class="text-cosmic-gold uppercase tracking-[0.3em] text-sm mb-6 font-medium">Hexagram 21</p>
       <h1 class="font-display text-5xl md:text-7xl font-bold text-white mb-6">Gate 21</h1>
       <p class="text-xl text-cosmic-mist max-w-3xl mx-auto leading-relaxed">
-        Control: 21th hexagram of the I’Ching, expressed through Human Design as the entry point for this archetypal energy into the BodyGraph.
+        Control: 21st hexagram of the I’Ching, expressed through Human Design as the entry point for this archetypal energy into the BodyGraph.
       </p>
       <p class="text-cosmic-mist/80 text-sm mt-3">Reference: <a href="https://jovianarchive.com/pages/gates-and-hexagrams-in-human-design" target="_blank" rel="noopener noreferrer" class="text-cosmic-gold underline underline-offset-2">Jovian Archive — Gates & Hexagrams</a></p>
       <p class="text-xl text-cosmic-mist max-w-3xl mx-auto leading-relaxed">
@@ -55,51 +103,65 @@
     <div class="max-w-4xl mx-auto px-6 space-y-10">
       <div class="glass-card rounded-2xl p-8 border border-white/10">
         <h2 class="font-display text-2xl md:text-3xl text-white font-medium mb-4">Gate 21 — Control</h2>
-        <p class="text-slate-300 leading-relaxed">Control enters your BodyGraph as a doorway to a specific state of consciousness. Like all gates, its power depends on whether it is defined in your chart, whether its channel is complete, and whether you are living from Strategy and Authority rather than conditioning.</p>
+        <p class="text-slate-300 leading-relaxed">Gate 21 is the will to control your own territory — your resources, your time, your people, your patch. It lives in the Heart, the center of willpower and ego, and it completes the Channel of the Money Line (21–45) with the Throat: the hunter's control on one end, the voice that gathers the tribe on the other. In the I Ching this is Biting Through, the decisive action that cuts through an obstacle. This gate does not ask permission to manage what is its own. It simply does it.</p>
+        <p class="text-slate-300 leading-relaxed mt-4">Day to day, Gate 21 shows up as a strong instinct for what is yours to run. You might be the person who manages the household budget, the team, the project, the family schedule — and you do it well, because control for you is not about domination. It is about making sure things work. The trouble starts when control becomes the only way you feel safe, when you grip the reins so tightly that nobody else can contribute, or when you try to control territory that was never yours. The gift is management with a light hand: clear, decisive, and willing to let others carry their part.</p>
       </div>
+
+      <div class="glass-card rounded-2xl p-8 border border-white/10">
+        <figure class="text-center">
+<svg viewBox="0 0 400 500" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="BodyGraph diagram with Gate 21 (Control) highlighted in gold in the Heart Center, on the blank reference chart" style="width:100%;max-width:360px;height:auto;display:block;margin:0 auto;"><g opacity="0.5"><ellipse cx="200" cy="255" rx="185" ry="235" fill="none" stroke="#d4a843" stroke-width="1" opacity="0.10"/><ellipse cx="200" cy="255" rx="155" ry="205" fill="none" stroke="#d4a843" stroke-width="1" opacity="0.08"/><path d="M200,30 C226,30 242,52 242,76 C242,94 236,106 226,114 L222,128 C240,138 258,156 268,178 L282,206 L118,206 L132,178 C142,156 160,138 178,128 L174,114 C164,106 158,94 158,76 C158,52 174,30 200,30 Z" fill="#2d1b69" opacity="0.28"/></g><line x1="192" y1="94" x2="192" y2="106" stroke="#6b5aa8" stroke-width="1.3" opacity="0.55"/><line x1="200" y1="94" x2="200" y2="106" stroke="#6b5aa8" stroke-width="1.3" opacity="0.55"/><line x1="208" y1="94" x2="208" y2="106" stroke="#6b5aa8" stroke-width="1.3" opacity="0.55"/><line x1="194" y1="176" x2="194" y2="188" stroke="#6b5aa8" stroke-width="1.3" opacity="0.55"/><line x1="206" y1="176" x2="206" y2="188" stroke="#6b5aa8" stroke-width="1.3" opacity="0.55"/><line x1="200" y1="176" x2="200" y2="188" stroke="#6b5aa8" stroke-width="1.3" opacity="0.55"/><line x1="182" y1="246" x2="190" y2="258" stroke="#6b5aa8" stroke-width="1.3" opacity="0.55"/><line x1="196" y1="246" x2="198" y2="258" stroke="#6b5aa8" stroke-width="1.3" opacity="0.55"/><line x1="204" y1="246" x2="202" y2="258" stroke="#6b5aa8" stroke-width="1.3" opacity="0.55"/><line x1="218" y1="246" x2="210" y2="258" stroke="#6b5aa8" stroke-width="1.3" opacity="0.55"/><line x1="164" y1="240" x2="146" y2="326" stroke="#6b5aa8" stroke-width="1.3" opacity="0.55"/><line x1="170" y1="242" x2="152" y2="328" stroke="#6b5aa8" stroke-width="1.3" opacity="0.55"/><line x1="236" y1="240" x2="254" y2="326" stroke="#6b5aa8" stroke-width="1.3" opacity="0.55"/><line x1="240" y1="242" x2="258" y2="328" stroke="#6b5aa8" stroke-width="1.3" opacity="0.55"/><line x1="212" y1="246" x2="208" y2="354" stroke="#6b5aa8" stroke-width="1.3" opacity="0.55"/><line x1="184" y1="338" x2="184" y2="354" stroke="#6b5aa8" stroke-width="1.3" opacity="0.55"/><line x1="194" y1="338" x2="194" y2="354" stroke="#6b5aa8" stroke-width="1.3" opacity="0.55"/><line x1="204" y1="338" x2="204" y2="354" stroke="#6b5aa8" stroke-width="1.3" opacity="0.55"/><line x1="212" y1="338" x2="212" y2="354" stroke="#6b5aa8" stroke-width="1.3" opacity="0.55"/><line x1="164" y1="302" x2="150" y2="326" stroke="#6b5aa8" stroke-width="1.3" opacity="0.55"/><line x1="238" y1="296" x2="254" y2="290" stroke="#6b5aa8" stroke-width="1.3" opacity="0.55"/><line x1="258" y1="272" x2="240" y2="244" stroke="#d4a843" stroke-width="3" stroke-linecap="round"/><line x1="254" y1="304" x2="150" y2="344" stroke="#6b5aa8" stroke-width="1.3" opacity="0.55"/><line x1="282" y1="296" x2="262" y2="326" stroke="#6b5aa8" stroke-width="1.3" opacity="0.55"/><line x1="176" y1="368" x2="152" y2="346" stroke="#6b5aa8" stroke-width="1.3" opacity="0.55"/><line x1="176" y1="388" x2="150" y2="360" stroke="#6b5aa8" stroke-width="1.3" opacity="0.55"/><line x1="224" y1="368" x2="250" y2="346" stroke="#6b5aa8" stroke-width="1.3" opacity="0.55"/><line x1="188" y1="406" x2="188" y2="422" stroke="#6b5aa8" stroke-width="1.3" opacity="0.55"/><line x1="200" y1="406" x2="200" y2="422" stroke="#6b5aa8" stroke-width="1.3" opacity="0.55"/><line x1="212" y1="406" x2="212" y2="422" stroke="#6b5aa8" stroke-width="1.3" opacity="0.55"/><line x1="122" y1="360" x2="182" y2="424" stroke="#6b5aa8" stroke-width="1.3" opacity="0.55"/><line x1="132" y1="368" x2="196" y2="422" stroke="#6b5aa8" stroke-width="1.3" opacity="0.55"/><line x1="142" y1="374" x2="208" y2="424" stroke="#6b5aa8" stroke-width="1.3" opacity="0.55"/><line x1="280" y1="360" x2="218" y2="424" stroke="#6b5aa8" stroke-width="1.3" opacity="0.55"/><line x1="270" y1="368" x2="206" y2="422" stroke="#6b5aa8" stroke-width="1.3" opacity="0.55"/><line x1="276" y1="362" x2="214" y2="424" stroke="#6b5aa8" stroke-width="1.3" opacity="0.55"/><polygon points="200,26 240,94 160,94" fill="rgba(232,224,240,0.04)" stroke="#8a7fc0" stroke-width="1.5" stroke-linejoin="round"/><polygon points="160,106 240,106 200,176" fill="rgba(232,224,240,0.04)" stroke="#8a7fc0" stroke-width="1.5" stroke-linejoin="round"/><polygon points="156,188 244,188 234,246 166,246" fill="rgba(232,224,240,0.04)" stroke="#8a7fc0" stroke-width="1.5" stroke-linejoin="round"/><polygon points="200,258 240,298 200,338 160,298" fill="rgba(232,224,240,0.04)" stroke="#8a7fc0" stroke-width="1.5" stroke-linejoin="round"/><polygon points="252,266 252,314 294,290" fill="#c65b5b" stroke="#c65b5b" stroke-width="2.5" stroke-linejoin="round"/><rect x="174" y="354" width="52" height="52" rx="4" fill="rgba(232,224,240,0.04)" stroke="#8a7fc0" stroke-width="1.5"/><polygon points="152,322 152,382 100,352" fill="rgba(232,224,240,0.04)" stroke="#8a7fc0" stroke-width="1.5" stroke-linejoin="round"/><polygon points="248,322 248,382 300,352" fill="rgba(232,224,240,0.04)" stroke="#8a7fc0" stroke-width="1.5" stroke-linejoin="round"/><rect x="174" y="422" width="52" height="52" rx="4" fill="rgba(232,224,240,0.04)" stroke="#8a7fc0" stroke-width="1.5"/><circle cx="262" cy="283" r="9" fill="none" stroke="#d4a843" stroke-width="1.8"/><text x="186" y="284" text-anchor="middle" font-family="Inter, sans-serif" font-size="8.5" fill="#c4b5fd" >1</text><text x="192" y="324" text-anchor="middle" font-family="Inter, sans-serif" font-size="8.5" fill="#c4b5fd" >2</text><text x="188" y="402" text-anchor="middle" font-family="Inter, sans-serif" font-size="8.5" fill="#c4b5fd" >3</text><text x="218" y="126" text-anchor="middle" font-family="Inter, sans-serif" font-size="8.5" fill="#c4b5fd" >4</text><text x="186" y="368" text-anchor="middle" font-family="Inter, sans-serif" font-size="8.5" fill="#c4b5fd" >5</text><text x="258" y="338" text-anchor="middle" font-family="Inter, sans-serif" font-size="8.5" fill="#c4b5fd" >6</text><text x="200" y="284" text-anchor="middle" font-family="Inter, sans-serif" font-size="8.5" fill="#c4b5fd" >7</text><text x="196" y="238" text-anchor="middle" font-family="Inter, sans-serif" font-size="8.5" fill="#c4b5fd" >8</text><text x="200" y="402" text-anchor="middle" font-family="Inter, sans-serif" font-size="8.5" fill="#c4b5fd" >9</text><text x="200" y="298" text-anchor="middle" font-family="Inter, sans-serif" font-size="8.5" fill="#c4b5fd" >10</text><text x="200" y="144" text-anchor="middle" font-family="Inter, sans-serif" font-size="8.5" fill="#c4b5fd" >11</text><text x="208" y="226" text-anchor="middle" font-family="Inter, sans-serif" font-size="8.5" fill="#c4b5fd" >12</text><text x="214" y="284" text-anchor="middle" font-family="Inter, sans-serif" font-size="8.5" fill="#c4b5fd" >13</text><text x="200" y="368" text-anchor="middle" font-family="Inter, sans-serif" font-size="8.5" fill="#c4b5fd" >14</text><text x="192" y="312" text-anchor="middle" font-family="Inter, sans-serif" font-size="8.5" fill="#c4b5fd" >15</text><text x="192" y="214" text-anchor="middle" font-family="Inter, sans-serif" font-size="8.5" fill="#c4b5fd" >16</text><text x="182" y="144" text-anchor="middle" font-family="Inter, sans-serif" font-size="8.5" fill="#c4b5fd" >17</text><text x="145" y="374" text-anchor="middle" font-family="Inter, sans-serif" font-size="8.5" fill="#c4b5fd" >18</text><text x="208" y="458" text-anchor="middle" font-family="Inter, sans-serif" font-size="8.5" fill="#c4b5fd" >19</text><text x="192" y="226" text-anchor="middle" font-family="Inter, sans-serif" font-size="8.5" fill="#c4b5fd" >20</text><text x="262" y="286" text-anchor="middle" font-family="Inter, sans-serif" font-size="8.5" fill="#ffffff" font-weight="600">21</text><text x="272" y="350" text-anchor="middle" font-family="Inter, sans-serif" font-size="8.5" fill="#c4b5fd" >22</text><text x="200" y="202" text-anchor="middle" font-family="Inter, sans-serif" font-size="8.5" fill="#c4b5fd" >23</text><text x="200" y="126" text-anchor="middle" font-family="Inter, sans-serif" font-size="8.5" fill="#c4b5fd" >24</text><text x="208" y="324" text-anchor="middle" font-family="Inter, sans-serif" font-size="8.5" fill="#c4b5fd" >25</text><text x="260" y="300" text-anchor="middle" font-family="Inter, sans-serif" font-size="8.5" fill="#ffffff" font-weight="600">26</text><text x="192" y="392" text-anchor="middle" font-family="Inter, sans-serif" font-size="8.5" fill="#c4b5fd" >27</text><text x="142" y="362" text-anchor="middle" font-family="Inter, sans-serif" font-size="8.5" fill="#c4b5fd" >28</text><text x="214" y="368" text-anchor="middle" font-family="Inter, sans-serif" font-size="8.5" fill="#c4b5fd" >29</text><text x="256" y="374" text-anchor="middle" font-family="Inter, sans-serif" font-size="8.5" fill="#c4b5fd" >30</text><text x="182" y="238" text-anchor="middle" font-family="Inter, sans-serif" font-size="8.5" fill="#c4b5fd" >31</text><text x="128" y="362" text-anchor="middle" font-family="Inter, sans-serif" font-size="8.5" fill="#c4b5fd" >32</text><text x="208" y="238" text-anchor="middle" font-family="Inter, sans-serif" font-size="8.5" fill="#c4b5fd" >33</text><text x="200" y="380" text-anchor="middle" font-family="Inter, sans-serif" font-size="8.5" fill="#c4b5fd" >34</text><text x="208" y="214" text-anchor="middle" font-family="Inter, sans-serif" font-size="8.5" fill="#c4b5fd" >35</text><text x="258" y="362" text-anchor="middle" font-family="Inter, sans-serif" font-size="8.5" fill="#c4b5fd" >36</text><text x="272" y="338" text-anchor="middle" font-family="Inter, sans-serif" font-size="8.5" fill="#c4b5fd" >37</text><text x="208" y="447" text-anchor="middle" font-family="Inter, sans-serif" font-size="8.5" fill="#c4b5fd" >38</text><text x="192" y="469" text-anchor="middle" font-family="Inter, sans-serif" font-size="8.5" fill="#c4b5fd" >39</text><text x="274" y="300" text-anchor="middle" font-family="Inter, sans-serif" font-size="8.5" fill="#ffffff" font-weight="600">40</text><text x="208" y="469" text-anchor="middle" font-family="Inter, sans-serif" font-size="8.5" fill="#c4b5fd" >41</text><text x="208" y="392" text-anchor="middle" font-family="Inter, sans-serif" font-size="8.5" fill="#c4b5fd" >42</text><text x="218" y="144" text-anchor="middle" font-family="Inter, sans-serif" font-size="8.5" fill="#c4b5fd" >43</text><text x="130" y="350" text-anchor="middle" font-family="Inter, sans-serif" font-size="8.5" fill="#c4b5fd" >44</text><text x="220" y="238" text-anchor="middle" font-family="Inter, sans-serif" font-size="8.5" fill="#c4b5fd" >45</text><text x="208" y="312" text-anchor="middle" font-family="Inter, sans-serif" font-size="8.5" fill="#c4b5fd" >46</text><text x="182" y="126" text-anchor="middle" font-family="Inter, sans-serif" font-size="8.5" fill="#c4b5fd" >47</text><text x="130" y="338" text-anchor="middle" font-family="Inter, sans-serif" font-size="8.5" fill="#c4b5fd" >48</text><text x="258" y="350" text-anchor="middle" font-family="Inter, sans-serif" font-size="8.5" fill="#c4b5fd" >49</text><text x="144" y="350" text-anchor="middle" font-family="Inter, sans-serif" font-size="8.5" fill="#c4b5fd" >50</text><text x="276" y="286" text-anchor="middle" font-family="Inter, sans-serif" font-size="8.5" fill="#ffffff" font-weight="600">51</text><text x="214" y="436" text-anchor="middle" font-family="Inter, sans-serif" font-size="8.5" fill="#c4b5fd" >52</text><text x="186" y="436" text-anchor="middle" font-family="Inter, sans-serif" font-size="8.5" fill="#c4b5fd" >53</text><text x="192" y="447" text-anchor="middle" font-family="Inter, sans-serif" font-size="8.5" fill="#c4b5fd" >54</text><text x="272" y="362" text-anchor="middle" font-family="Inter, sans-serif" font-size="8.5" fill="#c4b5fd" >55</text><text x="218" y="202" text-anchor="middle" font-family="Inter, sans-serif" font-size="8.5" fill="#c4b5fd" >56</text><text x="144" y="338" text-anchor="middle" font-family="Inter, sans-serif" font-size="8.5" fill="#c4b5fd" >57</text><text x="192" y="458" text-anchor="middle" font-family="Inter, sans-serif" font-size="8.5" fill="#c4b5fd" >58</text><text x="212" y="402" text-anchor="middle" font-family="Inter, sans-serif" font-size="8.5" fill="#c4b5fd" >59</text><text x="200" y="436" text-anchor="middle" font-family="Inter, sans-serif" font-size="8.5" fill="#c4b5fd" >60</text><text x="200" y="82" text-anchor="middle" font-family="Inter, sans-serif" font-size="8.5" fill="#c4b5fd" >61</text><text x="182" y="202" text-anchor="middle" font-family="Inter, sans-serif" font-size="8.5" fill="#c4b5fd" >62</text><text x="218" y="82" text-anchor="middle" font-family="Inter, sans-serif" font-size="8.5" fill="#c4b5fd" >63</text><text x="182" y="82" text-anchor="middle" font-family="Inter, sans-serif" font-size="8.5" fill="#c4b5fd" >64</text><text x="200" y="492" text-anchor="middle" font-family="Cormorant Garamond, Georgia, serif" font-size="13" fill="#d4a843">Gate 21 · Control — Heart Center</text></svg>
+          <figcaption class="text-cosmic-mist/80 text-sm mt-4">BodyGraph diagram — Gate 21 (Control) sits in the Heart Center. The Heart Center is highlighted in muted rose; the rest of the chart is shown blank, exactly as the reference chart. Circuit: Tribal. Channel: 21–45 · Money Line. Original diagram drawn for The Cosmic Mirror.</figcaption>
+        </figure><div class="mt-6 grid grid-cols-2 md:grid-cols-4 gap-3 text-center"><div class="rounded-xl border border-white/10 bg-white/5 px-3 py-3"><p class="text-[11px] uppercase tracking-widest text-cosmic-mist/70">Center</p><p class="text-cosmic-gold font-medium text-sm mt-1">Heart Center</p></div><div class="rounded-xl border border-white/10 bg-white/5 px-3 py-3"><p class="text-[11px] uppercase tracking-widest text-cosmic-mist/70">Gate</p><p class="text-cosmic-gold font-medium text-sm mt-1">Gate 21 · Control</p></div><div class="rounded-xl border border-white/10 bg-white/5 px-3 py-3"><p class="text-[11px] uppercase tracking-widest text-cosmic-mist/70">Circuit</p><p class="text-cosmic-gold font-medium text-sm mt-1">Tribal</p></div><div class="rounded-xl border border-white/10 bg-white/5 px-3 py-3"><p class="text-[11px] uppercase tracking-widest text-cosmic-mist/70">Channel</p><p class="text-cosmic-gold font-medium text-sm mt-1">21–45 · Money Line</p></div></div>
+      </div>
+
+      <div class="glass-card rounded-2xl p-8 border border-white/10">
+        <figure class="text-center">
+<svg viewBox="0 0 220 182" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Hexagram 21, Biting Through: six lines read from the bottom up — broken, broken, solid, solid, broken, solid" style="width:100%;max-width:220px;height:auto;display:block;margin:0 auto;"><rect x="10" y="10" width="200" height="13" rx="6.5" fill="#d4a843"/><rect x="10" y="38" width="88" height="13" rx="6.5" fill="#d4a843"/><rect x="122" y="38" width="88" height="13" rx="6.5" fill="#d4a843"/><rect x="10" y="66" width="200" height="13" rx="6.5" fill="#d4a843"/><rect x="10" y="94" width="200" height="13" rx="6.5" fill="#d4a843"/><rect x="10" y="122" width="88" height="13" rx="6.5" fill="#d4a843"/><rect x="122" y="122" width="88" height="13" rx="6.5" fill="#d4a843"/><rect x="10" y="150" width="88" height="13" rx="6.5" fill="#d4a843"/><rect x="122" y="150" width="88" height="13" rx="6.5" fill="#d4a843"/></svg>
+          <figcaption class="text-cosmic-mist/80 text-sm mt-4">Hexagram 21 — Biting Through. Six lines, read bottom to top: broken, broken, solid, solid, broken, solid. A solid line is yang, a broken line is yin.</figcaption>
+        </figure>
+      </div>
+
 
       <div class="glass-card rounded-2xl p-8 border border-white/10">
         <h2 class="font-display text-2xl md:text-3xl text-white font-medium mb-6">The 6 Lines</h2>
         <div class="space-y-6 text-slate-300">
-          <p><strong class="text-cosmic-gold">1st Line — Investigator</strong> <span class="text-cosmic-mist">[Introspective]</span> — Every gate carries six layers of expression. This line shows one consistent behavioral tone, not a fixed personality trait.</p>
-<p><strong class="text-cosmic-gold">2nd Line — Natural</strong> <span class="text-cosmic-mist">[Hermit]</span> — Every gate carries six layers of expression. This line shows one consistent behavioral tone, not a fixed personality trait.</p>
-<p><strong class="text-cosmic-gold">3rd Line — Martyr</strong> <span class="text-cosmic-mist">[Contraction]</span> — Every gate carries six layers of expression. This line shows one consistent behavioral tone, not a fixed personality trait.</p>
-<p><strong class="text-cosmic-gold">4th Line — Opportunist</strong> <span class="text-cosmic-mist">[Network]</span> — Every gate carries six layers of expression. This line shows one consistent behavioral tone, not a fixed personality trait.</p>
-<p><strong class="text-cosmic-gold">5th Line — Heretic</strong> <span class="text-cosmic-mist">[Universal]</span> — Every gate carries six layers of expression. This line shows one consistent behavioral tone, not a fixed personality trait.</p>
-<p><strong class="text-cosmic-gold">6th Line — Peacemaker</strong> <span class="text-cosmic-mist">[Role Model]</span> — Every gate carries six layers of expression. This line shows one consistent behavioral tone, not a fixed personality trait.</p>
+          <p><strong class="text-cosmic-gold">1st Line — Investigator</strong> <span class="text-cosmic-mist">[Understanding your territory]</span> — You need to know exactly what is yours to manage before you act, so you study the situation until the boundaries of your control are clear.</p>
+          <p><strong class="text-cosmic-gold">2nd Line — Natural</strong> <span class="text-cosmic-mist">[Control that comes naturally]</span> — You manage resources and people without really trying, and others trust your grip — your gift is holding the reins lightly instead of clutching them.</p>
+          <p><strong class="text-cosmic-gold">3rd Line — Martyr</strong> <span class="text-cosmic-mist">[Control learned through mistakes]</span> — You learn the limits of your control by overreaching, and each time you gripped too hard, you discovered where your territory actually ends.</p>
+          <p><strong class="text-cosmic-gold">4th Line — Opportunist</strong> <span class="text-cosmic-mist">[Control shared with the right people]</span> — Your management works best with trusted allies, and the right people help you hold the territory without having to do everything yourself.</p>
+          <p><strong class="text-cosmic-gold">5th Line — Heretic</strong> <span class="text-cosmic-mist">[The manager everyone relies on]</span> — People project onto you the hope that you will run everything, and your control helps most when it is offered where it is wanted, not imposed everywhere.</p>
+          <p><strong class="text-cosmic-gold">6th Line — Role Model</strong> <span class="text-cosmic-mist">[The steward as example]</span> — Over time you become the model of someone who manages well, and others learn from you that true control is stewardship — caring for what is yours, then letting go.</p>
         </div>
       </div>
 
       <div class="glass-card rounded-2xl p-8 border border-white/10">
         <h2 class="font-display text-2xl md:text-3xl text-white font-medium mb-4">Type Breakdowns</h2>
-        <p class="text-slate-300 leading-relaxed">Every Type experiences this gate differently. Manifestors may feel pressure to initiate, Generators to respond, Projectors to recognize, and Reflectors to sample. The gate itself is neutral; meaning comes from definition, context, and Strategy.</p>
+        <p class="text-slate-300 leading-relaxed">For a Manifestor, Gate 21 is your natural territory — initiate, inform, and manage what is yours without apology. For a Generator or Manifesting Generator, your gut knows which territory is worth your energy: a real yes feels like satisfying work, while control for its own sake drains you. For a Projector, you see how resources and people should be managed with unusual clarity, and Gate 21 sharpens that eye — it lands when you are invited to guide. For a Reflector, your sense of what is yours to control shifts with the people around you; over a lunar cycle you learn which territory is truly yours to hold.</p>
       </div>
 
       <div class="glass-card rounded-2xl p-8 border border-white/10">
-        <h2 class="font-display text-2xl md:text-3xl text-white font-medium mb-6">Shadow & Gift</h2>
+        <h2 class="font-display text-2xl md:text-3xl text-white font-medium mb-6">Shadow &amp; Gift</h2>
         <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
           <div>
             <h3 class="text-cosmic-gold text-sm uppercase tracking-wider font-mono mb-3">Shadow</h3>
-            <p class="text-slate-300 text-sm leading-relaxed">Shadow: expressing control through conditioned pressure rather than correct timing.</p>
+            <p class="text-slate-300 text-sm leading-relaxed">In shadow, Gate 21 either grips too hard or gives up completely. You micromanage every detail, correct everyone's work, and exhaust yourself — or you abandon your own territory and let other people run your life. Underneath is the fear that if you are not in control, everything will fall apart — or that you were never really in charge at all.</p>
           </div>
           <div>
             <h3 class="text-cosmic-gold text-sm uppercase tracking-wider font-mono mb-3">Gift</h3>
-            <p class="text-slate-300 text-sm leading-relaxed">Gift: Control as a natural gift when aligned with Strategy and Authority.</p>
+            <p class="text-slate-300 text-sm leading-relaxed">In its gift, Gate 21 is stewardship. You know what is yours to manage, you manage it decisively and well, and you trust other people with the rest — which is what makes your control something people are grateful for, not something they resent.</p>
           </div>
         </div>
       </div>
 
       <div class="glass-card-elevated rounded-2xl p-8 border border-white/10">
         <h2 class="font-display text-2xl md:text-3xl text-white font-medium mb-4">Daily Practice</h2>
-        <p class="text-slate-300 leading-relaxed mb-4">Release one small thing today. Notice whether collapse follows or freedom opens.
-- Let someone else lead without interference.
-- Notice control as fear of chaos, not order.
-- Practice surrender in a low-stakes decision.</p>
+        <p class="text-slate-300 leading-relaxed mb-4">Today, choose one thing that is genuinely yours to manage and manage it well — and deliberately release one thing that was never yours to control.</p>
         <ul class="list-disc pl-6 space-y-2 text-slate-300 text-sm">
-          <li>- Let someone else lead without interference.</li>
-          <li>- Let someone else lead without interference.</li>
-          <li>- Let someone else lead without interference.</li>
+          <li>Name your territory in one sentence: “This is mine to run.”</li>
+          <li>Name what you are releasing: “This is not mine.”</li>
+          <li>Notice the relief that comes with the second sentence.</li>
         </ul>
+        <p class="text-slate-300 leading-relaxed mt-6"><strong class="text-cosmic-gold">Sit with this:</strong> What is actually mine to control — and what am I gripping that was never mine?</p>
       </div>
     </div>
   </section>
@@ -112,13 +174,7 @@
         <p class="text-slate-400 text-xs">Human Design 1:1 Evaluations by Ambrosio</p>
       </div>
 
-      <nav class="flex flex-wrap justify-center gap-4">
-        <a href="../gates.html" class="text-cosmic-mist hover:text-cosmic-gold transition-colors text-sm">Back to Gates</a>
-        <a href="../index.html" class="text-cosmic-mist hover:text-cosmic-gold transition-colors text-sm">Home</a>
-        <a href="../about.html" class="text-cosmic-mist hover:text-cosmic-gold transition-colors text-sm">About</a>
-        <a href="../services.html" class="text-cosmic-mist hover:text-cosmic-gold transition-colors text-sm">Services</a>
-        <a href="../resources.html" class="text-cosmic-mist hover:text-cosmic-gold transition-colors text-sm">Resources</a>
-      </nav>
+      <a href="../gates.html" class="text-cosmic-mist hover:text-cosmic-gold transition-colors text-sm">← Back to all Gates</a>
     </div>
   </footer>
 

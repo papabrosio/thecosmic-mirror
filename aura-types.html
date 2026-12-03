@@ -8,7 +8,55 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/global.css">
+    <!-- Tailwind CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            cosmic: {
+              midnight: '#0a0a2e',
+              deep: '#12123e',
+              nebula: '#1a1050',
+              violet: '#2d1b69',
+              amethyst: '#4a1e8a',
+              glow: '#7c3aed',
+              gold: '#d4a843',
+              goldlight: '#f0d78c',
+              stardust: '#e8e0f0',
+              mist: '#c4b5fd',
+            }
+          },
+          fontFamily: {
+            display: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+            body: ['Inter', 'system-ui', 'sans-serif'],
+          },
+          animation: {
+            'float': 'float 6s ease-in-out infinite',
+            'glow': 'glow 3s ease-in-out infinite alternate',
+            'twinkle': 'twinkle 4s ease-in-out infinite',
+          },
+          keyframes: {
+            float: {
+              '0%, 100%': { transform: 'translateY(0px)' },
+              '50%': { transform: 'translateY(-20px)' },
+            },
+            glow: {
+              '0%': { boxShadow: '0 0 20px rgba(212,168,67,0.3)' },
+              '100%': { boxShadow: '0 0 40px rgba(212,168,67,0.6)' },
+            },
+            twinkle: {
+              '0%, 100%': { opacity: '0.3' },
+              '50%': { opacity: '1' },
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+<link rel="stylesheet" href="css/global.css">
 </head>
 <body class="bg-cosmic-midnight text-cosmic-stardust font-body antialiased relative">
   <div class="fixed inset-0 bg-gradient-to-b from-slate-950/30 via-transparent to-slate-950/20 pointer-events-none z-0" aria-hidden="true"></div>
@@ -51,12 +99,103 @@
         <p class="text-slate-300 leading-relaxed">Aura is not a mood. In Human Design, aura is the consistent electromagnetic environment your Type creates around you. It determines how others approach you, what they expect from you, and where resistance often shows up.</p>
       </div>
       <div class="glass-card rounded-2xl p-8 border border-white/10">
-        <h2 class="font-display text-2xl md:text-3xl text-white font-medium mb-4">The Four Types</h2>
-        <p class="text-slate-300 leading-relaxed">Manifestors, Generators, Manifesting Generators, Projectors, and Reflectors each carry a distinct aura. Each aura is mechanically valid. Correct aura behavior reduces friction and increases recognition.</p>
+        <h2 class="font-display text-2xl md:text-3xl text-white font-medium mb-4">The Five Types</h2>
+        <p class="text-slate-300 leading-relaxed">There are five Types in Human Design: Generator, Manifesting Generator, Manifestor, Projector, and Reflector. Each carries a distinct aura, its own Strategy for meeting life, a signature feeling for when things are working, and a not-self theme that shows up when they are not. Each aura is mechanically valid. Correct aura behavior reduces friction and increases recognition.</p>
+        <p class="text-slate-300 leading-relaxed mt-4">One thing to hold lightly as you read: your Strategy comes from your Type, but your Authority — how you personally reach a correct decision — comes from your own chart, from which centres are defined in it. Two people of the same Type can decide in completely different ways, and neither of them is doing it wrong. Strategy tells you how to meet life. Authority tells you how to choose once life has met you.</p>
       </div>
+
+      <div class="glass-card rounded-2xl p-8 border border-white/10">
+        <h2 class="font-display text-2xl md:text-3xl text-white font-medium mb-4">Generator — the life force</h2>
+        <p class="text-sm text-cosmic-gold mb-4">Aura: open and enveloping &middot; Strategy: wait to respond &middot; Signature: satisfaction &middot; Not-self: frustration &middot; About 36 in every 100 people</p>
+      
+      <figure style="margin:1.5rem auto 0.25rem;max-width:340px;text-align:center">
+        <svg viewBox="0 0 320 260" role="img" aria-label="Aura illustration for the Generator: a wide open field surrounds the figure, with arrows pointing inward, showing the aura drawing life in" style="width:100%;height:auto;display:block" xmlns="http://www.w3.org/2000/svg"><title>Aura illustration for the Generator: a wide open field surrounds the figure, with arrows pointing inward, showing the aura drawing life in</title><ellipse cx="160" cy="140" rx="128" ry="108" fill="rgba(212,168,67,0.08)" stroke="rgba(212,168,67,0.5)" stroke-width="1.5"/><ellipse cx="160" cy="140" rx="96" ry="80" fill="none" stroke="rgba(212,168,67,0.28)" stroke-width="1.5"/><circle cx="160" cy="72" r="19" fill="#e2e8f0" opacity="0.9"/><path d="M132,104 Q160,94 188,104 L194,178 Q160,192 126,178 Z" fill="#e2e8f0" opacity="0.9"/><ellipse cx="160" cy="212" rx="36" ry="6" fill="rgba(212,168,67,0.25)"/><polygon points="150,20 170,20 160,34" fill="#d4a843"/><polygon points="44,130 44,150 58,140" fill="#d4a843"/><polygon points="276,130 276,150 262,140" fill="#d4a843"/><polygon points="150,242 170,242 160,228" fill="#d4a843"/></svg>
+        <figcaption class="text-slate-400 text-xs mt-3 leading-relaxed">The Generator aura: open and enveloping. The wide field draws life in — the arrows show the world coming toward the Generator, not the other way around.</figcaption>
+      </figure>
+        <p class="text-slate-300 leading-relaxed">Being near a Generator feels like standing in warm light. The aura is open and enveloping — it reaches out, takes life in, and pulls people and opportunities toward it. That is why Generators so often find that life comes to them: a question lands, an offer appears, someone walks into the room with exactly the thing they needed to hear. The field does the gathering. The Generator's job is to notice what it gathers.</p>
+        <p class="text-slate-300 leading-relaxed mt-4">Underneath that field is the Sacral centre, the motor that makes a Generator a Generator. It is the body's yes and no, and it answers before the mind has finished making its list. Sometimes it speaks as a sound — an open <em>ah-hunh</em> for yes, a flat <em>uh-uh</em> for no. Sometimes it is quieter: a lean toward something, a warmth, a sudden dullness. The Sacral does not argue or explain. It only says whether the energy is there for this, right now.</p>
+        <p class="text-slate-300 leading-relaxed mt-4">So the Strategy is to wait to respond. Not to sit idle, and not to chase — to let something real arrive first, and then check the gut. A Generator who lives this way tends to end the day pleasantly tired, the way you feel after honest work you actually enjoyed. That tiredness is the signature: satisfaction, a deep, animal sense that the day's energy went where it belonged. When a Generator instead pushes from the mind — saying yes because it sounds sensible, starting things nobody asked for, grinding through commitments the gut never agreed to — frustration builds. It can be low and constant, or it can explode. Either way it is information, not a flaw: the energy was spent in the wrong place.</p>
+        <p class="text-slate-300 leading-relaxed mt-4">Day to day, a Generator in their gift is a master of sustainable work. They build, maintain, and finish things other people abandon. They get better at what they love simply by doing it again and again, and people can feel that steadiness. The shadow is overcommitment: because the aura is so welcoming, requests keep coming, and a Generator who has not learned to wait for a real response ends up carrying a week full of other people's priorities. Quitting something the gut never wanted is not failure for this Type. It is the correction.</p>
+        <p class="text-slate-300 leading-relaxed mt-4"><strong class="text-cosmic-gold">A small daily practice:</strong> before you answer a request, pause for one breath and feel for the gut response. If there is no clear yes, the answer for now is no — or at least, not yet.</p>
+        <p class="text-slate-300 leading-relaxed mt-4"><strong class="text-cosmic-gold">A question to sit with:</strong> what did I say yes to this week that my body never actually agreed to?</p>
+      </div>
+
+      <div class="glass-card rounded-2xl p-8 border border-white/10">
+        <h2 class="font-display text-2xl md:text-3xl text-white font-medium mb-4">Manifesting Generator — the multi-track builder</h2>
+        <p class="text-sm text-cosmic-gold mb-4">Aura: open and enveloping, with quick directional shifts &middot; Strategy: wait to respond, then inform &middot; Signature: satisfaction, with a taste of peace &middot; Not-self: frustration, and often anger &middot; About 30 in every 100 people</p>
+      
+      <figure style="margin:1.5rem auto 0.25rem;max-width:340px;text-align:center">
+        <svg viewBox="0 0 320 260" role="img" aria-label="Aura illustration for the Manifesting Generator: a wide open field surrounds the figure, with a zigzag arrow showing quick changes of direction" style="width:100%;height:auto;display:block" xmlns="http://www.w3.org/2000/svg"><title>Aura illustration for the Manifesting Generator: a wide open field surrounds the figure, with a zigzag arrow showing quick changes of direction</title><ellipse cx="160" cy="140" rx="128" ry="108" fill="rgba(212,168,67,0.08)" stroke="rgba(212,168,67,0.5)" stroke-width="1.5"/><ellipse cx="160" cy="140" rx="96" ry="80" fill="none" stroke="rgba(212,168,67,0.28)" stroke-width="1.5"/><circle cx="160" cy="72" r="19" fill="#e2e8f0" opacity="0.9"/><path d="M132,104 Q160,94 188,104 L194,178 Q160,192 126,178 Z" fill="#e2e8f0" opacity="0.9"/><ellipse cx="160" cy="212" rx="36" ry="6" fill="rgba(212,168,67,0.25)"/><path d="M52,210 L110,160 L150,196 L205,140 L262,168" fill="none" stroke="#d4a843" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/><polygon points="262,168 244,158 248,178" fill="#d4a843"/></svg>
+        <figcaption class="text-slate-400 text-xs mt-3 leading-relaxed">The Manifesting Generator aura: open and enveloping, with quick directional shifts. Energy gathers like a Generator’s — then turns, fast, and turns again.</figcaption>
+      </figure>
+        <p class="text-slate-300 leading-relaxed">A Manifesting Generator feels like a Generator with somewhere to be — fast. The aura is the same open, enveloping field, drawing life in, but it carries a second wiring: a motor centre connected straight to the Throat, the centre of speaking and doing. So the energy does not just gather; it wants to move, now, and in more than one direction at once. Being around an MG can feel like standing next to a river that keeps finding new channels. It is exciting, and it can leave people a little breathless.</p>
+        <p class="text-slate-300 leading-relaxed mt-4">This is a hybrid Type, and both halves matter. The Generator half means the Sacral still decides: no genuine gut yes, no real fuel, however good the idea looks on paper. The Manifestor half means that once the yes is there, an MG can act quickly, skip steps other people insist on, and change course mid-stream without losing momentum. The Strategy honours both halves, in order. First, wait to respond — let life bring something worth answering. Then, before you move, inform the people who will feel it. Informing is not asking permission. It is a short heads-up: <em>I'm picking this back up</em>, or <em>I'm letting that one go</em>. Because an MG turns fast, the people their aura has drawn close can feel abandoned by a sudden pivot. One sentence closes that gap.</p>
+        <p class="text-slate-300 leading-relaxed mt-4">When it works, the signature is satisfaction — the same deep, well-spent feeling a Generator knows — with a flavour of peace when the informing was clean and nobody was left guessing. When it does not work, frustration arrives, and anger often comes with it: frustration from skipping the Sacral and forcing something, anger from the resistance that follows an unannounced swerve. The two feelings together are a reliable compass. If both are present, something was started from the mind, or moved without warning.</p>
+        <p class="text-slate-300 leading-relaxed mt-4">Day to day, an MG in their gift is gloriously multi-passionate. Several projects at once, fast learning, shortcuts that actually work, a knack for finding the efficient route nobody else saw. The shadow is scattering — starting five things, finishing none, and calling the pile a failure — or the opposite trap, forcing themselves into one narrow lane for life because someone said focus is the only respectable shape. Neither is the design. An MG is built to follow the response from one thing to the next, and to let interests change as the energy changes. Your Authority is still your own, separate from your Type, and it is what confirms whether a response is truly correct for you before you act on it.</p>
+        <p class="text-slate-300 leading-relaxed mt-4"><strong class="text-cosmic-gold">A small daily practice:</strong> when you feel the urge to pivot, pause long enough to tell one affected person first — out loud, in one sentence — then move.</p>
+        <p class="text-slate-300 leading-relaxed mt-4"><strong class="text-cosmic-gold">A question to sit with:</strong> which of my open projects still has a living yes behind it, and which am I only carrying out of habit?</p>
+      </div>
+
+      <div class="glass-card rounded-2xl p-8 border border-white/10">
+        <h2 class="font-display text-2xl md:text-3xl text-white font-medium mb-4">Manifestor — the initiator</h2>
+        <p class="text-sm text-cosmic-gold mb-4">Aura: closed and repelling &middot; Strategy: inform before you act &middot; Signature: peace &middot; Not-self: anger &middot; About 9 in every 100 people</p>
+      
+      <figure style="margin:1.5rem auto 0.25rem;max-width:340px;text-align:center">
+        <svg viewBox="0 0 320 260" role="img" aria-label="Aura illustration for the Manifestor: a tight closed boundary hugs the figure, with arrows pointing outward, showing the aura keeping others at a distance" style="width:100%;height:auto;display:block" xmlns="http://www.w3.org/2000/svg"><title>Aura illustration for the Manifestor: a tight closed boundary hugs the figure, with arrows pointing outward, showing the aura keeping others at a distance</title><ellipse cx="160" cy="140" rx="78" ry="102" fill="rgba(212,168,67,0.06)" stroke="#d4a843" stroke-width="2"/><circle cx="160" cy="72" r="19" fill="#e2e8f0" opacity="0.9"/><path d="M132,104 Q160,94 188,104 L194,178 Q160,192 126,178 Z" fill="#e2e8f0" opacity="0.9"/><ellipse cx="160" cy="212" rx="36" ry="6" fill="rgba(212,168,67,0.25)"/><polygon points="56,140 72,130 72,150" fill="#d4a843"/><polygon points="264,140 248,130 248,150" fill="#d4a843"/><polygon points="160,8 150,24 170,24" fill="#d4a843"/><polygon points="160,258 150,244 170,244" fill="#d4a843"/></svg>
+        <figcaption class="text-slate-400 text-xs mt-3 leading-relaxed">The Manifestor aura: closed and repelling. A firm boundary keeps others at a distance — the arrows show the field pushing outward, protecting the space to initiate.</figcaption>
+      </figure>
+        <p class="text-slate-300 leading-relaxed">Being near a Manifestor feels different from being near any other Type, and people usually notice it before they can name it. The aura is closed and repelling — not hostile, just self-contained. It keeps others at a distance, the way Teflon keeps things from sticking. A Manifestor walks into a room and the field steps back slightly, unsure what is about to happen. That is not a problem to fix. It is the design doing its job: protecting the one Type built to initiate without waiting for anything to arrive first.</p>
+        <p class="text-slate-300 leading-relaxed mt-4">Mechanically, a Manifestor has a motor centre connected to the Throat with no defined Sacral in between. There is no steady engine to draw on, and no gut response to wait for. Energy comes in bursts — a powerful impulse, a surge of movement — and then it needs rest. The Strategy is the only one of the five that does not begin with waiting: inform before you act. Tell the people who will be affected what you are about to do, before you do it. You are not asking permission and you are not justifying yourself. You are removing the unknown, because the unknown is what makes the closed aura feel threatening to everyone else. When people know what is coming, they can get out of the way — or better, they can help.</p>
+        <p class="text-slate-300 leading-relaxed mt-4">The signature is peace. Not excitement, not applause — the quiet feeling of moving freely through a field that has been warned, with nobody blocking the door. The not-self theme is anger, and it is ancient in this Type. It rises the moment movement is controlled, second-guessed, or asked to explain itself at every step. Anger here is not a character flaw. It is the alarm that says you either acted without informing, or you let someone else take charge of your momentum.</p>
+        <p class="text-slate-300 leading-relaxed mt-4">Day to day, a Manifestor in their gift starts what nobody else would dare to start — the business, the break, the move, the blunt truth — and then lets others carry it forward. The shadow is trying to sustain what you were only meant to begin, grinding through long hours on burst energy until the body rebels, or going secretive and doing everything alone to avoid the friction of informing. Neither works for long. Rest between bursts is part of the design, not a reward for finishing. And your Authority still comes first: informing is the second step, never a substitute for checking within before you move.</p>
+        <p class="text-slate-300 leading-relaxed mt-4"><strong class="text-cosmic-gold">A small daily practice:</strong> before your next move that touches anyone else, say one plain sentence about it first — what you are doing, and when — then act.</p>
+        <p class="text-slate-300 leading-relaxed mt-4"><strong class="text-cosmic-gold">A question to sit with:</strong> where in my life am I asking for permission when what I actually need is simply to inform?</p>
+      </div>
+
+      <div class="glass-card rounded-2xl p-8 border border-white/10">
+        <h2 class="font-display text-2xl md:text-3xl text-white font-medium mb-4">Projector — the guide</h2>
+        <p class="text-sm text-cosmic-gold mb-4">Aura: focused and penetrating &middot; Strategy: wait for recognition and invitation &middot; Signature: success &middot; Not-self: bitterness &middot; About 22 in every 100 people</p>
+      
+      <figure style="margin:1.5rem auto 0.25rem;max-width:340px;text-align:center">
+        <svg viewBox="0 0 320 260" role="img" aria-label="Aura illustration for the Projector: a narrow beam of attention runs from the figure to a single focal point, showing the focused and penetrating aura" style="width:100%;height:auto;display:block" xmlns="http://www.w3.org/2000/svg"><title>Aura illustration for the Projector: a narrow beam of attention runs from the figure to a single focal point, showing the focused and penetrating aura</title><ellipse cx="160" cy="140" rx="72" ry="98" fill="none" stroke="rgba(212,168,67,0.30)" stroke-width="1.5"/><polygon points="176,108 306,58 306,212" fill="rgba(212,168,67,0.14)" stroke="rgba(212,168,67,0.45)" stroke-width="1.5"/><circle cx="160" cy="72" r="19" fill="#e2e8f0" opacity="0.9"/><path d="M132,104 Q160,94 188,104 L194,178 Q160,192 126,178 Z" fill="#e2e8f0" opacity="0.9"/><ellipse cx="160" cy="212" rx="36" ry="6" fill="rgba(212,168,67,0.25)"/><line x1="182" y1="140" x2="296" y2="140" stroke="#d4a843" stroke-width="2"/><circle cx="292" cy="140" r="14" fill="none" stroke="rgba(212,168,67,0.6)" stroke-width="1.5"/><circle cx="292" cy="140" r="7" fill="#d4a843"/></svg>
+        <figcaption class="text-slate-400 text-xs mt-3 leading-relaxed">The Projector aura: focused and penetrating. Instead of wrapping around the room, it locks onto one point — the beam shows attention going straight to the core of the other.</figcaption>
+      </figure>
+        <p class="text-slate-300 leading-relaxed">A Projector's aura does not wrap around you. It locks on. It is focused and penetrating, and it goes straight to the core of the person in front of it — their gifts, their patterns, the place where their energy is being wasted. People often feel strangely seen around a Projector, sometimes comforted by it, sometimes exposed. Both reactions are honest. The aura is a precision instrument, and like any precision instrument it works best when it has been welcomed in.</p>
+        <p class="text-slate-300 leading-relaxed mt-4">Projectors have an open Sacral, which means they do not carry their own steady supply of work energy. They are not built for the long, grinding hours the Generator world treats as normal. What they carry instead is sight: the ability to see how energy, people, and systems could be arranged better, and to guide that arrangement. Their Strategy is to wait for recognition and invitation, and it applies most to the big things — work, love, where you live, deep collaboration. Recognition is not flattery. Real recognition names something specific and true about you, and you feel it land like a key turning. The invitation that follows is the signal that your penetrating aura is welcome, and that the other person is ready to be guided.</p>
+        <p class="text-slate-300 leading-relaxed mt-4">The signature is success — not trophies or titles, but the quiet feeling of being in the right role, with the right people, doing the right thing, and being valued for it. The not-self theme is bitterness, and it has a particular flavour: a quiet ledger of everything you gave, everything you saw for free, everything nobody thanked you for. Bitterness is the signal that you offered your gift without being invited, accepted the wrong invitation, or stayed long after the invitation had ended. It is also what builds when a Projector tries to live like an energy Type, working Generator hours on a body that was never built for them.</p>
+        <p class="text-slate-300 leading-relaxed mt-4">Day to day, a Projector in their gift masters a system deeply — a craft, a method, a field of knowledge — and then waits to be asked to apply it. One-on-one is their natural terrain: a single conversation where their focus can land fully. The shadow is volunteering fixes nobody asked for, then feeling invisible when the fix is ignored, or burning out by proving worth through effort instead of through mastery. An invitation is not a command, either: your own Authority still decides whether to accept, and when. A correct invitation to the wrong thing, at the wrong time, is still a no.</p>
+        <p class="text-slate-300 leading-relaxed mt-4"><strong class="text-cosmic-gold">A small daily practice:</strong> notice one thing you see clearly about someone today — and say nothing about it unless they ask. Let the seeing be yours first.</p>
+        <p class="text-slate-300 leading-relaxed mt-4"><strong class="text-cosmic-gold">A question to sit with:</strong> who in my life actually recognizes what I see, and where am I still trying to earn recognition from people who never will?</p>
+      </div>
+
+      <div class="glass-card rounded-2xl p-8 border border-white/10">
+        <h2 class="font-display text-2xl md:text-3xl text-white font-medium mb-4">Reflector — the mirror</h2>
+        <p class="text-sm text-cosmic-gold mb-4">Aura: resistant and sampling &middot; Strategy: wait a full lunar cycle &middot; Signature: surprise &middot; Not-self: disappointment &middot; About 1 in every 100 people</p>
+      
+      <figure style="margin:1.5rem auto 0.25rem;max-width:340px;text-align:center">
+        <svg viewBox="0 0 320 260" role="img" aria-label="Aura illustration for the Reflector: a dashed sampling field surrounds the figure, a faint mirrored figure stands beside it, and the Moon watches over the scene" style="width:100%;height:auto;display:block" xmlns="http://www.w3.org/2000/svg"><title>Aura illustration for the Reflector: a dashed sampling field surrounds the figure, a faint mirrored figure stands beside it, and the Moon watches over the scene</title><ellipse cx="160" cy="140" rx="128" ry="108" fill="rgba(212,168,67,0.05)" stroke="rgba(212,168,67,0.55)" stroke-width="1.5" stroke-dasharray="5 4"/><g transform="translate(64,-4)" opacity="0.45"><circle cx="160" cy="72" r="19" fill="none" stroke="#d4a843" stroke-width="1.5"/><path d="M132,104 Q160,94 188,104 L194,178 Q160,192 126,178 Z" fill="none" stroke="#d4a843" stroke-width="1.5"/></g><circle cx="160" cy="72" r="19" fill="#e2e8f0" opacity="0.9"/><path d="M132,104 Q160,94 188,104 L194,178 Q160,192 126,178 Z" fill="#e2e8f0" opacity="0.9"/><ellipse cx="160" cy="212" rx="36" ry="6" fill="rgba(212,168,67,0.25)"/><circle cx="282" cy="30" r="11" fill="#d4a843" opacity="0.9"/><circle cx="58" cy="92" r="3" fill="#d4a843"/><circle cx="268" cy="84" r="3" fill="#d4a843"/><circle cx="252" cy="222" r="3" fill="#d4a843"/></svg>
+        <figcaption class="text-slate-400 text-xs mt-3 leading-relaxed">The Reflector aura: resistant and sampling. The field holds the world at a slight distance and tastes it — the faint second figure is the mirror: what a Reflector shows you is yourself, reflected back.</figcaption>
+      </figure>
+        <p class="text-slate-300 leading-relaxed">I know this one from the inside, so let me speak plainly. A Reflector has no defined centres at all — nothing fixed in the chart, nothing that stays the same from one day to the next. The aura is resistant and sampling: it holds the world at a slight distance and tastes it, the way you might hold a stone up to the light before deciding what it is. Being around a Reflector can feel like being gently read. People sense that something about them is being reflected back, and they are right. That is the whole job. A Reflector is here to mirror the health of a place, a group, a community — to show, without trying, whether the room is well or not.</p>
+        <p class="text-slate-300 leading-relaxed mt-4">Because nothing is fixed inside, everything outside matters more. The Moon becomes the clock. As it moves through all 64 gates over roughly 28 days, it lights up different parts of a Reflector's chart in a repeating pattern, a few hours at a time. You can feel enthusiastic about a decision on Tuesday, indifferent on Thursday, uneasy the following week — and none of those feelings is the truth on its own. The Strategy is to wait a full lunar cycle before any major decision: the relationship, the move, the career change, the deep collaboration. The cycle starts the moment the question arrives. You date it, you live with it for a month, you talk it through with different trusted people — not to collect their advice, but to hear yourself reflected in different company — and at the end you look for what held steady underneath all the weather.</p>
+        <p class="text-slate-300 leading-relaxed mt-4">The signature is surprise. Not shock, not a plot twist — the clean delight of a life that keeps showing you something true and unexpected, because you never assumed you already knew how it would go. The not-self theme is disappointment, and I have lived enough of it to recognize its shape: the quiet deflation of decisions made too fast, rooms that felt wrong in the body, communities that never noticed what was being mirrored back to them. Disappointment is also contagious for a Reflector, because an open chart takes in the room. Someone else's frustration can wear you like a coat. Part of the practice is learning to ask, honestly, <em>is this mine?</em> Most of the time it is not.</p>
+      <figure style="margin:1.5rem auto 0.25rem;max-width:340px;text-align:center">
+        <img src="assets/images/encyclopedia/full-moon-cc0.jpg" alt="A full moon glowing against a dark sky" style="width:100%;height:auto;display:block;border-radius:1rem;border:1px solid rgba(255,255,255,0.1)">
+        <div style="margin-top:1rem"><svg viewBox="0 0 320 48" role="img" aria-label="The eight phases of the Moon across one lunar cycle, from new moon to full moon and back" style="width:100%;height:auto;display:block" xmlns="http://www.w3.org/2000/svg"><title>The phases of the Moon across one lunar cycle</title><circle cx="20" cy="22" r="13" fill="none" stroke="rgba(212,168,67,0.55)" stroke-width="1.5"/><circle cx="60" cy="22" r="13" fill="#d4a843"/><circle cx="52" cy="22" r="13" fill="#0a0a2e"/><circle cx="100" cy="22" r="13" fill="#d4a843"/><rect x="87" y="9" width="13" height="26" fill="#0a0a2e"/><circle cx="140" cy="22" r="13" fill="#d4a843"/><circle cx="125" cy="22" r="13" fill="#0a0a2e"/><circle cx="180" cy="22" r="13" fill="#d4a843"/><circle cx="220" cy="22" r="13" fill="#d4a843"/><circle cx="235" cy="22" r="13" fill="#0a0a2e"/><circle cx="260" cy="22" r="13" fill="#d4a843"/><rect x="260" y="9" width="13" height="26" fill="#0a0a2e"/><circle cx="300" cy="22" r="13" fill="#d4a843"/><circle cx="308" cy="22" r="13" fill="#0a0a2e"/></svg></div>
+        <figcaption class="text-slate-400 text-xs mt-3 leading-relaxed">The full moon, photographed by Anton Karmanov (CC0 public domain, via Wikimedia Commons) — a Reflector’s clarity gathers across one full lunar cycle, about 28 days, from new moon to new moon.</figcaption>
+      </figure>
+        <p class="text-slate-300 leading-relaxed mt-4">Day to day, a Reflector in their gift is a discerning presence: the person who can walk into a workplace, a friendship, a family gathering, and feel — before anyone says a word — whether it is alive or not. The shadow is identifying with whatever is being mirrored, chasing sameness so you can finally feel like someone solid, or letting urgency steal the month you were owed. A Reflector has no fixed inner authority in the usual sense; clarity is not a voice that speaks in the moment, it is a pattern that gathers across the cycle. That is slower than the world wants. It is also the only timing that has ever worked for me.</p>
+        <p class="text-slate-300 leading-relaxed mt-4"><strong class="text-cosmic-gold">A small daily practice:</strong> each evening, write one line about how today felt in your body and who you spent it with. Over a month, the pattern reads itself back to you.</p>
+        <p class="text-slate-300 leading-relaxed mt-4"><strong class="text-cosmic-gold">A question to sit with:</strong> what would change if I gave this decision a full month — and who in my life would actually wait with me?</p>
+      </div>
+
       <div class="glass-card rounded-2xl p-8 border border-white/10">
         <h2 class="font-display text-2xl md:text-3xl text-white font-medium mb-4">Recognition and resistance</h2>
-        <p class="text-slate-300 leading-relaxed">When you express your aura correctly, others recognize you. When you mask or override it, invitations turn into demands, and availability turns into burnout.</p>
+        <p class="text-slate-300 leading-relaxed">When you express your aura correctly, others recognize you. When you mask or override it, invitations turn into demands, and availability turns into burnout. The five auras are not a ranking. An open field, a closed field, a focused field, and a sampling field are each the right instrument for a different kind of life. The experiment is simple and it is yours to run: live your Strategy for a while, watch for your signature, and notice what your not-self theme is trying to tell you.</p>
+      </div>
+      <div class="glass-card rounded-2xl p-8 border border-white/10">
+        <h2 class="font-display text-2xl md:text-3xl text-white font-medium mb-4">Want to go deeper?</h2>
+        <p class="text-slate-300 leading-relaxed">Your Type is the doorway, not the whole house. Your Profile, your Authority, and the rest of your chart fill in how your particular version of a Type actually lives. Explore the <a href="profiles.html" class="text-cosmic-gold underline underline-offset-2">Profiles</a>, or see <a href="services.html" class="text-cosmic-gold underline underline-offset-2">Services</a> for a 1:1 evaluation of your own chart.</p>
       </div>
     </div>
   </section>
@@ -67,14 +206,6 @@
         <p class="text-cosmic-gold text-sm mb-1">The Cosmic Mirror</p>
         <p class="text-slate-400 text-xs">Human Design 1:1 Evaluations by Ambrosio</p>
       </div>
-      <nav class="flex flex-wrap justify-center gap-4">
-        <a href="index.html" class="text-cosmic-mist hover:text-cosmic-gold transition-colors text-sm">Home</a>
-        <a href="about.html" class="text-cosmic-mist hover:text-cosmic-gold transition-colors text-sm">About</a>
-        <a href="services.html" class="text-cosmic-mist hover:text-cosmic-gold transition-colors text-sm">Services</a>
-        <a href="resources.html" class="text-cosmic-mist hover:text-cosmic-gold transition-colors text-sm">Resources</a>
-        <a href="privacy.html" class="text-cosmic-mist hover:text-cosmic-gold transition-colors text-sm">Privacy Policy</a>
-        <a href="terms.html" class="text-cosmic-mist hover:text-cosmic-gold transition-colors text-sm">Terms</a>
-      </nav>
     </div>
   </footer>
 

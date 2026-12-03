@@ -8,7 +8,55 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../css/global.css">
+    <!-- Tailwind CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            cosmic: {
+              midnight: '#0a0a2e',
+              deep: '#12123e',
+              nebula: '#1a1050',
+              violet: '#2d1b69',
+              amethyst: '#4a1e8a',
+              glow: '#7c3aed',
+              gold: '#d4a843',
+              goldlight: '#f0d78c',
+              stardust: '#e8e0f0',
+              mist: '#c4b5fd',
+            }
+          },
+          fontFamily: {
+            display: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+            body: ['Inter', 'system-ui', 'sans-serif'],
+          },
+          animation: {
+            'float': 'float 6s ease-in-out infinite',
+            'glow': 'glow 3s ease-in-out infinite alternate',
+            'twinkle': 'twinkle 4s ease-in-out infinite',
+          },
+          keyframes: {
+            float: {
+              '0%, 100%': { transform: 'translateY(0px)' },
+              '50%': { transform: 'translateY(-20px)' },
+            },
+            glow: {
+              '0%': { boxShadow: '0 0 20px rgba(212,168,67,0.3)' },
+              '100%': { boxShadow: '0 0 40px rgba(212,168,67,0.6)' },
+            },
+            twinkle: {
+              '0%, 100%': { opacity: '0.3' },
+              '50%': { opacity: '1' },
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+<link rel="stylesheet" href="../css/global.css">
 </head>
 <body class="bg-cosmic-midnight text-cosmic-stardust font-body antialiased relative">
   <div class="fixed inset-0 bg-gradient-to-b from-slate-950/30 via-transparent to-slate-950/20 pointer-events-none z-0" aria-hidden="true"></div>
@@ -55,51 +103,65 @@
     <div class="max-w-4xl mx-auto px-6 space-y-10">
       <div class="glass-card rounded-2xl p-8 border border-white/10">
         <h2 class="font-display text-2xl md:text-3xl text-white font-medium mb-4">Gate 4 — Answers</h2>
-        <p class="text-slate-300 leading-relaxed">Answers enters your BodyGraph as a doorway to a specific state of consciousness. Like all gates, its power depends on whether it is defined in your chart, whether its channel is complete, and whether you are living from Strategy and Authority rather than conditioning.</p>
+        <p class="text-slate-300 leading-relaxed">Gate 4 is the mind's hunger for an answer. It lives in the Ajna, the center of mental processing, and it completes the Channel of Logic (4–63) with the Head: doubt on one end, the need to resolve it on the other. In the I Ching this is Youthful Folly — the energy to succeed despite ignorance — and it captures the spirit of this gate exactly: the mind would rather have a formula, any formula, than sit with not knowing.</p>
+        <p class="text-slate-300 leading-relaxed mt-4">In everyday life, Gate 4 sounds like the voice that jumps in with “I think the answer is…” before the evidence is in. That is not arrogance; it is mental pressure looking for relief. The gift here is real: this gate can turn confusion into a workable explanation that other people can actually use. The trap is answering too soon, and then defending an answer you never tested. A good answer from Gate 4 is one that has been sat with, doubted, and checked — not the first one that felt clever.</p>
       </div>
+
+      <div class="glass-card rounded-2xl p-8 border border-white/10">
+        <figure class="text-center">
+<svg viewBox="0 0 400 500" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="BodyGraph diagram with Gate 4 (Answers) highlighted in gold in the Ajna Center, on the blank reference chart" style="width:100%;max-width:360px;height:auto;display:block;margin:0 auto;"><g opacity="0.5"><ellipse cx="200" cy="255" rx="185" ry="235" fill="none" stroke="#d4a843" stroke-width="1" opacity="0.10"/><ellipse cx="200" cy="255" rx="155" ry="205" fill="none" stroke="#d4a843" stroke-width="1" opacity="0.08"/><path d="M200,30 C226,30 242,52 242,76 C242,94 236,106 226,114 L222,128 C240,138 258,156 268,178 L282,206 L118,206 L132,178 C142,156 160,138 178,128 L174,114 C164,106 158,94 158,76 C158,52 174,30 200,30 Z" fill="#2d1b69" opacity="0.28"/></g><line x1="192" y1="94" x2="192" y2="106" stroke="#d4a843" stroke-width="3" stroke-linecap="round"/><line x1="200" y1="94" x2="200" y2="106" stroke="#6b5aa8" stroke-width="1.3" opacity="0.55"/><line x1="208" y1="94" x2="208" y2="106" stroke="#6b5aa8" stroke-width="1.3" opacity="0.55"/><line x1="194" y1="176" x2="194" y2="188" stroke="#6b5aa8" stroke-width="1.3" opacity="0.55"/><line x1="206" y1="176" x2="206" y2="188" stroke="#6b5aa8" stroke-width="1.3" opacity="0.55"/><line x1="200" y1="176" x2="200" y2="188" stroke="#6b5aa8" stroke-width="1.3" opacity="0.55"/><line x1="182" y1="246" x2="190" y2="258" stroke="#6b5aa8" stroke-width="1.3" opacity="0.55"/><line x1="196" y1="246" x2="198" y2="258" stroke="#6b5aa8" stroke-width="1.3" opacity="0.55"/><line x1="204" y1="246" x2="202" y2="258" stroke="#6b5aa8" stroke-width="1.3" opacity="0.55"/><line x1="218" y1="246" x2="210" y2="258" stroke="#6b5aa8" stroke-width="1.3" opacity="0.55"/><line x1="164" y1="240" x2="146" y2="326" stroke="#6b5aa8" stroke-width="1.3" opacity="0.55"/><line x1="170" y1="242" x2="152" y2="328" stroke="#6b5aa8" stroke-width="1.3" opacity="0.55"/><line x1="236" y1="240" x2="254" y2="326" stroke="#6b5aa8" stroke-width="1.3" opacity="0.55"/><line x1="240" y1="242" x2="258" y2="328" stroke="#6b5aa8" stroke-width="1.3" opacity="0.55"/><line x1="212" y1="246" x2="208" y2="354" stroke="#6b5aa8" stroke-width="1.3" opacity="0.55"/><line x1="184" y1="338" x2="184" y2="354" stroke="#6b5aa8" stroke-width="1.3" opacity="0.55"/><line x1="194" y1="338" x2="194" y2="354" stroke="#6b5aa8" stroke-width="1.3" opacity="0.55"/><line x1="204" y1="338" x2="204" y2="354" stroke="#6b5aa8" stroke-width="1.3" opacity="0.55"/><line x1="212" y1="338" x2="212" y2="354" stroke="#6b5aa8" stroke-width="1.3" opacity="0.55"/><line x1="164" y1="302" x2="150" y2="326" stroke="#6b5aa8" stroke-width="1.3" opacity="0.55"/><line x1="238" y1="296" x2="254" y2="290" stroke="#6b5aa8" stroke-width="1.3" opacity="0.55"/><line x1="258" y1="272" x2="240" y2="244" stroke="#6b5aa8" stroke-width="1.3" opacity="0.55"/><line x1="254" y1="304" x2="150" y2="344" stroke="#6b5aa8" stroke-width="1.3" opacity="0.55"/><line x1="282" y1="296" x2="262" y2="326" stroke="#6b5aa8" stroke-width="1.3" opacity="0.55"/><line x1="176" y1="368" x2="152" y2="346" stroke="#6b5aa8" stroke-width="1.3" opacity="0.55"/><line x1="176" y1="388" x2="150" y2="360" stroke="#6b5aa8" stroke-width="1.3" opacity="0.55"/><line x1="224" y1="368" x2="250" y2="346" stroke="#6b5aa8" stroke-width="1.3" opacity="0.55"/><line x1="188" y1="406" x2="188" y2="422" stroke="#6b5aa8" stroke-width="1.3" opacity="0.55"/><line x1="200" y1="406" x2="200" y2="422" stroke="#6b5aa8" stroke-width="1.3" opacity="0.55"/><line x1="212" y1="406" x2="212" y2="422" stroke="#6b5aa8" stroke-width="1.3" opacity="0.55"/><line x1="122" y1="360" x2="182" y2="424" stroke="#6b5aa8" stroke-width="1.3" opacity="0.55"/><line x1="132" y1="368" x2="196" y2="422" stroke="#6b5aa8" stroke-width="1.3" opacity="0.55"/><line x1="142" y1="374" x2="208" y2="424" stroke="#6b5aa8" stroke-width="1.3" opacity="0.55"/><line x1="280" y1="360" x2="218" y2="424" stroke="#6b5aa8" stroke-width="1.3" opacity="0.55"/><line x1="270" y1="368" x2="206" y2="422" stroke="#6b5aa8" stroke-width="1.3" opacity="0.55"/><line x1="276" y1="362" x2="214" y2="424" stroke="#6b5aa8" stroke-width="1.3" opacity="0.55"/><polygon points="200,26 240,94 160,94" fill="rgba(232,224,240,0.04)" stroke="#8a7fc0" stroke-width="1.5" stroke-linejoin="round"/><polygon points="160,106 240,106 200,176" fill="#7fb069" stroke="#7fb069" stroke-width="2.5" stroke-linejoin="round"/><polygon points="156,188 244,188 234,246 166,246" fill="rgba(232,224,240,0.04)" stroke="#8a7fc0" stroke-width="1.5" stroke-linejoin="round"/><polygon points="200,258 240,298 200,338 160,298" fill="rgba(232,224,240,0.04)" stroke="#8a7fc0" stroke-width="1.5" stroke-linejoin="round"/><polygon points="252,266 252,314 294,290" fill="rgba(232,224,240,0.04)" stroke="#8a7fc0" stroke-width="1.5" stroke-linejoin="round"/><rect x="174" y="354" width="52" height="52" rx="4" fill="rgba(232,224,240,0.04)" stroke="#8a7fc0" stroke-width="1.5"/><polygon points="152,322 152,382 100,352" fill="rgba(232,224,240,0.04)" stroke="#8a7fc0" stroke-width="1.5" stroke-linejoin="round"/><polygon points="248,322 248,382 300,352" fill="rgba(232,224,240,0.04)" stroke="#8a7fc0" stroke-width="1.5" stroke-linejoin="round"/><rect x="174" y="422" width="52" height="52" rx="4" fill="rgba(232,224,240,0.04)" stroke="#8a7fc0" stroke-width="1.5"/><circle cx="218" cy="123" r="9" fill="none" stroke="#d4a843" stroke-width="1.8"/><text x="186" y="284" text-anchor="middle" font-family="Inter, sans-serif" font-size="8.5" fill="#c4b5fd" >1</text><text x="192" y="324" text-anchor="middle" font-family="Inter, sans-serif" font-size="8.5" fill="#c4b5fd" >2</text><text x="188" y="402" text-anchor="middle" font-family="Inter, sans-serif" font-size="8.5" fill="#c4b5fd" >3</text><text x="218" y="126" text-anchor="middle" font-family="Inter, sans-serif" font-size="8.5" fill="#14142e" font-weight="600">4</text><text x="186" y="368" text-anchor="middle" font-family="Inter, sans-serif" font-size="8.5" fill="#c4b5fd" >5</text><text x="258" y="338" text-anchor="middle" font-family="Inter, sans-serif" font-size="8.5" fill="#c4b5fd" >6</text><text x="200" y="284" text-anchor="middle" font-family="Inter, sans-serif" font-size="8.5" fill="#c4b5fd" >7</text><text x="196" y="238" text-anchor="middle" font-family="Inter, sans-serif" font-size="8.5" fill="#c4b5fd" >8</text><text x="200" y="402" text-anchor="middle" font-family="Inter, sans-serif" font-size="8.5" fill="#c4b5fd" >9</text><text x="200" y="298" text-anchor="middle" font-family="Inter, sans-serif" font-size="8.5" fill="#c4b5fd" >10</text><text x="200" y="144" text-anchor="middle" font-family="Inter, sans-serif" font-size="8.5" fill="#14142e" font-weight="600">11</text><text x="208" y="226" text-anchor="middle" font-family="Inter, sans-serif" font-size="8.5" fill="#c4b5fd" >12</text><text x="214" y="284" text-anchor="middle" font-family="Inter, sans-serif" font-size="8.5" fill="#c4b5fd" >13</text><text x="200" y="368" text-anchor="middle" font-family="Inter, sans-serif" font-size="8.5" fill="#c4b5fd" >14</text><text x="192" y="312" text-anchor="middle" font-family="Inter, sans-serif" font-size="8.5" fill="#c4b5fd" >15</text><text x="192" y="214" text-anchor="middle" font-family="Inter, sans-serif" font-size="8.5" fill="#c4b5fd" >16</text><text x="182" y="144" text-anchor="middle" font-family="Inter, sans-serif" font-size="8.5" fill="#14142e" font-weight="600">17</text><text x="145" y="374" text-anchor="middle" font-family="Inter, sans-serif" font-size="8.5" fill="#c4b5fd" >18</text><text x="208" y="458" text-anchor="middle" font-family="Inter, sans-serif" font-size="8.5" fill="#c4b5fd" >19</text><text x="192" y="226" text-anchor="middle" font-family="Inter, sans-serif" font-size="8.5" fill="#c4b5fd" >20</text><text x="262" y="286" text-anchor="middle" font-family="Inter, sans-serif" font-size="8.5" fill="#c4b5fd" >21</text><text x="272" y="350" text-anchor="middle" font-family="Inter, sans-serif" font-size="8.5" fill="#c4b5fd" >22</text><text x="200" y="202" text-anchor="middle" font-family="Inter, sans-serif" font-size="8.5" fill="#c4b5fd" >23</text><text x="200" y="126" text-anchor="middle" font-family="Inter, sans-serif" font-size="8.5" fill="#14142e" font-weight="600">24</text><text x="208" y="324" text-anchor="middle" font-family="Inter, sans-serif" font-size="8.5" fill="#c4b5fd" >25</text><text x="260" y="300" text-anchor="middle" font-family="Inter, sans-serif" font-size="8.5" fill="#c4b5fd" >26</text><text x="192" y="392" text-anchor="middle" font-family="Inter, sans-serif" font-size="8.5" fill="#c4b5fd" >27</text><text x="142" y="362" text-anchor="middle" font-family="Inter, sans-serif" font-size="8.5" fill="#c4b5fd" >28</text><text x="214" y="368" text-anchor="middle" font-family="Inter, sans-serif" font-size="8.5" fill="#c4b5fd" >29</text><text x="256" y="374" text-anchor="middle" font-family="Inter, sans-serif" font-size="8.5" fill="#c4b5fd" >30</text><text x="182" y="238" text-anchor="middle" font-family="Inter, sans-serif" font-size="8.5" fill="#c4b5fd" >31</text><text x="128" y="362" text-anchor="middle" font-family="Inter, sans-serif" font-size="8.5" fill="#c4b5fd" >32</text><text x="208" y="238" text-anchor="middle" font-family="Inter, sans-serif" font-size="8.5" fill="#c4b5fd" >33</text><text x="200" y="380" text-anchor="middle" font-family="Inter, sans-serif" font-size="8.5" fill="#c4b5fd" >34</text><text x="208" y="214" text-anchor="middle" font-family="Inter, sans-serif" font-size="8.5" fill="#c4b5fd" >35</text><text x="258" y="362" text-anchor="middle" font-family="Inter, sans-serif" font-size="8.5" fill="#c4b5fd" >36</text><text x="272" y="338" text-anchor="middle" font-family="Inter, sans-serif" font-size="8.5" fill="#c4b5fd" >37</text><text x="208" y="447" text-anchor="middle" font-family="Inter, sans-serif" font-size="8.5" fill="#c4b5fd" >38</text><text x="192" y="469" text-anchor="middle" font-family="Inter, sans-serif" font-size="8.5" fill="#c4b5fd" >39</text><text x="274" y="300" text-anchor="middle" font-family="Inter, sans-serif" font-size="8.5" fill="#c4b5fd" >40</text><text x="208" y="469" text-anchor="middle" font-family="Inter, sans-serif" font-size="8.5" fill="#c4b5fd" >41</text><text x="208" y="392" text-anchor="middle" font-family="Inter, sans-serif" font-size="8.5" fill="#c4b5fd" >42</text><text x="218" y="144" text-anchor="middle" font-family="Inter, sans-serif" font-size="8.5" fill="#14142e" font-weight="600">43</text><text x="130" y="350" text-anchor="middle" font-family="Inter, sans-serif" font-size="8.5" fill="#c4b5fd" >44</text><text x="220" y="238" text-anchor="middle" font-family="Inter, sans-serif" font-size="8.5" fill="#c4b5fd" >45</text><text x="208" y="312" text-anchor="middle" font-family="Inter, sans-serif" font-size="8.5" fill="#c4b5fd" >46</text><text x="182" y="126" text-anchor="middle" font-family="Inter, sans-serif" font-size="8.5" fill="#14142e" font-weight="600">47</text><text x="130" y="338" text-anchor="middle" font-family="Inter, sans-serif" font-size="8.5" fill="#c4b5fd" >48</text><text x="258" y="350" text-anchor="middle" font-family="Inter, sans-serif" font-size="8.5" fill="#c4b5fd" >49</text><text x="144" y="350" text-anchor="middle" font-family="Inter, sans-serif" font-size="8.5" fill="#c4b5fd" >50</text><text x="276" y="286" text-anchor="middle" font-family="Inter, sans-serif" font-size="8.5" fill="#c4b5fd" >51</text><text x="214" y="436" text-anchor="middle" font-family="Inter, sans-serif" font-size="8.5" fill="#c4b5fd" >52</text><text x="186" y="436" text-anchor="middle" font-family="Inter, sans-serif" font-size="8.5" fill="#c4b5fd" >53</text><text x="192" y="447" text-anchor="middle" font-family="Inter, sans-serif" font-size="8.5" fill="#c4b5fd" >54</text><text x="272" y="362" text-anchor="middle" font-family="Inter, sans-serif" font-size="8.5" fill="#c4b5fd" >55</text><text x="218" y="202" text-anchor="middle" font-family="Inter, sans-serif" font-size="8.5" fill="#c4b5fd" >56</text><text x="144" y="338" text-anchor="middle" font-family="Inter, sans-serif" font-size="8.5" fill="#c4b5fd" >57</text><text x="192" y="458" text-anchor="middle" font-family="Inter, sans-serif" font-size="8.5" fill="#c4b5fd" >58</text><text x="212" y="402" text-anchor="middle" font-family="Inter, sans-serif" font-size="8.5" fill="#c4b5fd" >59</text><text x="200" y="436" text-anchor="middle" font-family="Inter, sans-serif" font-size="8.5" fill="#c4b5fd" >60</text><text x="200" y="82" text-anchor="middle" font-family="Inter, sans-serif" font-size="8.5" fill="#c4b5fd" >61</text><text x="182" y="202" text-anchor="middle" font-family="Inter, sans-serif" font-size="8.5" fill="#c4b5fd" >62</text><text x="218" y="82" text-anchor="middle" font-family="Inter, sans-serif" font-size="8.5" fill="#c4b5fd" >63</text><text x="182" y="82" text-anchor="middle" font-family="Inter, sans-serif" font-size="8.5" fill="#c4b5fd" >64</text><text x="200" y="492" text-anchor="middle" font-family="Cormorant Garamond, Georgia, serif" font-size="13" fill="#d4a843">Gate 4 · Answers — Ajna Center</text></svg>
+          <figcaption class="text-cosmic-mist/80 text-sm mt-4">BodyGraph diagram — Gate 4 (Answers) sits in the Ajna Center. The Ajna Center is highlighted in sage green; the rest of the chart is shown blank, exactly as the reference chart. Circuit: Collective Logic. Channel: 4–63 · Logic. Original diagram drawn for The Cosmic Mirror.</figcaption>
+        </figure><div class="mt-6 grid grid-cols-2 md:grid-cols-4 gap-3 text-center"><div class="rounded-xl border border-white/10 bg-white/5 px-3 py-3"><p class="text-[11px] uppercase tracking-widest text-cosmic-mist/70">Center</p><p class="text-cosmic-gold font-medium text-sm mt-1">Ajna Center</p></div><div class="rounded-xl border border-white/10 bg-white/5 px-3 py-3"><p class="text-[11px] uppercase tracking-widest text-cosmic-mist/70">Gate</p><p class="text-cosmic-gold font-medium text-sm mt-1">Gate 4 · Answers</p></div><div class="rounded-xl border border-white/10 bg-white/5 px-3 py-3"><p class="text-[11px] uppercase tracking-widest text-cosmic-mist/70">Circuit</p><p class="text-cosmic-gold font-medium text-sm mt-1">Collective Logic</p></div><div class="rounded-xl border border-white/10 bg-white/5 px-3 py-3"><p class="text-[11px] uppercase tracking-widest text-cosmic-mist/70">Channel</p><p class="text-cosmic-gold font-medium text-sm mt-1">4–63 · Logic</p></div></div>
+      </div>
+
+      <div class="glass-card rounded-2xl p-8 border border-white/10">
+        <figure class="text-center">
+<svg viewBox="0 0 220 182" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Hexagram 4, Youthful Folly: six lines read from the bottom up — broken, solid, broken, solid, broken, broken" style="width:100%;max-width:220px;height:auto;display:block;margin:0 auto;"><rect x="10" y="10" width="88" height="13" rx="6.5" fill="#d4a843"/><rect x="122" y="10" width="88" height="13" rx="6.5" fill="#d4a843"/><rect x="10" y="38" width="88" height="13" rx="6.5" fill="#d4a843"/><rect x="122" y="38" width="88" height="13" rx="6.5" fill="#d4a843"/><rect x="10" y="66" width="200" height="13" rx="6.5" fill="#d4a843"/><rect x="10" y="94" width="88" height="13" rx="6.5" fill="#d4a843"/><rect x="122" y="94" width="88" height="13" rx="6.5" fill="#d4a843"/><rect x="10" y="122" width="200" height="13" rx="6.5" fill="#d4a843"/><rect x="10" y="150" width="88" height="13" rx="6.5" fill="#d4a843"/><rect x="122" y="150" width="88" height="13" rx="6.5" fill="#d4a843"/></svg>
+          <figcaption class="text-cosmic-mist/80 text-sm mt-4">Hexagram 4 — Youthful Folly. Six lines, read bottom to top: broken, solid, broken, solid, broken, broken. A solid line is yang, a broken line is yin.</figcaption>
+        </figure>
+      </div>
+
 
       <div class="glass-card rounded-2xl p-8 border border-white/10">
         <h2 class="font-display text-2xl md:text-3xl text-white font-medium mb-6">The 6 Lines</h2>
         <div class="space-y-6 text-slate-300">
-          <p><strong class="text-cosmic-gold">1st Line — Investigator</strong> <span class="text-cosmic-mist">[Introspective]</span> — Every gate carries six layers of expression. This line shows one consistent behavioral tone, not a fixed personality trait.</p>
-<p><strong class="text-cosmic-gold">2nd Line — Natural</strong> <span class="text-cosmic-mist">[Hermit]</span> — Every gate carries six layers of expression. This line shows one consistent behavioral tone, not a fixed personality trait.</p>
-<p><strong class="text-cosmic-gold">3rd Line — Martyr</strong> <span class="text-cosmic-mist">[Contraction]</span> — Every gate carries six layers of expression. This line shows one consistent behavioral tone, not a fixed personality trait.</p>
-<p><strong class="text-cosmic-gold">4th Line — Opportunist</strong> <span class="text-cosmic-mist">[Network]</span> — Every gate carries six layers of expression. This line shows one consistent behavioral tone, not a fixed personality trait.</p>
-<p><strong class="text-cosmic-gold">5th Line — Heretic</strong> <span class="text-cosmic-mist">[Universal]</span> — Every gate carries six layers of expression. This line shows one consistent behavioral tone, not a fixed personality trait.</p>
-<p><strong class="text-cosmic-gold">6th Line — Peacemaker</strong> <span class="text-cosmic-mist">[Role Model]</span> — Every gate carries six layers of expression. This line shows one consistent behavioral tone, not a fixed personality trait.</p>
+          <p><strong class="text-cosmic-gold">1st Line — Investigator</strong> <span class="text-cosmic-mist">[Testing the formula]</span> — You need to research until the answer holds together, and you are willing to doubt your own explanation until the proof quietly confirms it.</p>
+          <p><strong class="text-cosmic-gold">2nd Line — Natural</strong> <span class="text-cosmic-mist">[Answers that arrive on their own]</span> — Explanations come to you naturally, without effort, and people notice — your gift is letting the answer surface instead of chasing it.</p>
+          <p><strong class="text-cosmic-gold">3rd Line — Martyr</strong> <span class="text-cosmic-mist">[Wrong answers as teachers]</span> — You learn by being wrong: each mistaken answer shows you where the logic broke, and the next formula you offer is stronger for it.</p>
+          <p><strong class="text-cosmic-gold">4th Line — Opportunist</strong> <span class="text-cosmic-mist">[Answers shared at the right time]</span> — Your answers land best when they reach the right people at the right moment, and a trusted circle helps you tell a ready answer from a rushed one.</p>
+          <p><strong class="text-cosmic-gold">5th Line — Heretic</strong> <span class="text-cosmic-mist">[The answer everyone wants]</span> — People project onto you the hope that you have the answer for all of them, and your formula helps most when it is offered as a possibility, not a verdict.</p>
+          <p><strong class="text-cosmic-gold">6th Line — Role Model</strong> <span class="text-cosmic-mist">[The wise answer]</span> — Over time you become the person whose answers carry weight because they are offered only when asked, and only after the doubt has done its work.</p>
         </div>
       </div>
 
       <div class="glass-card rounded-2xl p-8 border border-white/10">
         <h2 class="font-display text-2xl md:text-3xl text-white font-medium mb-4">Type Breakdowns</h2>
-        <p class="text-slate-300 leading-relaxed">Every Type experiences this gate differently. Manifestors may feel pressure to initiate, Generators to respond, Projectors to recognize, and Reflectors to sample. The gate itself is neutral; meaning comes from definition, context, and Strategy.</p>
+        <p class="text-slate-300 leading-relaxed">For a Manifestor, Gate 4 pushes you to announce answers and start the conversation — just remember to inform rather than declare. For a Generator or Manifesting Generator, your gut can tell a solid answer from a mental guess: a real yes feels settled in the body, not just clever in the head. For a Projector, your gift is seeing the answer inside someone else's confusion, and it is recognised when you wait for the invitation. For a Reflector, answers change with the company you keep — notice which explanations still feel true after a full lunar cycle of sampling.</p>
       </div>
 
       <div class="glass-card rounded-2xl p-8 border border-white/10">
-        <h2 class="font-display text-2xl md:text-3xl text-white font-medium mb-6">Shadow & Gift</h2>
+        <h2 class="font-display text-2xl md:text-3xl text-white font-medium mb-6">Shadow &amp; Gift</h2>
         <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
           <div>
             <h3 class="text-cosmic-gold text-sm uppercase tracking-wider font-mono mb-3">Shadow</h3>
-            <p class="text-slate-300 text-sm leading-relaxed">Shadow: expressing answers through conditioned pressure rather than correct timing.</p>
+            <p class="text-slate-300 text-sm leading-relaxed">In shadow, Gate 4 blurts answers to escape the discomfort of not knowing. You need to be right, you argue for a formula you have not tested, and the mental noise gets louder the more you insist. Underneath is the fear of looking foolish — of being the one who does not know.</p>
           </div>
           <div>
             <h3 class="text-cosmic-gold text-sm uppercase tracking-wider font-mono mb-3">Gift</h3>
-            <p class="text-slate-300 text-sm leading-relaxed">Gift: Answers as a natural gift when aligned with Strategy and Authority.</p>
+            <p class="text-slate-300 text-sm leading-relaxed">In its gift, Gate 4 offers patient, tested answers. You can sit with doubt without rushing it, let a formula prove itself, and then explain it in a way that genuinely helps someone else move forward.</p>
           </div>
         </div>
       </div>
 
       <div class="glass-card-elevated rounded-2xl p-8 border border-white/10">
         <h2 class="font-display text-2xl md:text-3xl text-white font-medium mb-4">Daily Practice</h2>
-        <p class="text-slate-300 leading-relaxed mb-4">Before answering, ask: is this my truth or my conditioning?
-- Pause before offering solutions.
-- Notice when having answers is more important than being helpful.
-- Practice admitting you do not know.</p>
+        <p class="text-slate-300 leading-relaxed mb-4">The next time you catch yourself answering too fast, pause and say — out loud or silently — “Let me sit with that.” Give the answer one full breath before it leaves you.</p>
         <ul class="list-disc pl-6 space-y-2 text-slate-300 text-sm">
-          <li>- Pause before offering solutions.</li>
-          <li>- Pause before offering solutions.</li>
-          <li>- Pause before offering solutions.</li>
+          <li>Notice the physical urge to fill a silence with an explanation.</li>
+          <li>Ask one question back before you offer your answer.</li>
+          <li>Write the answer down first and check it an hour later — does it still hold?</li>
         </ul>
+        <p class="text-slate-300 leading-relaxed mt-6"><strong class="text-cosmic-gold">Sit with this:</strong> Am I answering because the answer is ready, or because I am afraid of not knowing?</p>
       </div>
     </div>
   </section>
@@ -112,13 +174,7 @@
         <p class="text-slate-400 text-xs">Human Design 1:1 Evaluations by Ambrosio</p>
       </div>
 
-      <nav class="flex flex-wrap justify-center gap-4">
-        <a href="../gates.html" class="text-cosmic-mist hover:text-cosmic-gold transition-colors text-sm">Back to Gates</a>
-        <a href="../index.html" class="text-cosmic-mist hover:text-cosmic-gold transition-colors text-sm">Home</a>
-        <a href="../about.html" class="text-cosmic-mist hover:text-cosmic-gold transition-colors text-sm">About</a>
-        <a href="../services.html" class="text-cosmic-mist hover:text-cosmic-gold transition-colors text-sm">Services</a>
-        <a href="../resources.html" class="text-cosmic-mist hover:text-cosmic-gold transition-colors text-sm">Resources</a>
-      </nav>
+      <a href="../gates.html" class="text-cosmic-mist hover:text-cosmic-gold transition-colors text-sm">← Back to all Gates</a>
     </div>
   </footer>
 

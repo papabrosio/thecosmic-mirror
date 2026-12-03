@@ -4,386 +4,934 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>All 64 Gates | The Cosmic Mirror</title>
-  <meta name="description" content="Quick directory of all 64 Human Design Gates. Tap any Gate to expand its overview, then follow the link for the complete guide with all 6 lines, Type breakdowns, shadow, gift, and daily practice.">
+  <meta name="description" content="Browse all 64 Human Design Gates. Each card gives a one-line overview &mdash; open any gate for the complete guide with all 6 lines, Type breakdowns, shadow, gift, and daily practice.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/global.css">
+    <!-- Tailwind CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            cosmic: {
+              midnight: '#0a0a2e',
+              deep: '#12123e',
+              nebula: '#1a1050',
+              violet: '#2d1b69',
+              amethyst: '#4a1e8a',
+              glow: '#7c3aed',
+              gold: '#d4a843',
+              goldlight: '#f0d78c',
+              stardust: '#e8e0f0',
+              mist: '#c4b5fd',
+            }
+          },
+          fontFamily: {
+            display: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+            body: ['Inter', 'system-ui', 'sans-serif'],
+          },
+          animation: {
+            'float': 'float 6s ease-in-out infinite',
+            'glow': 'glow 3s ease-in-out infinite alternate',
+            'twinkle': 'twinkle 4s ease-in-out infinite',
+          },
+          keyframes: {
+            float: {
+              '0%, 100%': { transform: 'translateY(0px)' },
+              '50%': { transform: 'translateY(-20px)' },
+            },
+            glow: {
+              '0%': { boxShadow: '0 0 20px rgba(212,168,67,0.3)' },
+              '100%': { boxShadow: '0 0 40px rgba(212,168,67,0.6)' },
+            },
+            twinkle: {
+              '0%, 100%': { opacity: '0.3' },
+              '50%': { opacity: '1' },
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+<link rel="stylesheet" href="css/global.css">
+  <style>
+    /* Gates directory: page-specific layout (no fixed widths, no overflow) */
+    html, body { overflow-x: hidden; }
+    .gates-hero-orb { width: min(500px, 90vw); height: min(500px, 90vw); max-width: 100%; }
+    #gates-grid { display: grid; grid-template-columns: 1fr; gap: 1.25rem; }
+    @media (min-width: 640px) { #gates-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.5rem; } }
+    @media (min-width: 1024px) { #gates-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+    .gate-card { display: flex; flex-direction: column; min-width: 0; overflow-wrap: break-word; text-decoration: none; }
+    .gate-card-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 0.75rem; margin-bottom: 0.75rem; }
+    .gate-number { font-family: ui-monospace, monospace; font-size: 0.8rem; letter-spacing: 0.15em; color: #d4a843; border: 1px solid rgba(212, 168, 67, 0.35); border-radius: 9999px; padding: 0.3rem 0.7rem; line-height: 1; white-space: nowrap; }
+    .gate-glyph { font-size: 1.9rem; line-height: 1; color: rgba(212, 168, 67, 0.85); }
+    .hexagram { flex-shrink: 0; }
+    .gate-center { font-size: 0.7rem; letter-spacing: 0.18em; text-transform: uppercase; color: #a78bfa; margin-bottom: 0.35rem; }
+    .gate-name { display: block; font-family: 'Cormorant Garamond', serif; font-size: 1.45rem; line-height: 1.2; font-weight: 600; color: #fff; margin-bottom: 0.5rem; }
+    .gate-card:hover .gate-name, .gate-card:focus-visible .gate-name { color: #d4a843; }
+    .gate-teaser { display: block; font-size: 0.925rem; line-height: 1.6; color: #cbd5e1; flex-grow: 1; }
+    .gate-more { display: block; margin-top: 1rem; padding-top: 0.85rem; border-top: 1px solid rgba(255, 255, 255, 0.08); font-size: 0.85rem; color: #d4a843; }
+    .gate-search-wrap { display: flex; flex-direction: column; gap: 0.75rem; max-width: 42rem; margin: 0 auto 2.5rem; padding: 0 1.5rem; }
+    @media (min-width: 640px) { .gate-search-wrap { flex-direction: row; } }
+    .gate-search-wrap input, .gate-search-wrap select { min-width: 0; width: 100%; background: rgba(10, 10, 46, 0.6); border: 1px solid rgba(255, 255, 255, 0.15); border-radius: 9999px; color: #e8e0f0; padding: 0.7rem 1.1rem; font-size: 0.95rem; }
+    .gate-search-wrap input { flex: 1 1 auto; }
+    .gate-search-wrap select { flex: 0 0 auto; }
+    @media (min-width: 640px) { .gate-search-wrap select { width: 13rem; } }
+    .gate-search-wrap input:focus, .gate-search-wrap select:focus { border-color: rgba(212, 168, 67, 0.45); outline: none; box-shadow: 0 0 0 4px rgba(212, 168, 67, 0.08); }
+    #gate-no-results { display: none; }
+  </style>
 </head>
 <body class="bg-cosmic-midnight text-cosmic-stardust font-body antialiased relative">
   <div class="fixed inset-0 bg-gradient-to-b from-slate-950/30 via-transparent to-slate-950/20 pointer-events-none z-0" aria-hidden="true"></div>
 
-  <!-- Navigation -->
-  <nav class="w-full fixed top-0 left-0 bg-slate-950/85 backdrop-blur-md border-b border-white/5 z-50 py-2 px-6">
-    <div class="max-w-7xl mx-auto grid grid-cols-3 items-center py-4 px-6">
-      <div class="flex justify-start">
+  <!-- Navigation (the single nav on this page) -->
+  <nav class="w-full fixed top-0 left-0 bg-slate-950/85 backdrop-blur-md border-b border-white/5 z-50" aria-label="Main navigation">
+    <div class="max-w-7xl mx-auto flex items-center justify-between gap-4 py-3 px-4 sm:px-6">
+      <a href="index.html" class="block w-full max-w-[200px] sm:max-w-[260px] md:max-w-[320px] focus:outline-none transition-transform duration-300 hover:scale-[1.02] shrink-0">
+        <img src="assets/images/lunar-phases-header.png" alt="The Cosmic Mirror" class="w-full h-auto object-contain block">
+      </a>
+      <div class="hidden md:flex items-center gap-6 shrink-0">
         <a href="index.html" class="text-cosmic-mist hover:text-cosmic-gold transition-colors text-sm">Home</a>
-      </div>
-      <div class="flex justify-center">
-        <a href="index.html" class="block w-full max-w-[200px] sm:max-w-[260px] md:max-w-[320px] focus:outline-none transition-transform duration-300 hover:scale-[1.02]">
-          <img src="../assets/images/lunar-phases-header.png" alt="The Cosmic Mirror" class="w-full h-auto object-contain block mx-auto">
-        </a>
-      </div>
-      <div class="flex justify-end gap-6">
         <a href="about.html" class="text-cosmic-mist hover:text-cosmic-gold transition-colors text-sm">About</a>
         <a href="services.html" class="text-cosmic-mist hover:text-cosmic-gold transition-colors text-sm">Services</a>
         <a href="resources.html" class="text-cosmic-mist hover:text-cosmic-gold transition-colors text-sm">Resources</a>
+        <a href="gates.html" class="text-cosmic-gold transition-colors text-sm" aria-current="page">Gates</a>
       </div>
+      <button id="menu-toggle" class="md:hidden flex items-center gap-2 text-cosmic-gold border border-cosmic-gold/30 rounded-full px-4 py-2 text-xs uppercase tracking-wider hover:bg-cosmic-gold/5 transition-colors shrink-0" aria-expanded="false" aria-controls="mobile-menu-overlay">
+        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+        </svg>
+        Menu
+      </button>
     </div>
   </nav>
 
-  <!-- Mobile Nav Overlay -->
-  <div id="mobile-nav-overlay" class="fixed inset-0 bg-cosmic-midnight/98 backdrop-blur-md z-40 flex flex-col items-center justify-center gap-8 translate-x-full transition-transform duration-500 md:hidden">
+  <!-- Mobile Nav Overlay (opened by js/nav.js via #menu-toggle) -->
+  <div id="mobile-menu-overlay" class="fixed inset-0 bg-cosmic-midnight/98 backdrop-blur-md z-40 flex flex-col items-center justify-center gap-8 opacity-0 pointer-events-none transition-opacity duration-300 md:hidden">
     <a href="index.html" class="text-2xl font-display text-white hover:text-cosmic-gold transition-colors">Home</a>
     <a href="about.html" class="text-2xl font-display text-white hover:text-cosmic-gold transition-colors">About</a>
     <a href="services.html" class="text-2xl font-display text-white hover:text-cosmic-gold transition-colors">Services</a>
     <a href="resources.html" class="text-2xl font-display text-white hover:text-cosmic-gold transition-colors">Resources</a>
-    <button id="mobile-close" class="absolute top-6 right-6 text-cosmic-gold">
-      <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
+    <a href="gates.html" class="text-2xl font-display text-cosmic-gold transition-colors" aria-current="page">Gates</a>
+    <button id="mobile-close" class="absolute top-6 right-6 text-cosmic-gold" aria-label="Close menu">
+      <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
         <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
       </svg>
     </button>
   </div>
 
   <!-- Page Hero -->
-  <section class="relative pt-32 pb-16 overflow-hidden">
+  <section class="relative pt-32 pb-12 sm:pb-16 overflow-hidden">
     <div class="absolute inset-0 bg-gradient-to-b from-cosmic-nebula via-cosmic-deep to-cosmic-midnight"></div>
-    <div class="absolute top-1/4 left-1/3 w-[500px] h-[500px] bg-cosmic-gold/10 rounded-full blur-3xl"></div>
+    <div class="gates-hero-orb absolute top-1/4 left-1/3 bg-cosmic-gold/10 rounded-full blur-3xl" aria-hidden="true"></div>
     <div class="relative z-10 max-w-4xl mx-auto px-6 text-center">
       <p class="text-cosmic-gold uppercase tracking-[0.3em] text-sm mb-6 font-medium">Encyclopedia</p>
-      <h1 class="font-display text-5xl md:text-7xl font-bold text-white mb-6">All 64 Gates</h1>
-      <p class="text-xl text-cosmic-mist max-w-3xl mx-auto leading-relaxed">
-        Tap any Gate to expand its overview, then follow the link for the complete guide with all 6 lines, Type breakdowns, shadow, gift, and daily practice.
+      <h1 class="font-display text-4xl sm:text-5xl md:text-7xl font-bold text-white mb-6">All 64 Gates</h1>
+      <p class="text-lg sm:text-xl text-cosmic-mist max-w-3xl mx-auto leading-relaxed">
+        Browse all 64 Human Design Gates. Each card gives a one-line overview &mdash; open any gate for the complete guide with all 6 lines, Type breakdowns, shadow, gift, and daily practice.
       </p>
+      <p class="mt-6"><span class="encyclopedia-badge inline-block rounded-full px-4 py-1.5 text-xs tracking-widest uppercase">64 gates &middot; 9 centers</span></p>
     </div>
   </section>
 
   <!-- Gates Directory -->
-  <section class="py-16 relative z-10">
-    <div class="max-w-5xl mx-auto px-6">
-      <div id="gates-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
-        
-        <a href="gates/01.html" class="glass-panel rounded-lg p-4 border border-white/5 text-left hover:border-cosmic-gold/30 transition-colors group">
-          <span class="text-xs text-cosmic-gold font-mono">01</span>
-          <span class="text-white font-medium group-hover:text-cosmic-gold transition-colors"> — Creative Expression</span>
-        </a>
-
-        <a href="gates/02.html" class="glass-panel rounded-lg p-4 border border-white/5 text-left hover:border-cosmic-gold/30 transition-colors group">
-          <span class="text-xs text-cosmic-gold font-mono">02</span>
-          <span class="text-white font-medium group-hover:text-cosmic-gold transition-colors"> — Direction of the Self</span>
-        </a>
-
-        <a href="gates/03.html" class="glass-panel rounded-lg p-4 border border-white/5 text-left hover:border-cosmic-gold/30 transition-colors group">
-          <span class="text-xs text-cosmic-gold font-mono">03</span>
-          <span class="text-white font-medium group-hover:text-cosmic-gold transition-colors"> — Ordering</span>
-        </a>
-
-        <a href="gates/04.html" class="glass-panel rounded-lg p-4 border border-white/5 text-left hover:border-cosmic-gold/30 transition-colors group">
-          <span class="text-xs text-cosmic-gold font-mono">04</span>
-          <span class="text-white font-medium group-hover:text-cosmic-gold transition-colors"> — Answers</span>
-        </a>
-
-        <a href="gates/05.html" class="glass-panel rounded-lg p-4 border border-white/5 text-left hover:border-cosmic-gold/30 transition-colors group">
-          <span class="text-xs text-cosmic-gold font-mono">05</span>
-          <span class="text-white font-medium group-hover:text-cosmic-gold transition-colors"> — Fixed Rhythms</span>
-        </a>
-
-        <a href="gates/06.html" class="glass-panel rounded-lg p-4 border border-white/5 text-left hover:border-cosmic-gold/30 transition-colors group">
-          <span class="text-xs text-cosmic-gold font-mono">06</span>
-          <span class="text-white font-medium group-hover:text-cosmic-gold transition-colors"> — Friction</span>
-        </a>
-
-        <a href="gates/07.html" class="glass-panel rounded-lg p-4 border border-white/5 text-left hover:border-cosmic-gold/30 transition-colors group">
-          <span class="text-xs text-cosmic-gold font-mono">07</span>
-          <span class="text-white font-medium group-hover:text-cosmic-gold transition-colors"> — Role of the Self</span>
-        </a>
-
-        <a href="gates/08.html" class="glass-panel rounded-lg p-4 border border-white/5 text-left hover:border-cosmic-gold/30 transition-colors group">
-          <span class="text-xs text-cosmic-gold font-mono">08</span>
-          <span class="text-white font-medium group-hover:text-cosmic-gold transition-colors"> — Contribution</span>
-        </a>
-
-        <a href="gates/09.html" class="glass-panel rounded-lg p-4 border border-white/5 text-left hover:border-cosmic-gold/30 transition-colors group">
-          <span class="text-xs text-cosmic-gold font-mono">09</span>
-          <span class="text-white font-medium group-hover:text-cosmic-gold transition-colors"> — Focus</span>
-        </a>
-
-        <a href="gates/10.html" class="glass-panel rounded-lg p-4 border border-white/5 text-left hover:border-cosmic-gold/30 transition-colors group">
-          <span class="text-xs text-cosmic-gold font-mono">10</span>
-          <span class="text-white font-medium group-hover:text-cosmic-gold transition-colors"> — Behavior of the Self</span>
-        </a>
-
-        <a href="gates/11.html" class="glass-panel rounded-lg p-4 border border-white/5 text-left hover:border-cosmic-gold/30 transition-colors group">
-          <span class="text-xs text-cosmic-gold font-mono">11</span>
-          <span class="text-white font-medium group-hover:text-cosmic-gold transition-colors"> — Ideas</span>
-        </a>
-
-        <a href="gates/12.html" class="glass-panel rounded-lg p-4 border border-white/5 text-left hover:border-cosmic-gold/30 transition-colors group">
-          <span class="text-xs text-cosmic-gold font-mono">12</span>
-          <span class="text-white font-medium group-hover:text-cosmic-gold transition-colors"> — Caution</span>
-        </a>
-
-        <a href="gates/13.html" class="glass-panel rounded-lg p-4 border border-white/5 text-left hover:border-cosmic-gold/30 transition-colors group">
-          <span class="text-xs text-cosmic-gold font-mono">13</span>
-          <span class="text-white font-medium group-hover:text-cosmic-gold transition-colors"> — The Listener</span>
-        </a>
-
-        <a href="gates/14.html" class="glass-panel rounded-lg p-4 border border-white/5 text-left hover:border-cosmic-gold/30 transition-colors group">
-          <span class="text-xs text-cosmic-gold font-mono">14</span>
-          <span class="text-white font-medium group-hover:text-cosmic-gold transition-colors"> — Power Skills</span>
-        </a>
-
-        <a href="gates/15.html" class="glass-panel rounded-lg p-4 border border-white/5 text-left hover:border-cosmic-gold/30 transition-colors group">
-          <span class="text-xs text-cosmic-gold font-mono">15</span>
-          <span class="text-white font-medium group-hover:text-cosmic-gold transition-colors"> — Extremes</span>
-        </a>
-
-        <a href="gates/16.html" class="glass-panel rounded-lg p-4 border border-white/5 text-left hover:border-cosmic-gold/30 transition-colors group">
-          <span class="text-xs text-cosmic-gold font-mono">16</span>
-          <span class="text-white font-medium group-hover:text-cosmic-gold transition-colors"> — Skills</span>
-        </a>
-
-        <a href="gates/17.html" class="glass-panel rounded-lg p-4 border border-white/5 text-left hover:border-cosmic-gold/30 transition-colors group">
-          <span class="text-xs text-cosmic-gold font-mono">17</span>
-          <span class="text-white font-medium group-hover:text-cosmic-gold transition-colors"> — Opinions</span>
-        </a>
-
-        <a href="gates/18.html" class="glass-panel rounded-lg p-4 border border-white/5 text-left hover:border-cosmic-gold/30 transition-colors group">
-          <span class="text-xs text-cosmic-gold font-mono">18</span>
-          <span class="text-white font-medium group-hover:text-cosmic-gold transition-colors"> — Correction</span>
-        </a>
-
-        <a href="gates/19.html" class="glass-panel rounded-lg p-4 border border-white/5 text-left hover:border-cosmic-gold/30 transition-colors group">
-          <span class="text-xs text-cosmic-gold font-mono">19</span>
-          <span class="text-white font-medium group-hover:text-cosmic-gold transition-colors"> — Wanting</span>
-        </a>
-
-        <a href="gates/20.html" class="glass-panel rounded-lg p-4 border border-white/5 text-left hover:border-cosmic-gold/30 transition-colors group">
-          <span class="text-xs text-cosmic-gold font-mono">20</span>
-          <span class="text-white font-medium group-hover:text-cosmic-gold transition-colors"> — The Now</span>
-        </a>
-
-        <a href="gates/21.html" class="glass-panel rounded-lg p-4 border border-white/5 text-left hover:border-cosmic-gold/30 transition-colors group">
-          <span class="text-xs text-cosmic-gold font-mono">21</span>
-          <span class="text-white font-medium group-hover:text-cosmic-gold transition-colors"> — Control</span>
-        </a>
-
-        <a href="gates/22.html" class="glass-panel rounded-lg p-4 border border-white/5 text-left hover:border-cosmic-gold/30 transition-colors group">
-          <span class="text-xs text-cosmic-gold font-mono">22</span>
-          <span class="text-white font-medium group-hover:text-cosmic-gold transition-colors"> — Grace</span>
-        </a>
-
-        <a href="gates/23.html" class="glass-panel rounded-lg p-4 border border-white/5 text-left hover:border-cosmic-gold/30 transition-colors group">
-          <span class="text-xs text-cosmic-gold font-mono">23</span>
-          <span class="text-white font-medium group-hover:text-cosmic-gold transition-colors"> — Assimilation</span>
-        </a>
-
-        <a href="gates/24.html" class="glass-panel rounded-lg p-4 border border-white/5 text-left hover:border-cosmic-gold/30 transition-colors group">
-          <span class="text-xs text-cosmic-gold font-mono">24</span>
-          <span class="text-white font-medium group-hover:text-cosmic-gold transition-colors"> — Rationalization</span>
-        </a>
-
-        <a href="gates/25.html" class="glass-panel rounded-lg p-4 border border-white/5 text-left hover:border-cosmic-gold/30 transition-colors group">
-          <span class="text-xs text-cosmic-gold font-mono">25</span>
-          <span class="text-white font-medium group-hover:text-cosmic-gold transition-colors"> — Innocence</span>
-        </a>
-
-        <a href="gates/26.html" class="glass-panel rounded-lg p-4 border border-white/5 text-left hover:border-cosmic-gold/30 transition-colors group">
-          <span class="text-xs text-cosmic-gold font-mono">26</span>
-          <span class="text-white font-medium group-hover:text-cosmic-gold transition-colors"> — The Egoist</span>
-        </a>
-
-        <a href="gates/27.html" class="glass-panel rounded-lg p-4 border border-white/5 text-left hover:border-cosmic-gold/30 transition-colors group">
-          <span class="text-xs text-cosmic-gold font-mono">27</span>
-          <span class="text-white font-medium group-hover:text-cosmic-gold transition-colors"> — Caring</span>
-        </a>
-
-        <a href="gates/28.html" class="glass-panel rounded-lg p-4 border border-white/5 text-left hover:border-cosmic-gold/30 transition-colors group">
-          <span class="text-xs text-cosmic-gold font-mono">28</span>
-          <span class="text-white font-medium group-hover:text-cosmic-gold transition-colors"> — The Game Player</span>
-        </a>
-
-        <a href="gates/29.html" class="glass-panel rounded-lg p-4 border border-white/5 text-left hover:border-cosmic-gold/30 transition-colors group">
-          <span class="text-xs text-cosmic-gold font-mono">29</span>
-          <span class="text-white font-medium group-hover:text-cosmic-gold transition-colors"> — Commitment</span>
-        </a>
-
-        <a href="gates/30.html" class="glass-panel rounded-lg p-4 border border-white/5 text-left hover:border-cosmic-gold/30 transition-colors group">
-          <span class="text-xs text-cosmic-gold font-mono">30</span>
-          <span class="text-white font-medium group-hover:text-cosmic-gold transition-colors"> — Desire</span>
-        </a>
-
-        <a href="gates/31.html" class="glass-panel rounded-lg p-4 border border-white/5 text-left hover:border-cosmic-gold/30 transition-colors group">
-          <span class="text-xs text-cosmic-gold font-mono">31</span>
-          <span class="text-white font-medium group-hover:text-cosmic-gold transition-colors"> — Influence</span>
-        </a>
-
-        <a href="gates/32.html" class="glass-panel rounded-lg p-4 border border-white/5 text-left hover:border-cosmic-gold/30 transition-colors group">
-          <span class="text-xs text-cosmic-gold font-mono">32</span>
-          <span class="text-white font-medium group-hover:text-cosmic-gold transition-colors"> — Continuity</span>
-        </a>
-
-        <a href="gates/33.html" class="glass-panel rounded-lg p-4 border border-white/5 text-left hover:border-cosmic-gold/30 transition-colors group">
-          <span class="text-xs text-cosmic-gold font-mono">33</span>
-          <span class="text-white font-medium group-hover:text-cosmic-gold transition-colors"> — Privacy</span>
-        </a>
-
-        <a href="gates/34.html" class="glass-panel rounded-lg p-4 border border-white/5 text-left hover:border-cosmic-gold/30 transition-colors group">
-          <span class="text-xs text-cosmic-gold font-mono">34</span>
-          <span class="text-white font-medium group-hover:text-cosmic-gold transition-colors"> — Power</span>
-        </a>
-
-        <a href="gates/35.html" class="glass-panel rounded-lg p-4 border border-white/5 text-left hover:border-cosmic-gold/30 transition-colors group">
-          <span class="text-xs text-cosmic-gold font-mono">35</span>
-          <span class="text-white font-medium group-hover:text-cosmic-gold transition-colors"> — Change</span>
-        </a>
-
-        <a href="gates/36.html" class="glass-panel rounded-lg p-4 border border-white/5 text-left hover:border-cosmic-gold/30 transition-colors group">
-          <span class="text-xs text-cosmic-gold font-mono">36</span>
-          <span class="text-white font-medium group-hover:text-cosmic-gold transition-colors"> — Crisis</span>
-        </a>
-
-        <a href="gates/37.html" class="glass-panel rounded-lg p-4 border border-white/5 text-left hover:border-cosmic-gold/30 transition-colors group">
-          <span class="text-xs text-cosmic-gold font-mono">37</span>
-          <span class="text-white font-medium group-hover:text-cosmic-gold transition-colors"> — Friendship</span>
-        </a>
-
-        <a href="gates/38.html" class="glass-panel rounded-lg p-4 border border-white/5 text-left hover:border-cosmic-gold/30 transition-colors group">
-          <span class="text-xs text-cosmic-gold font-mono">38</span>
-          <span class="text-white font-medium group-hover:text-cosmic-gold transition-colors"> — The Fighter</span>
-        </a>
-
-        <a href="gates/39.html" class="glass-panel rounded-lg p-4 border border-white/5 text-left hover:border-cosmic-gold/30 transition-colors group">
-          <span class="text-xs text-cosmic-gold font-mono">39</span>
-          <span class="text-white font-medium group-hover:text-cosmic-gold transition-colors"> — Provocation</span>
-        </a>
-
-        <a href="gates/40.html" class="glass-panel rounded-lg p-4 border border-white/5 text-left hover:border-cosmic-gold/30 transition-colors group">
-          <span class="text-xs text-cosmic-gold font-mono">40</span>
-          <span class="text-white font-medium group-hover:text-cosmic-gold transition-colors"> — Aloneness</span>
-        </a>
-
-        <a href="gates/41.html" class="glass-panel rounded-lg p-4 border border-white/5 text-left hover:border-cosmic-gold/30 transition-colors group">
-          <span class="text-xs text-cosmic-gold font-mono">41</span>
-          <span class="text-white font-medium group-hover:text-cosmic-gold transition-colors"> — Contraction</span>
-        </a>
-
-        <a href="gates/42.html" class="glass-panel rounded-lg p-4 border border-white/5 text-left hover:border-cosmic-gold/30 transition-colors group">
-          <span class="text-xs text-cosmic-gold font-mono">42</span>
-          <span class="text-white font-medium group-hover:text-cosmic-gold transition-colors"> — Growth</span>
-        </a>
-
-        <a href="gates/43.html" class="glass-panel rounded-lg p-4 border border-white/5 text-left hover:border-cosmic-gold/30 transition-colors group">
-          <span class="text-xs text-cosmic-gold font-mono">43</span>
-          <span class="text-white font-medium group-hover:text-cosmic-gold transition-colors"> — Insight</span>
-        </a>
-
-        <a href="gates/44.html" class="glass-panel rounded-lg p-4 border border-white/5 text-left hover:border-cosmic-gold/30 transition-colors group">
-          <span class="text-xs text-cosmic-gold font-mono">44</span>
-          <span class="text-white font-medium group-hover:text-cosmic-gold transition-colors"> — Alertness</span>
-        </a>
-
-        <a href="gates/45.html" class="glass-panel rounded-lg p-4 border border-white/5 text-left hover:border-cosmic-gold/30 transition-colors group">
-          <span class="text-xs text-cosmic-gold font-mono">45</span>
-          <span class="text-white font-medium group-hover:text-cosmic-gold transition-colors"> — Gatherer</span>
-        </a>
-
-        <a href="gates/46.html" class="glass-panel rounded-lg p-4 border border-white/5 text-left hover:border-cosmic-gold/30 transition-colors group">
-          <span class="text-xs text-cosmic-gold font-mono">46</span>
-          <span class="text-white font-medium group-hover:text-cosmic-gold transition-colors"> — Determination of the Self</span>
-        </a>
-
-        <a href="gates/47.html" class="glass-panel rounded-lg p-4 border border-white/5 text-left hover:border-cosmic-gold/30 transition-colors group">
-          <span class="text-xs text-cosmic-gold font-mono">47</span>
-          <span class="text-white font-medium group-hover:text-cosmic-gold transition-colors"> — Realization</span>
-        </a>
-
-        <a href="gates/48.html" class="glass-panel rounded-lg p-4 border border-white/5 text-left hover:border-cosmic-gold/30 transition-colors group">
-          <span class="text-xs text-cosmic-gold font-mono">48</span>
-          <span class="text-white font-medium group-hover:text-cosmic-gold transition-colors"> — Depth</span>
-        </a>
-
-        <a href="gates/49.html" class="glass-panel rounded-lg p-4 border border-white/5 text-left hover:border-cosmic-gold/30 transition-colors group">
-          <span class="text-xs text-cosmic-gold font-mono">49</span>
-          <span class="text-white font-medium group-hover:text-cosmic-gold transition-colors"> — Principles</span>
-        </a>
-
-        <a href="gates/50.html" class="glass-panel rounded-lg p-4 border border-white/5 text-left hover:border-cosmic-gold/30 transition-colors group">
-          <span class="text-xs text-cosmic-gold font-mono">50</span>
-          <span class="text-white font-medium group-hover:text-cosmic-gold transition-colors"> — Values</span>
-        </a>
-
-        <a href="gates/51.html" class="glass-panel rounded-lg p-4 border border-white/5 text-left hover:border-cosmic-gold/30 transition-colors group">
-          <span class="text-xs text-cosmic-gold font-mono">51</span>
-          <span class="text-white font-medium group-hover:text-cosmic-gold transition-colors"> — Shock</span>
-        </a>
-
-        <a href="gates/52.html" class="glass-panel rounded-lg p-4 border border-white/5 text-left hover:border-cosmic-gold/30 transition-colors group">
-          <span class="text-xs text-cosmic-gold font-mono">52</span>
-          <span class="text-white font-medium group-hover:text-cosmic-gold transition-colors"> — Stillness</span>
-        </a>
-
-        <a href="gates/53.html" class="glass-panel rounded-lg p-4 border border-white/5 text-left hover:border-cosmic-gold/30 transition-colors group">
-          <span class="text-xs text-cosmic-gold font-mono">53</span>
-          <span class="text-white font-medium group-hover:text-cosmic-gold transition-colors"> — Beginnings</span>
-        </a>
-
-        <a href="gates/54.html" class="glass-panel rounded-lg p-4 border border-white/5 text-left hover:border-cosmic-gold/30 transition-colors group">
-          <span class="text-xs text-cosmic-gold font-mono">54</span>
-          <span class="text-white font-medium group-hover:text-cosmic-gold transition-colors"> — Ambition</span>
-        </a>
-
-        <a href="gates/55.html" class="glass-panel rounded-lg p-4 border border-white/5 text-left hover:border-cosmic-gold/30 transition-colors group">
-          <span class="text-xs text-cosmic-gold font-mono">55</span>
-          <span class="text-white font-medium group-hover:text-cosmic-gold transition-colors"> — Spirit</span>
-        </a>
-
-        <a href="gates/56.html" class="glass-panel rounded-lg p-4 border border-white/5 text-left hover:border-cosmic-gold/30 transition-colors group">
-          <span class="text-xs text-cosmic-gold font-mono">56</span>
-          <span class="text-white font-medium group-hover:text-cosmic-gold transition-colors"> — Stimulation</span>
-        </a>
-
-        <a href="gates/57.html" class="glass-panel rounded-lg p-4 border border-white/5 text-left hover:border-cosmic-gold/30 transition-colors group">
-          <span class="text-xs text-cosmic-gold font-mono">57</span>
-          <span class="text-white font-medium group-hover:text-cosmic-gold transition-colors"> — Intuition</span>
-        </a>
-
-        <a href="gates/58.html" class="glass-panel rounded-lg p-4 border border-white/5 text-left hover:border-cosmic-gold/30 transition-colors group">
-          <span class="text-xs text-cosmic-gold font-mono">58</span>
-          <span class="text-white font-medium group-hover:text-cosmic-gold transition-colors"> — Joy</span>
-        </a>
-
-        <a href="gates/59.html" class="glass-panel rounded-lg p-4 border border-white/5 text-left hover:border-cosmic-gold/30 transition-colors group">
-          <span class="text-xs text-cosmic-gold font-mono">59</span>
-          <span class="text-white font-medium group-hover:text-cosmic-gold transition-colors"> — Sexuality</span>
-        </a>
-
-        <a href="gates/60.html" class="glass-panel rounded-lg p-4 border border-white/5 text-left hover:border-cosmic-gold/30 transition-colors group">
-          <span class="text-xs text-cosmic-gold font-mono">60</span>
-          <span class="text-white font-medium group-hover:text-cosmic-gold transition-colors"> — Limitation</span>
-        </a>
-
-        <a href="gates/61.html" class="glass-panel rounded-lg p-4 border border-white/5 text-left hover:border-cosmic-gold/30 transition-colors group">
-          <span class="text-xs text-cosmic-gold font-mono">61</span>
-          <span class="text-white font-medium group-hover:text-cosmic-gold transition-colors"> — Inner Truth</span>
-        </a>
-
-        <a href="gates/62.html" class="glass-panel rounded-lg p-4 border border-white/5 text-left hover:border-cosmic-gold/30 transition-colors group">
-          <span class="text-xs text-cosmic-gold font-mono">62</span>
-          <span class="text-white font-medium group-hover:text-cosmic-gold transition-colors"> — Details</span>
-        </a>
-
-        <a href="gates/63.html" class="glass-panel rounded-lg p-4 border border-white/5 text-left hover:border-cosmic-gold/30 transition-colors group">
-          <span class="text-xs text-cosmic-gold font-mono">63</span>
-          <span class="text-white font-medium group-hover:text-cosmic-gold transition-colors"> — Doubt</span>
-        </a>
-
-        <a href="gates/64.html" class="glass-panel rounded-lg p-4 border border-white/5 text-left hover:border-cosmic-gold/30 transition-colors group">
-          <span class="text-xs text-cosmic-gold font-mono">64</span>
-          <span class="text-white font-medium group-hover:text-cosmic-gold transition-colors"> — Confusion</span>
-        </a>
-
+  <section class="py-12 sm:py-16 relative z-10">
+    <div class="max-w-7xl mx-auto">
+      <div class="gate-search-wrap">
+        <label class="sr-only" for="gate-search">Search gates</label>
+        <input id="gate-search" type="search" placeholder="Search by gate name, number or theme&hellip;" autocomplete="off">
+        <label class="sr-only" for="gate-filter">Filter by center</label>
+        <select id="gate-filter">
+          <option value="all">All centers</option>
+          <option value="head">Head</option>
+          <option value="ajna">Ajna</option>
+          <option value="throat">Throat</option>
+          <option value="g-center">G Center</option>
+          <option value="heart">Heart</option>
+          <option value="solar-plexus">Solar Plexus</option>
+          <option value="sacral">Sacral</option>
+          <option value="spleen">Spleen</option>
+          <option value="root">Root</option>
+        </select>
       </div>
+      <div id="gates-grid" class="px-4 sm:px-6">
+        <a href="gates/01.html" class="gate-card glass-card encyclopedia-card rounded-2xl p-5 sm:p-6 border border-white/10 text-left group" data-category="g-center" data-center="G Center">
+          <span class="gate-card-top">
+            <span class="gate-number">01</span>
+            <span class="gate-glyph" aria-hidden="true">䷀</span>
+            <svg class="hexagram" width="34" height="44" viewBox="0 0 34 44" role="img" aria-label="Hexagram 1" focusable="false"><rect x="0" y="2" width="34" height="4" rx="2" fill="#d4a843"/><rect x="0" y="9" width="34" height="4" rx="2" fill="#d4a843"/><rect x="0" y="16" width="34" height="4" rx="2" fill="#d4a843"/><rect x="0" y="23" width="34" height="4" rx="2" fill="#d4a843"/><rect x="0" y="30" width="34" height="4" rx="2" fill="#d4a843"/><rect x="0" y="37" width="34" height="4" rx="2" fill="#d4a843"/></svg>
+          </span>
+          <span class="gate-center">G Center</span>
+          <span class="gate-name">Gate 1 &mdash; Creative Expression</span>
+          <span class="gate-teaser">The drive to express your own creativity, in your own way, and be seen for it.</span>
+          <span class="gate-more">Read the full guide <span aria-hidden="true">&rarr;</span></span>
+        </a>
+
+        <a href="gates/02.html" class="gate-card glass-card encyclopedia-card rounded-2xl p-5 sm:p-6 border border-white/10 text-left group" data-category="g-center" data-center="G Center">
+          <span class="gate-card-top">
+            <span class="gate-number">02</span>
+            <span class="gate-glyph" aria-hidden="true">䷁</span>
+            <svg class="hexagram" width="34" height="44" viewBox="0 0 34 44" role="img" aria-label="Hexagram 2" focusable="false"><rect x="0" y="2" width="15" height="4" rx="2" fill="#8b7fc7"/><rect x="19" y="2" width="15" height="4" rx="2" fill="#8b7fc7"/><rect x="0" y="9" width="15" height="4" rx="2" fill="#8b7fc7"/><rect x="19" y="9" width="15" height="4" rx="2" fill="#8b7fc7"/><rect x="0" y="16" width="15" height="4" rx="2" fill="#8b7fc7"/><rect x="19" y="16" width="15" height="4" rx="2" fill="#8b7fc7"/><rect x="0" y="23" width="15" height="4" rx="2" fill="#8b7fc7"/><rect x="19" y="23" width="15" height="4" rx="2" fill="#8b7fc7"/><rect x="0" y="30" width="15" height="4" rx="2" fill="#8b7fc7"/><rect x="19" y="30" width="15" height="4" rx="2" fill="#8b7fc7"/><rect x="0" y="37" width="15" height="4" rx="2" fill="#8b7fc7"/><rect x="19" y="37" width="15" height="4" rx="2" fill="#8b7fc7"/></svg>
+          </span>
+          <span class="gate-center">G Center</span>
+          <span class="gate-name">Gate 2 &mdash; Direction of the Self</span>
+          <span class="gate-teaser">A quiet inner compass for where your life is headed — and trusting it.</span>
+          <span class="gate-more">Read the full guide <span aria-hidden="true">&rarr;</span></span>
+        </a>
+
+        <a href="gates/03.html" class="gate-card glass-card encyclopedia-card rounded-2xl p-5 sm:p-6 border border-white/10 text-left group" data-category="sacral" data-center="Sacral">
+          <span class="gate-card-top">
+            <span class="gate-number">03</span>
+            <span class="gate-glyph" aria-hidden="true">䷂</span>
+            <svg class="hexagram" width="34" height="44" viewBox="0 0 34 44" role="img" aria-label="Hexagram 3" focusable="false"><rect x="0" y="2" width="15" height="4" rx="2" fill="#8b7fc7"/><rect x="19" y="2" width="15" height="4" rx="2" fill="#8b7fc7"/><rect x="0" y="9" width="34" height="4" rx="2" fill="#d4a843"/><rect x="0" y="16" width="15" height="4" rx="2" fill="#8b7fc7"/><rect x="19" y="16" width="15" height="4" rx="2" fill="#8b7fc7"/><rect x="0" y="23" width="15" height="4" rx="2" fill="#8b7fc7"/><rect x="19" y="23" width="15" height="4" rx="2" fill="#8b7fc7"/><rect x="0" y="30" width="15" height="4" rx="2" fill="#8b7fc7"/><rect x="19" y="30" width="15" height="4" rx="2" fill="#8b7fc7"/><rect x="0" y="37" width="34" height="4" rx="2" fill="#d4a843"/></svg>
+          </span>
+          <span class="gate-center">Sacral</span>
+          <span class="gate-name">Gate 3 &mdash; Ordering</span>
+          <span class="gate-teaser">New ideas pushing through early chaos, finding order as they take shape.</span>
+          <span class="gate-more">Read the full guide <span aria-hidden="true">&rarr;</span></span>
+        </a>
+
+        <a href="gates/04.html" class="gate-card glass-card encyclopedia-card rounded-2xl p-5 sm:p-6 border border-white/10 text-left group" data-category="ajna" data-center="Ajna">
+          <span class="gate-card-top">
+            <span class="gate-number">04</span>
+            <span class="gate-glyph" aria-hidden="true">䷃</span>
+            <svg class="hexagram" width="34" height="44" viewBox="0 0 34 44" role="img" aria-label="Hexagram 4" focusable="false"><rect x="0" y="2" width="34" height="4" rx="2" fill="#d4a843"/><rect x="0" y="9" width="15" height="4" rx="2" fill="#8b7fc7"/><rect x="19" y="9" width="15" height="4" rx="2" fill="#8b7fc7"/><rect x="0" y="16" width="15" height="4" rx="2" fill="#8b7fc7"/><rect x="19" y="16" width="15" height="4" rx="2" fill="#8b7fc7"/><rect x="0" y="23" width="15" height="4" rx="2" fill="#8b7fc7"/><rect x="19" y="23" width="15" height="4" rx="2" fill="#8b7fc7"/><rect x="0" y="30" width="34" height="4" rx="2" fill="#d4a843"/><rect x="0" y="37" width="15" height="4" rx="2" fill="#8b7fc7"/><rect x="19" y="37" width="15" height="4" rx="2" fill="#8b7fc7"/></svg>
+          </span>
+          <span class="gate-center">Ajna</span>
+          <span class="gate-name">Gate 4 &mdash; Answers</span>
+          <span class="gate-teaser">The mind’s need for a logical answer before it can move forward.</span>
+          <span class="gate-more">Read the full guide <span aria-hidden="true">&rarr;</span></span>
+        </a>
+
+        <a href="gates/05.html" class="gate-card glass-card encyclopedia-card rounded-2xl p-5 sm:p-6 border border-white/10 text-left group" data-category="sacral" data-center="Sacral">
+          <span class="gate-card-top">
+            <span class="gate-number">05</span>
+            <span class="gate-glyph" aria-hidden="true">䷄</span>
+            <svg class="hexagram" width="34" height="44" viewBox="0 0 34 44" role="img" aria-label="Hexagram 5" focusable="false"><rect x="0" y="2" width="15" height="4" rx="2" fill="#8b7fc7"/><rect x="19" y="2" width="15" height="4" rx="2" fill="#8b7fc7"/><rect x="0" y="9" width="34" height="4" rx="2" fill="#d4a843"/><rect x="0" y="16" width="15" height="4" rx="2" fill="#8b7fc7"/><rect x="19" y="16" width="15" height="4" rx="2" fill="#8b7fc7"/><rect x="0" y="23" width="34" height="4" rx="2" fill="#d4a843"/><rect x="0" y="30" width="34" height="4" rx="2" fill="#d4a843"/><rect x="0" y="37" width="34" height="4" rx="2" fill="#d4a843"/></svg>
+          </span>
+          <span class="gate-center">Sacral</span>
+          <span class="gate-name">Gate 5 &mdash; Fixed Rhythms</span>
+          <span class="gate-teaser">Your own natural timing and daily rhythms — steady, and not to be rushed.</span>
+          <span class="gate-more">Read the full guide <span aria-hidden="true">&rarr;</span></span>
+        </a>
+
+        <a href="gates/06.html" class="gate-card glass-card encyclopedia-card rounded-2xl p-5 sm:p-6 border border-white/10 text-left group" data-category="solar-plexus" data-center="Solar Plexus">
+          <span class="gate-card-top">
+            <span class="gate-number">06</span>
+            <span class="gate-glyph" aria-hidden="true">䷅</span>
+            <svg class="hexagram" width="34" height="44" viewBox="0 0 34 44" role="img" aria-label="Hexagram 6" focusable="false"><rect x="0" y="2" width="34" height="4" rx="2" fill="#d4a843"/><rect x="0" y="9" width="34" height="4" rx="2" fill="#d4a843"/><rect x="0" y="16" width="34" height="4" rx="2" fill="#d4a843"/><rect x="0" y="23" width="15" height="4" rx="2" fill="#8b7fc7"/><rect x="19" y="23" width="15" height="4" rx="2" fill="#8b7fc7"/><rect x="0" y="30" width="34" height="4" rx="2" fill="#d4a843"/><rect x="0" y="37" width="15" height="4" rx="2" fill="#8b7fc7"/><rect x="19" y="37" width="15" height="4" rx="2" fill="#8b7fc7"/></svg>
+          </span>
+          <span class="gate-center">Solar Plexus</span>
+          <span class="gate-name">Gate 6 &mdash; Friction</span>
+          <span class="gate-teaser">Emotional honesty that tests closeness — friction that can deepen intimacy.</span>
+          <span class="gate-more">Read the full guide <span aria-hidden="true">&rarr;</span></span>
+        </a>
+
+        <a href="gates/07.html" class="gate-card glass-card encyclopedia-card rounded-2xl p-5 sm:p-6 border border-white/10 text-left group" data-category="g-center" data-center="G Center">
+          <span class="gate-card-top">
+            <span class="gate-number">07</span>
+            <span class="gate-glyph" aria-hidden="true">䷆</span>
+            <svg class="hexagram" width="34" height="44" viewBox="0 0 34 44" role="img" aria-label="Hexagram 7" focusable="false"><rect x="0" y="2" width="15" height="4" rx="2" fill="#8b7fc7"/><rect x="19" y="2" width="15" height="4" rx="2" fill="#8b7fc7"/><rect x="0" y="9" width="15" height="4" rx="2" fill="#8b7fc7"/><rect x="19" y="9" width="15" height="4" rx="2" fill="#8b7fc7"/><rect x="0" y="16" width="15" height="4" rx="2" fill="#8b7fc7"/><rect x="19" y="16" width="15" height="4" rx="2" fill="#8b7fc7"/><rect x="0" y="23" width="15" height="4" rx="2" fill="#8b7fc7"/><rect x="19" y="23" width="15" height="4" rx="2" fill="#8b7fc7"/><rect x="0" y="30" width="34" height="4" rx="2" fill="#d4a843"/><rect x="0" y="37" width="15" height="4" rx="2" fill="#8b7fc7"/><rect x="19" y="37" width="15" height="4" rx="2" fill="#8b7fc7"/></svg>
+          </span>
+          <span class="gate-center">G Center</span>
+          <span class="gate-name">Gate 7 &mdash; Role of the Self</span>
+          <span class="gate-teaser">Leading by example, guiding others from your own lived direction.</span>
+          <span class="gate-more">Read the full guide <span aria-hidden="true">&rarr;</span></span>
+        </a>
+
+        <a href="gates/08.html" class="gate-card glass-card encyclopedia-card rounded-2xl p-5 sm:p-6 border border-white/10 text-left group" data-category="throat" data-center="Throat">
+          <span class="gate-card-top">
+            <span class="gate-number">08</span>
+            <span class="gate-glyph" aria-hidden="true">䷇</span>
+            <svg class="hexagram" width="34" height="44" viewBox="0 0 34 44" role="img" aria-label="Hexagram 8" focusable="false"><rect x="0" y="2" width="15" height="4" rx="2" fill="#8b7fc7"/><rect x="19" y="2" width="15" height="4" rx="2" fill="#8b7fc7"/><rect x="0" y="9" width="34" height="4" rx="2" fill="#d4a843"/><rect x="0" y="16" width="15" height="4" rx="2" fill="#8b7fc7"/><rect x="19" y="16" width="15" height="4" rx="2" fill="#8b7fc7"/><rect x="0" y="23" width="15" height="4" rx="2" fill="#8b7fc7"/><rect x="19" y="23" width="15" height="4" rx="2" fill="#8b7fc7"/><rect x="0" y="30" width="15" height="4" rx="2" fill="#8b7fc7"/><rect x="19" y="30" width="15" height="4" rx="2" fill="#8b7fc7"/><rect x="0" y="37" width="15" height="4" rx="2" fill="#8b7fc7"/><rect x="19" y="37" width="15" height="4" rx="2" fill="#8b7fc7"/></svg>
+          </span>
+          <span class="gate-center">Throat</span>
+          <span class="gate-name">Gate 8 &mdash; Contribution</span>
+          <span class="gate-teaser">Sharing what only you can express, so the group can use it.</span>
+          <span class="gate-more">Read the full guide <span aria-hidden="true">&rarr;</span></span>
+        </a>
+
+        <a href="gates/09.html" class="gate-card glass-card encyclopedia-card rounded-2xl p-5 sm:p-6 border border-white/10 text-left group" data-category="sacral" data-center="Sacral">
+          <span class="gate-card-top">
+            <span class="gate-number">09</span>
+            <span class="gate-glyph" aria-hidden="true">䷈</span>
+            <svg class="hexagram" width="34" height="44" viewBox="0 0 34 44" role="img" aria-label="Hexagram 9" focusable="false"><rect x="0" y="2" width="34" height="4" rx="2" fill="#d4a843"/><rect x="0" y="9" width="34" height="4" rx="2" fill="#d4a843"/><rect x="0" y="16" width="15" height="4" rx="2" fill="#8b7fc7"/><rect x="19" y="16" width="15" height="4" rx="2" fill="#8b7fc7"/><rect x="0" y="23" width="34" height="4" rx="2" fill="#d4a843"/><rect x="0" y="30" width="34" height="4" rx="2" fill="#d4a843"/><rect x="0" y="37" width="34" height="4" rx="2" fill="#d4a843"/></svg>
+          </span>
+          <span class="gate-center">Sacral</span>
+          <span class="gate-name">Gate 9 &mdash; Focus</span>
+          <span class="gate-teaser">Small, steady focus that turns detail into real progress.</span>
+          <span class="gate-more">Read the full guide <span aria-hidden="true">&rarr;</span></span>
+        </a>
+
+        <a href="gates/10.html" class="gate-card glass-card encyclopedia-card rounded-2xl p-5 sm:p-6 border border-white/10 text-left group" data-category="g-center" data-center="G Center">
+          <span class="gate-card-top">
+            <span class="gate-number">10</span>
+            <span class="gate-glyph" aria-hidden="true">䷉</span>
+            <svg class="hexagram" width="34" height="44" viewBox="0 0 34 44" role="img" aria-label="Hexagram 10" focusable="false"><rect x="0" y="2" width="34" height="4" rx="2" fill="#d4a843"/><rect x="0" y="9" width="34" height="4" rx="2" fill="#d4a843"/><rect x="0" y="16" width="34" height="4" rx="2" fill="#d4a843"/><rect x="0" y="23" width="15" height="4" rx="2" fill="#8b7fc7"/><rect x="19" y="23" width="15" height="4" rx="2" fill="#8b7fc7"/><rect x="0" y="30" width="34" height="4" rx="2" fill="#d4a843"/><rect x="0" y="37" width="34" height="4" rx="2" fill="#d4a843"/></svg>
+          </span>
+          <span class="gate-center">G Center</span>
+          <span class="gate-name">Gate 10 &mdash; Behavior of the Self</span>
+          <span class="gate-teaser">Being yourself, naturally — self-love lived out in everyday behavior.</span>
+          <span class="gate-more">Read the full guide <span aria-hidden="true">&rarr;</span></span>
+        </a>
+
+        <a href="gates/11.html" class="gate-card glass-card encyclopedia-card rounded-2xl p-5 sm:p-6 border border-white/10 text-left group" data-category="ajna" data-center="Ajna">
+          <span class="gate-card-top">
+            <span class="gate-number">11</span>
+            <span class="gate-glyph" aria-hidden="true">䷊</span>
+            <svg class="hexagram" width="34" height="44" viewBox="0 0 34 44" role="img" aria-label="Hexagram 11" focusable="false"><rect x="0" y="2" width="15" height="4" rx="2" fill="#8b7fc7"/><rect x="19" y="2" width="15" height="4" rx="2" fill="#8b7fc7"/><rect x="0" y="9" width="15" height="4" rx="2" fill="#8b7fc7"/><rect x="19" y="9" width="15" height="4" rx="2" fill="#8b7fc7"/><rect x="0" y="16" width="15" height="4" rx="2" fill="#8b7fc7"/><rect x="19" y="16" width="15" height="4" rx="2" fill="#8b7fc7"/><rect x="0" y="23" width="34" height="4" rx="2" fill="#d4a843"/><rect x="0" y="30" width="34" height="4" rx="2" fill="#d4a843"/><rect x="0" y="37" width="34" height="4" rx="2" fill="#d4a843"/></svg>
+          </span>
+          <span class="gate-center">Ajna</span>
+          <span class="gate-name">Gate 11 &mdash; Ideas</span>
+          <span class="gate-teaser">A flood of ideas and inspiration, waiting for the right one to land.</span>
+          <span class="gate-more">Read the full guide <span aria-hidden="true">&rarr;</span></span>
+        </a>
+
+        <a href="gates/12.html" class="gate-card glass-card encyclopedia-card rounded-2xl p-5 sm:p-6 border border-white/10 text-left group" data-category="throat" data-center="Throat">
+          <span class="gate-card-top">
+            <span class="gate-number">12</span>
+            <span class="gate-glyph" aria-hidden="true">䷋</span>
+            <svg class="hexagram" width="34" height="44" viewBox="0 0 34 44" role="img" aria-label="Hexagram 12" focusable="false"><rect x="0" y="2" width="34" height="4" rx="2" fill="#d4a843"/><rect x="0" y="9" width="34" height="4" rx="2" fill="#d4a843"/><rect x="0" y="16" width="34" height="4" rx="2" fill="#d4a843"/><rect x="0" y="23" width="15" height="4" rx="2" fill="#8b7fc7"/><rect x="19" y="23" width="15" height="4" rx="2" fill="#8b7fc7"/><rect x="0" y="30" width="15" height="4" rx="2" fill="#8b7fc7"/><rect x="19" y="30" width="15" height="4" rx="2" fill="#8b7fc7"/><rect x="0" y="37" width="15" height="4" rx="2" fill="#8b7fc7"/><rect x="19" y="37" width="15" height="4" rx="2" fill="#8b7fc7"/></svg>
+          </span>
+          <span class="gate-center">Throat</span>
+          <span class="gate-name">Gate 12 &mdash; Caution</span>
+          <span class="gate-teaser">Knowing when to speak — and when to wait — so words land with impact.</span>
+          <span class="gate-more">Read the full guide <span aria-hidden="true">&rarr;</span></span>
+        </a>
+
+        <a href="gates/13.html" class="gate-card glass-card encyclopedia-card rounded-2xl p-5 sm:p-6 border border-white/10 text-left group" data-category="g-center" data-center="G Center">
+          <span class="gate-card-top">
+            <span class="gate-number">13</span>
+            <span class="gate-glyph" aria-hidden="true">䷌</span>
+            <svg class="hexagram" width="34" height="44" viewBox="0 0 34 44" role="img" aria-label="Hexagram 13" focusable="false"><rect x="0" y="2" width="34" height="4" rx="2" fill="#d4a843"/><rect x="0" y="9" width="34" height="4" rx="2" fill="#d4a843"/><rect x="0" y="16" width="34" height="4" rx="2" fill="#d4a843"/><rect x="0" y="23" width="34" height="4" rx="2" fill="#d4a843"/><rect x="0" y="30" width="15" height="4" rx="2" fill="#8b7fc7"/><rect x="19" y="30" width="15" height="4" rx="2" fill="#8b7fc7"/><rect x="0" y="37" width="34" height="4" rx="2" fill="#d4a843"/></svg>
+          </span>
+          <span class="gate-center">G Center</span>
+          <span class="gate-name">Gate 13 &mdash; The Listener</span>
+          <span class="gate-teaser">Hearing people’s real stories and keeping what matters safe.</span>
+          <span class="gate-more">Read the full guide <span aria-hidden="true">&rarr;</span></span>
+        </a>
+
+        <a href="gates/14.html" class="gate-card glass-card encyclopedia-card rounded-2xl p-5 sm:p-6 border border-white/10 text-left group" data-category="sacral" data-center="Sacral">
+          <span class="gate-card-top">
+            <span class="gate-number">14</span>
+            <span class="gate-glyph" aria-hidden="true">䷍</span>
+            <svg class="hexagram" width="34" height="44" viewBox="0 0 34 44" role="img" aria-label="Hexagram 14" focusable="false"><rect x="0" y="2" width="34" height="4" rx="2" fill="#d4a843"/><rect x="0" y="9" width="15" height="4" rx="2" fill="#8b7fc7"/><rect x="19" y="9" width="15" height="4" rx="2" fill="#8b7fc7"/><rect x="0" y="16" width="34" height="4" rx="2" fill="#d4a843"/><rect x="0" y="23" width="34" height="4" rx="2" fill="#d4a843"/><rect x="0" y="30" width="34" height="4" rx="2" fill="#d4a843"/><rect x="0" y="37" width="34" height="4" rx="2" fill="#d4a843"/></svg>
+          </span>
+          <span class="gate-center">Sacral</span>
+          <span class="gate-name">Gate 14 &mdash; Power Skills</span>
+          <span class="gate-teaser">The energy and skill to gather resources and make things happen.</span>
+          <span class="gate-more">Read the full guide <span aria-hidden="true">&rarr;</span></span>
+        </a>
+
+        <a href="gates/15.html" class="gate-card glass-card encyclopedia-card rounded-2xl p-5 sm:p-6 border border-white/10 text-left group" data-category="g-center" data-center="G Center">
+          <span class="gate-card-top">
+            <span class="gate-number">15</span>
+            <span class="gate-glyph" aria-hidden="true">䷎</span>
+            <svg class="hexagram" width="34" height="44" viewBox="0 0 34 44" role="img" aria-label="Hexagram 15" focusable="false"><rect x="0" y="2" width="15" height="4" rx="2" fill="#8b7fc7"/><rect x="19" y="2" width="15" height="4" rx="2" fill="#8b7fc7"/><rect x="0" y="9" width="15" height="4" rx="2" fill="#8b7fc7"/><rect x="19" y="9" width="15" height="4" rx="2" fill="#8b7fc7"/><rect x="0" y="16" width="15" height="4" rx="2" fill="#8b7fc7"/><rect x="19" y="16" width="15" height="4" rx="2" fill="#8b7fc7"/><rect x="0" y="23" width="34" height="4" rx="2" fill="#d4a843"/><rect x="0" y="30" width="15" height="4" rx="2" fill="#8b7fc7"/><rect x="19" y="30" width="15" height="4" rx="2" fill="#8b7fc7"/><rect x="0" y="37" width="15" height="4" rx="2" fill="#8b7fc7"/><rect x="19" y="37" width="15" height="4" rx="2" fill="#8b7fc7"/></svg>
+          </span>
+          <span class="gate-center">G Center</span>
+          <span class="gate-name">Gate 15 &mdash; Extremes</span>
+          <span class="gate-teaser">Loving humanity in all its variety — extremes included, without judgment.</span>
+          <span class="gate-more">Read the full guide <span aria-hidden="true">&rarr;</span></span>
+        </a>
+
+        <a href="gates/16.html" class="gate-card glass-card encyclopedia-card rounded-2xl p-5 sm:p-6 border border-white/10 text-left group" data-category="throat" data-center="Throat">
+          <span class="gate-card-top">
+            <span class="gate-number">16</span>
+            <span class="gate-glyph" aria-hidden="true">䷏</span>
+            <svg class="hexagram" width="34" height="44" viewBox="0 0 34 44" role="img" aria-label="Hexagram 16" focusable="false"><rect x="0" y="2" width="15" height="4" rx="2" fill="#8b7fc7"/><rect x="19" y="2" width="15" height="4" rx="2" fill="#8b7fc7"/><rect x="0" y="9" width="15" height="4" rx="2" fill="#8b7fc7"/><rect x="19" y="9" width="15" height="4" rx="2" fill="#8b7fc7"/><rect x="0" y="16" width="34" height="4" rx="2" fill="#d4a843"/><rect x="0" y="23" width="15" height="4" rx="2" fill="#8b7fc7"/><rect x="19" y="23" width="15" height="4" rx="2" fill="#8b7fc7"/><rect x="0" y="30" width="15" height="4" rx="2" fill="#8b7fc7"/><rect x="19" y="30" width="15" height="4" rx="2" fill="#8b7fc7"/><rect x="0" y="37" width="15" height="4" rx="2" fill="#8b7fc7"/><rect x="19" y="37" width="15" height="4" rx="2" fill="#8b7fc7"/></svg>
+          </span>
+          <span class="gate-center">Throat</span>
+          <span class="gate-name">Gate 16 &mdash; Skills</span>
+          <span class="gate-teaser">Practising a skill again and again until it becomes mastery.</span>
+          <span class="gate-more">Read the full guide <span aria-hidden="true">&rarr;</span></span>
+        </a>
+
+        <a href="gates/17.html" class="gate-card glass-card encyclopedia-card rounded-2xl p-5 sm:p-6 border border-white/10 text-left group" data-category="ajna" data-center="Ajna">
+          <span class="gate-card-top">
+            <span class="gate-number">17</span>
+            <span class="gate-glyph" aria-hidden="true">䷐</span>
+            <svg class="hexagram" width="34" height="44" viewBox="0 0 34 44" role="img" aria-label="Hexagram 17" focusable="false"><rect x="0" y="2" width="15" height="4" rx="2" fill="#8b7fc7"/><rect x="19" y="2" width="15" height="4" rx="2" fill="#8b7fc7"/><rect x="0" y="9" width="34" height="4" rx="2" fill="#d4a843"/><rect x="0" y="16" width="34" height="4" rx="2" fill="#d4a843"/><rect x="0" y="23" width="15" height="4" rx="2" fill="#8b7fc7"/><rect x="19" y="23" width="15" height="4" rx="2" fill="#8b7fc7"/><rect x="0" y="30" width="15" height="4" rx="2" fill="#8b7fc7"/><rect x="19" y="30" width="15" height="4" rx="2" fill="#8b7fc7"/><rect x="0" y="37" width="34" height="4" rx="2" fill="#d4a843"/></svg>
+          </span>
+          <span class="gate-center">Ajna</span>
+          <span class="gate-name">Gate 17 &mdash; Opinions</span>
+          <span class="gate-teaser">Forming a clear view of the pattern — and sharing it at the right moment.</span>
+          <span class="gate-more">Read the full guide <span aria-hidden="true">&rarr;</span></span>
+        </a>
+
+        <a href="gates/18.html" class="gate-card glass-card encyclopedia-card rounded-2xl p-5 sm:p-6 border border-white/10 text-left group" data-category="spleen" data-center="Spleen">
+          <span class="gate-card-top">
+            <span class="gate-number">18</span>
+            <span class="gate-glyph" aria-hidden="true">䷑</span>
+            <svg class="hexagram" width="34" height="44" viewBox="0 0 34 44" role="img" aria-label="Hexagram 18" focusable="false"><rect x="0" y="2" width="34" height="4" rx="2" fill="#d4a843"/><rect x="0" y="9" width="15" height="4" rx="2" fill="#8b7fc7"/><rect x="19" y="9" width="15" height="4" rx="2" fill="#8b7fc7"/><rect x="0" y="16" width="15" height="4" rx="2" fill="#8b7fc7"/><rect x="19" y="16" width="15" height="4" rx="2" fill="#8b7fc7"/><rect x="0" y="23" width="34" height="4" rx="2" fill="#d4a843"/><rect x="0" y="30" width="34" height="4" rx="2" fill="#d4a843"/><rect x="0" y="37" width="15" height="4" rx="2" fill="#8b7fc7"/><rect x="19" y="37" width="15" height="4" rx="2" fill="#8b7fc7"/></svg>
+          </span>
+          <span class="gate-center">Spleen</span>
+          <span class="gate-name">Gate 18 &mdash; Correction</span>
+          <span class="gate-teaser">Spotting what needs fixing, and naming it so things can improve.</span>
+          <span class="gate-more">Read the full guide <span aria-hidden="true">&rarr;</span></span>
+        </a>
+
+        <a href="gates/19.html" class="gate-card glass-card encyclopedia-card rounded-2xl p-5 sm:p-6 border border-white/10 text-left group" data-category="root" data-center="Root">
+          <span class="gate-card-top">
+            <span class="gate-number">19</span>
+            <span class="gate-glyph" aria-hidden="true">䷒</span>
+            <svg class="hexagram" width="34" height="44" viewBox="0 0 34 44" role="img" aria-label="Hexagram 19" focusable="false"><rect x="0" y="2" width="15" height="4" rx="2" fill="#8b7fc7"/><rect x="19" y="2" width="15" height="4" rx="2" fill="#8b7fc7"/><rect x="0" y="9" width="15" height="4" rx="2" fill="#8b7fc7"/><rect x="19" y="9" width="15" height="4" rx="2" fill="#8b7fc7"/><rect x="0" y="16" width="15" height="4" rx="2" fill="#8b7fc7"/><rect x="19" y="16" width="15" height="4" rx="2" fill="#8b7fc7"/><rect x="0" y="23" width="15" height="4" rx="2" fill="#8b7fc7"/><rect x="19" y="23" width="15" height="4" rx="2" fill="#8b7fc7"/><rect x="0" y="30" width="34" height="4" rx="2" fill="#d4a843"/><rect x="0" y="37" width="34" height="4" rx="2" fill="#d4a843"/></svg>
+          </span>
+          <span class="gate-center">Root</span>
+          <span class="gate-name">Gate 19 &mdash; Wanting</span>
+          <span class="gate-teaser">The deep need for closeness, belonging and being wanted.</span>
+          <span class="gate-more">Read the full guide <span aria-hidden="true">&rarr;</span></span>
+        </a>
+
+        <a href="gates/20.html" class="gate-card glass-card encyclopedia-card rounded-2xl p-5 sm:p-6 border border-white/10 text-left group" data-category="throat" data-center="Throat">
+          <span class="gate-card-top">
+            <span class="gate-number">20</span>
+            <span class="gate-glyph" aria-hidden="true">䷓</span>
+            <svg class="hexagram" width="34" height="44" viewBox="0 0 34 44" role="img" aria-label="Hexagram 20" focusable="false"><rect x="0" y="2" width="34" height="4" rx="2" fill="#d4a843"/><rect x="0" y="9" width="34" height="4" rx="2" fill="#d4a843"/><rect x="0" y="16" width="15" height="4" rx="2" fill="#8b7fc7"/><rect x="19" y="16" width="15" height="4" rx="2" fill="#8b7fc7"/><rect x="0" y="23" width="15" height="4" rx="2" fill="#8b7fc7"/><rect x="19" y="23" width="15" height="4" rx="2" fill="#8b7fc7"/><rect x="0" y="30" width="15" height="4" rx="2" fill="#8b7fc7"/><rect x="19" y="30" width="15" height="4" rx="2" fill="#8b7fc7"/><rect x="0" y="37" width="15" height="4" rx="2" fill="#8b7fc7"/><rect x="19" y="37" width="15" height="4" rx="2" fill="#8b7fc7"/></svg>
+          </span>
+          <span class="gate-center">Throat</span>
+          <span class="gate-name">Gate 20 &mdash; The Now</span>
+          <span class="gate-teaser">Being fully present — the right words, only in the right moment.</span>
+          <span class="gate-more">Read the full guide <span aria-hidden="true">&rarr;</span></span>
+        </a>
+
+        <a href="gates/21.html" class="gate-card glass-card encyclopedia-card rounded-2xl p-5 sm:p-6 border border-white/10 text-left group" data-category="heart" data-center="Heart">
+          <span class="gate-card-top">
+            <span class="gate-number">21</span>
+            <span class="gate-glyph" aria-hidden="true">䷔</span>
+            <svg class="hexagram" width="34" height="44" viewBox="0 0 34 44" role="img" aria-label="Hexagram 21" focusable="false"><rect x="0" y="2" width="34" height="4" rx="2" fill="#d4a843"/><rect x="0" y="9" width="15" height="4" rx="2" fill="#8b7fc7"/><rect x="19" y="9" width="15" height="4" rx="2" fill="#8b7fc7"/><rect x="0" y="16" width="34" height="4" rx="2" fill="#d4a843"/><rect x="0" y="23" width="15" height="4" rx="2" fill="#8b7fc7"/><rect x="19" y="23" width="15" height="4" rx="2" fill="#8b7fc7"/><rect x="0" y="30" width="15" height="4" rx="2" fill="#8b7fc7"/><rect x="19" y="30" width="15" height="4" rx="2" fill="#8b7fc7"/><rect x="0" y="37" width="34" height="4" rx="2" fill="#d4a843"/></svg>
+          </span>
+          <span class="gate-center">Heart</span>
+          <span class="gate-name">Gate 21 &mdash; Control</span>
+          <span class="gate-teaser">Managing resources and commitments with a hunter’s focus on what matters.</span>
+          <span class="gate-more">Read the full guide <span aria-hidden="true">&rarr;</span></span>
+        </a>
+
+        <a href="gates/22.html" class="gate-card glass-card encyclopedia-card rounded-2xl p-5 sm:p-6 border border-white/10 text-left group" data-category="solar-plexus" data-center="Solar Plexus">
+          <span class="gate-card-top">
+            <span class="gate-number">22</span>
+            <span class="gate-glyph" aria-hidden="true">䷕</span>
+            <svg class="hexagram" width="34" height="44" viewBox="0 0 34 44" role="img" aria-label="Hexagram 22" focusable="false"><rect x="0" y="2" width="34" height="4" rx="2" fill="#d4a843"/><rect x="0" y="9" width="15" height="4" rx="2" fill="#8b7fc7"/><rect x="19" y="9" width="15" height="4" rx="2" fill="#8b7fc7"/><rect x="0" y="16" width="15" height="4" rx="2" fill="#8b7fc7"/><rect x="19" y="16" width="15" height="4" rx="2" fill="#8b7fc7"/><rect x="0" y="23" width="34" height="4" rx="2" fill="#d4a843"/><rect x="0" y="30" width="15" height="4" rx="2" fill="#8b7fc7"/><rect x="19" y="30" width="15" height="4" rx="2" fill="#8b7fc7"/><rect x="0" y="37" width="34" height="4" rx="2" fill="#d4a843"/></svg>
+          </span>
+          <span class="gate-center">Solar Plexus</span>
+          <span class="gate-name">Gate 22 &mdash; Grace</span>
+          <span class="gate-teaser">Emotional openness that lets beauty and grace move other people.</span>
+          <span class="gate-more">Read the full guide <span aria-hidden="true">&rarr;</span></span>
+        </a>
+
+        <a href="gates/23.html" class="gate-card glass-card encyclopedia-card rounded-2xl p-5 sm:p-6 border border-white/10 text-left group" data-category="throat" data-center="Throat">
+          <span class="gate-card-top">
+            <span class="gate-number">23</span>
+            <span class="gate-glyph" aria-hidden="true">䷖</span>
+            <svg class="hexagram" width="34" height="44" viewBox="0 0 34 44" role="img" aria-label="Hexagram 23" focusable="false"><rect x="0" y="2" width="34" height="4" rx="2" fill="#d4a843"/><rect x="0" y="9" width="15" height="4" rx="2" fill="#8b7fc7"/><rect x="19" y="9" width="15" height="4" rx="2" fill="#8b7fc7"/><rect x="0" y="16" width="15" height="4" rx="2" fill="#8b7fc7"/><rect x="19" y="16" width="15" height="4" rx="2" fill="#8b7fc7"/><rect x="0" y="23" width="15" height="4" rx="2" fill="#8b7fc7"/><rect x="19" y="23" width="15" height="4" rx="2" fill="#8b7fc7"/><rect x="0" y="30" width="15" height="4" rx="2" fill="#8b7fc7"/><rect x="19" y="30" width="15" height="4" rx="2" fill="#8b7fc7"/><rect x="0" y="37" width="15" height="4" rx="2" fill="#8b7fc7"/><rect x="19" y="37" width="15" height="4" rx="2" fill="#8b7fc7"/></svg>
+          </span>
+          <span class="gate-center">Throat</span>
+          <span class="gate-name">Gate 23 &mdash; Assimilation</span>
+          <span class="gate-teaser">Turning a sudden insight into words others can actually use.</span>
+          <span class="gate-more">Read the full guide <span aria-hidden="true">&rarr;</span></span>
+        </a>
+
+        <a href="gates/24.html" class="gate-card glass-card encyclopedia-card rounded-2xl p-5 sm:p-6 border border-white/10 text-left group" data-category="ajna" data-center="Ajna">
+          <span class="gate-card-top">
+            <span class="gate-number">24</span>
+            <span class="gate-glyph" aria-hidden="true">䷗</span>
+            <svg class="hexagram" width="34" height="44" viewBox="0 0 34 44" role="img" aria-label="Hexagram 24" focusable="false"><rect x="0" y="2" width="15" height="4" rx="2" fill="#8b7fc7"/><rect x="19" y="2" width="15" height="4" rx="2" fill="#8b7fc7"/><rect x="0" y="9" width="15" height="4" rx="2" fill="#8b7fc7"/><rect x="19" y="9" width="15" height="4" rx="2" fill="#8b7fc7"/><rect x="0" y="16" width="15" height="4" rx="2" fill="#8b7fc7"/><rect x="19" y="16" width="15" height="4" rx="2" fill="#8b7fc7"/><rect x="0" y="23" width="15" height="4" rx="2" fill="#8b7fc7"/><rect x="19" y="23" width="15" height="4" rx="2" fill="#8b7fc7"/><rect x="0" y="30" width="15" height="4" rx="2" fill="#8b7fc7"/><rect x="19" y="30" width="15" height="4" rx="2" fill="#8b7fc7"/><rect x="0" y="37" width="34" height="4" rx="2" fill="#d4a843"/></svg>
+          </span>
+          <span class="gate-center">Ajna</span>
+          <span class="gate-name">Gate 24 &mdash; Rationalization</span>
+          <span class="gate-teaser">Going over an idea again and again until the mind finally makes sense of it.</span>
+          <span class="gate-more">Read the full guide <span aria-hidden="true">&rarr;</span></span>
+        </a>
+
+        <a href="gates/25.html" class="gate-card glass-card encyclopedia-card rounded-2xl p-5 sm:p-6 border border-white/10 text-left group" data-category="g-center" data-center="G Center">
+          <span class="gate-card-top">
+            <span class="gate-number">25</span>
+            <span class="gate-glyph" aria-hidden="true">䷘</span>
+            <svg class="hexagram" width="34" height="44" viewBox="0 0 34 44" role="img" aria-label="Hexagram 25" focusable="false"><rect x="0" y="2" width="34" height="4" rx="2" fill="#d4a843"/><rect x="0" y="9" width="34" height="4" rx="2" fill="#d4a843"/><rect x="0" y="16" width="34" height="4" rx="2" fill="#d4a843"/><rect x="0" y="23" width="15" height="4" rx="2" fill="#8b7fc7"/><rect x="19" y="23" width="15" height="4" rx="2" fill="#8b7fc7"/><rect x="0" y="30" width="15" height="4" rx="2" fill="#8b7fc7"/><rect x="19" y="30" width="15" height="4" rx="2" fill="#8b7fc7"/><rect x="0" y="37" width="34" height="4" rx="2" fill="#d4a843"/></svg>
+          </span>
+          <span class="gate-center">G Center</span>
+          <span class="gate-name">Gate 25 &mdash; Innocence</span>
+          <span class="gate-teaser">An open heart — trusting life, and loving without a reason why.</span>
+          <span class="gate-more">Read the full guide <span aria-hidden="true">&rarr;</span></span>
+        </a>
+
+        <a href="gates/26.html" class="gate-card glass-card encyclopedia-card rounded-2xl p-5 sm:p-6 border border-white/10 text-left group" data-category="heart" data-center="Heart">
+          <span class="gate-card-top">
+            <span class="gate-number">26</span>
+            <span class="gate-glyph" aria-hidden="true">䷙</span>
+            <svg class="hexagram" width="34" height="44" viewBox="0 0 34 44" role="img" aria-label="Hexagram 26" focusable="false"><rect x="0" y="2" width="34" height="4" rx="2" fill="#d4a843"/><rect x="0" y="9" width="15" height="4" rx="2" fill="#8b7fc7"/><rect x="19" y="9" width="15" height="4" rx="2" fill="#8b7fc7"/><rect x="0" y="16" width="15" height="4" rx="2" fill="#8b7fc7"/><rect x="19" y="16" width="15" height="4" rx="2" fill="#8b7fc7"/><rect x="0" y="23" width="34" height="4" rx="2" fill="#d4a843"/><rect x="0" y="30" width="34" height="4" rx="2" fill="#d4a843"/><rect x="0" y="37" width="34" height="4" rx="2" fill="#d4a843"/></svg>
+          </span>
+          <span class="gate-center">Heart</span>
+          <span class="gate-name">Gate 26 &mdash; The Egoist</span>
+          <span class="gate-teaser">Selling an idea with conviction — and knowing your own worth.</span>
+          <span class="gate-more">Read the full guide <span aria-hidden="true">&rarr;</span></span>
+        </a>
+
+        <a href="gates/27.html" class="gate-card glass-card encyclopedia-card rounded-2xl p-5 sm:p-6 border border-white/10 text-left group" data-category="sacral" data-center="Sacral">
+          <span class="gate-card-top">
+            <span class="gate-number">27</span>
+            <span class="gate-glyph" aria-hidden="true">䷚</span>
+            <svg class="hexagram" width="34" height="44" viewBox="0 0 34 44" role="img" aria-label="Hexagram 27" focusable="false"><rect x="0" y="2" width="34" height="4" rx="2" fill="#d4a843"/><rect x="0" y="9" width="15" height="4" rx="2" fill="#8b7fc7"/><rect x="19" y="9" width="15" height="4" rx="2" fill="#8b7fc7"/><rect x="0" y="16" width="15" height="4" rx="2" fill="#8b7fc7"/><rect x="19" y="16" width="15" height="4" rx="2" fill="#8b7fc7"/><rect x="0" y="23" width="15" height="4" rx="2" fill="#8b7fc7"/><rect x="19" y="23" width="15" height="4" rx="2" fill="#8b7fc7"/><rect x="0" y="30" width="15" height="4" rx="2" fill="#8b7fc7"/><rect x="19" y="30" width="15" height="4" rx="2" fill="#8b7fc7"/><rect x="0" y="37" width="34" height="4" rx="2" fill="#d4a843"/></svg>
+          </span>
+          <span class="gate-center">Sacral</span>
+          <span class="gate-name">Gate 27 &mdash; Caring</span>
+          <span class="gate-teaser">Looking after others — food, care and support, given freely.</span>
+          <span class="gate-more">Read the full guide <span aria-hidden="true">&rarr;</span></span>
+        </a>
+
+        <a href="gates/28.html" class="gate-card glass-card encyclopedia-card rounded-2xl p-5 sm:p-6 border border-white/10 text-left group" data-category="spleen" data-center="Spleen">
+          <span class="gate-card-top">
+            <span class="gate-number">28</span>
+            <span class="gate-glyph" aria-hidden="true">䷛</span>
+            <svg class="hexagram" width="34" height="44" viewBox="0 0 34 44" role="img" aria-label="Hexagram 28" focusable="false"><rect x="0" y="2" width="15" height="4" rx="2" fill="#8b7fc7"/><rect x="19" y="2" width="15" height="4" rx="2" fill="#8b7fc7"/><rect x="0" y="9" width="34" height="4" rx="2" fill="#d4a843"/><rect x="0" y="16" width="34" height="4" rx="2" fill="#d4a843"/><rect x="0" y="23" width="34" height="4" rx="2" fill="#d4a843"/><rect x="0" y="30" width="34" height="4" rx="2" fill="#d4a843"/><rect x="0" y="37" width="15" height="4" rx="2" fill="#8b7fc7"/><rect x="19" y="37" width="15" height="4" rx="2" fill="#8b7fc7"/></svg>
+          </span>
+          <span class="gate-center">Spleen</span>
+          <span class="gate-name">Gate 28 &mdash; The Game Player</span>
+          <span class="gate-teaser">Knowing what is worth risking everything for — and playing to win.</span>
+          <span class="gate-more">Read the full guide <span aria-hidden="true">&rarr;</span></span>
+        </a>
+
+        <a href="gates/29.html" class="gate-card glass-card encyclopedia-card rounded-2xl p-5 sm:p-6 border border-white/10 text-left group" data-category="sacral" data-center="Sacral">
+          <span class="gate-card-top">
+            <span class="gate-number">29</span>
+            <span class="gate-glyph" aria-hidden="true">䷜</span>
+            <svg class="hexagram" width="34" height="44" viewBox="0 0 34 44" role="img" aria-label="Hexagram 29" focusable="false"><rect x="0" y="2" width="15" height="4" rx="2" fill="#8b7fc7"/><rect x="19" y="2" width="15" height="4" rx="2" fill="#8b7fc7"/><rect x="0" y="9" width="34" height="4" rx="2" fill="#d4a843"/><rect x="0" y="16" width="15" height="4" rx="2" fill="#8b7fc7"/><rect x="19" y="16" width="15" height="4" rx="2" fill="#8b7fc7"/><rect x="0" y="23" width="15" height="4" rx="2" fill="#8b7fc7"/><rect x="19" y="23" width="15" height="4" rx="2" fill="#8b7fc7"/><rect x="0" y="30" width="34" height="4" rx="2" fill="#d4a843"/><rect x="0" y="37" width="15" height="4" rx="2" fill="#8b7fc7"/><rect x="19" y="37" width="15" height="4" rx="2" fill="#8b7fc7"/></svg>
+          </span>
+          <span class="gate-center">Sacral</span>
+          <span class="gate-name">Gate 29 &mdash; Commitment</span>
+          <span class="gate-teaser">Saying yes and seeing it through, even when the way gets hard.</span>
+          <span class="gate-more">Read the full guide <span aria-hidden="true">&rarr;</span></span>
+        </a>
+
+        <a href="gates/30.html" class="gate-card glass-card encyclopedia-card rounded-2xl p-5 sm:p-6 border border-white/10 text-left group" data-category="solar-plexus" data-center="Solar Plexus">
+          <span class="gate-card-top">
+            <span class="gate-number">30</span>
+            <span class="gate-glyph" aria-hidden="true">䷝</span>
+            <svg class="hexagram" width="34" height="44" viewBox="0 0 34 44" role="img" aria-label="Hexagram 30" focusable="false"><rect x="0" y="2" width="34" height="4" rx="2" fill="#d4a843"/><rect x="0" y="9" width="15" height="4" rx="2" fill="#8b7fc7"/><rect x="19" y="9" width="15" height="4" rx="2" fill="#8b7fc7"/><rect x="0" y="16" width="34" height="4" rx="2" fill="#d4a843"/><rect x="0" y="23" width="34" height="4" rx="2" fill="#d4a843"/><rect x="0" y="30" width="15" height="4" rx="2" fill="#8b7fc7"/><rect x="19" y="30" width="15" height="4" rx="2" fill="#8b7fc7"/><rect x="0" y="37" width="34" height="4" rx="2" fill="#d4a843"/></svg>
+          </span>
+          <span class="gate-center">Solar Plexus</span>
+          <span class="gate-name">Gate 30 &mdash; Desire</span>
+          <span class="gate-teaser">Feelings that burn bright — longing that pushes life forward.</span>
+          <span class="gate-more">Read the full guide <span aria-hidden="true">&rarr;</span></span>
+        </a>
+
+        <a href="gates/31.html" class="gate-card glass-card encyclopedia-card rounded-2xl p-5 sm:p-6 border border-white/10 text-left group" data-category="throat" data-center="Throat">
+          <span class="gate-card-top">
+            <span class="gate-number">31</span>
+            <span class="gate-glyph" aria-hidden="true">䷞</span>
+            <svg class="hexagram" width="34" height="44" viewBox="0 0 34 44" role="img" aria-label="Hexagram 31" focusable="false"><rect x="0" y="2" width="15" height="4" rx="2" fill="#8b7fc7"/><rect x="19" y="2" width="15" height="4" rx="2" fill="#8b7fc7"/><rect x="0" y="9" width="34" height="4" rx="2" fill="#d4a843"/><rect x="0" y="16" width="34" height="4" rx="2" fill="#d4a843"/><rect x="0" y="23" width="34" height="4" rx="2" fill="#d4a843"/><rect x="0" y="30" width="15" height="4" rx="2" fill="#8b7fc7"/><rect x="19" y="30" width="15" height="4" rx="2" fill="#8b7fc7"/><rect x="0" y="37" width="15" height="4" rx="2" fill="#8b7fc7"/><rect x="19" y="37" width="15" height="4" rx="2" fill="#8b7fc7"/></svg>
+          </span>
+          <span class="gate-center">Throat</span>
+          <span class="gate-name">Gate 31 &mdash; Influence</span>
+          <span class="gate-teaser">Leading by influence, not force — a voice others choose to follow.</span>
+          <span class="gate-more">Read the full guide <span aria-hidden="true">&rarr;</span></span>
+        </a>
+
+        <a href="gates/32.html" class="gate-card glass-card encyclopedia-card rounded-2xl p-5 sm:p-6 border border-white/10 text-left group" data-category="spleen" data-center="Spleen">
+          <span class="gate-card-top">
+            <span class="gate-number">32</span>
+            <span class="gate-glyph" aria-hidden="true">䷟</span>
+            <svg class="hexagram" width="34" height="44" viewBox="0 0 34 44" role="img" aria-label="Hexagram 32" focusable="false"><rect x="0" y="2" width="15" height="4" rx="2" fill="#8b7fc7"/><rect x="19" y="2" width="15" height="4" rx="2" fill="#8b7fc7"/><rect x="0" y="9" width="15" height="4" rx="2" fill="#8b7fc7"/><rect x="19" y="9" width="15" height="4" rx="2" fill="#8b7fc7"/><rect x="0" y="16" width="34" height="4" rx="2" fill="#d4a843"/><rect x="0" y="23" width="34" height="4" rx="2" fill="#d4a843"/><rect x="0" y="30" width="34" height="4" rx="2" fill="#d4a843"/><rect x="0" y="37" width="15" height="4" rx="2" fill="#8b7fc7"/><rect x="19" y="37" width="15" height="4" rx="2" fill="#8b7fc7"/></svg>
+          </span>
+          <span class="gate-center">Spleen</span>
+          <span class="gate-name">Gate 32 &mdash; Continuity</span>
+          <span class="gate-teaser">Seeing what will last, and keeping the change that is real.</span>
+          <span class="gate-more">Read the full guide <span aria-hidden="true">&rarr;</span></span>
+        </a>
+
+        <a href="gates/33.html" class="gate-card glass-card encyclopedia-card rounded-2xl p-5 sm:p-6 border border-white/10 text-left group" data-category="throat" data-center="Throat">
+          <span class="gate-card-top">
+            <span class="gate-number">33</span>
+            <span class="gate-glyph" aria-hidden="true">䷠</span>
+            <svg class="hexagram" width="34" height="44" viewBox="0 0 34 44" role="img" aria-label="Hexagram 33" focusable="false"><rect x="0" y="2" width="34" height="4" rx="2" fill="#d4a843"/><rect x="0" y="9" width="34" height="4" rx="2" fill="#d4a843"/><rect x="0" y="16" width="34" height="4" rx="2" fill="#d4a843"/><rect x="0" y="23" width="34" height="4" rx="2" fill="#d4a843"/><rect x="0" y="30" width="15" height="4" rx="2" fill="#8b7fc7"/><rect x="19" y="30" width="15" height="4" rx="2" fill="#8b7fc7"/><rect x="0" y="37" width="15" height="4" rx="2" fill="#8b7fc7"/><rect x="19" y="37" width="15" height="4" rx="2" fill="#8b7fc7"/></svg>
+          </span>
+          <span class="gate-center">Throat</span>
+          <span class="gate-name">Gate 33 &mdash; Privacy</span>
+          <span class="gate-teaser">Withdrawing to reflect, then sharing only what is ready to be told.</span>
+          <span class="gate-more">Read the full guide <span aria-hidden="true">&rarr;</span></span>
+        </a>
+
+        <a href="gates/34.html" class="gate-card glass-card encyclopedia-card rounded-2xl p-5 sm:p-6 border border-white/10 text-left group" data-category="sacral" data-center="Sacral">
+          <span class="gate-card-top">
+            <span class="gate-number">34</span>
+            <span class="gate-glyph" aria-hidden="true">䷡</span>
+            <svg class="hexagram" width="34" height="44" viewBox="0 0 34 44" role="img" aria-label="Hexagram 34" focusable="false"><rect x="0" y="2" width="15" height="4" rx="2" fill="#8b7fc7"/><rect x="19" y="2" width="15" height="4" rx="2" fill="#8b7fc7"/><rect x="0" y="9" width="15" height="4" rx="2" fill="#8b7fc7"/><rect x="19" y="9" width="15" height="4" rx="2" fill="#8b7fc7"/><rect x="0" y="16" width="34" height="4" rx="2" fill="#d4a843"/><rect x="0" y="23" width="34" height="4" rx="2" fill="#d4a843"/><rect x="0" y="30" width="34" height="4" rx="2" fill="#d4a843"/><rect x="0" y="37" width="34" height="4" rx="2" fill="#d4a843"/></svg>
+          </span>
+          <span class="gate-center">Sacral</span>
+          <span class="gate-name">Gate 34 &mdash; Power</span>
+          <span class="gate-teaser">Pure life-force energy — power that is here to be used, not held back.</span>
+          <span class="gate-more">Read the full guide <span aria-hidden="true">&rarr;</span></span>
+        </a>
+
+        <a href="gates/35.html" class="gate-card glass-card encyclopedia-card rounded-2xl p-5 sm:p-6 border border-white/10 text-left group" data-category="throat" data-center="Throat">
+          <span class="gate-card-top">
+            <span class="gate-number">35</span>
+            <span class="gate-glyph" aria-hidden="true">䷢</span>
+            <svg class="hexagram" width="34" height="44" viewBox="0 0 34 44" role="img" aria-label="Hexagram 35" focusable="false"><rect x="0" y="2" width="34" height="4" rx="2" fill="#d4a843"/><rect x="0" y="9" width="15" height="4" rx="2" fill="#8b7fc7"/><rect x="19" y="9" width="15" height="4" rx="2" fill="#8b7fc7"/><rect x="0" y="16" width="34" height="4" rx="2" fill="#d4a843"/><rect x="0" y="23" width="15" height="4" rx="2" fill="#8b7fc7"/><rect x="19" y="23" width="15" height="4" rx="2" fill="#8b7fc7"/><rect x="0" y="30" width="15" height="4" rx="2" fill="#8b7fc7"/><rect x="19" y="30" width="15" height="4" rx="2" fill="#8b7fc7"/><rect x="0" y="37" width="15" height="4" rx="2" fill="#8b7fc7"/><rect x="19" y="37" width="15" height="4" rx="2" fill="#8b7fc7"/></svg>
+          </span>
+          <span class="gate-center">Throat</span>
+          <span class="gate-name">Gate 35 &mdash; Change</span>
+          <span class="gate-teaser">A hunger for new experiences — and for the change they bring.</span>
+          <span class="gate-more">Read the full guide <span aria-hidden="true">&rarr;</span></span>
+        </a>
+
+        <a href="gates/36.html" class="gate-card glass-card encyclopedia-card rounded-2xl p-5 sm:p-6 border border-white/10 text-left group" data-category="solar-plexus" data-center="Solar Plexus">
+          <span class="gate-card-top">
+            <span class="gate-number">36</span>
+            <span class="gate-glyph" aria-hidden="true">䷣</span>
+            <svg class="hexagram" width="34" height="44" viewBox="0 0 34 44" role="img" aria-label="Hexagram 36" focusable="false"><rect x="0" y="2" width="15" height="4" rx="2" fill="#8b7fc7"/><rect x="19" y="2" width="15" height="4" rx="2" fill="#8b7fc7"/><rect x="0" y="9" width="15" height="4" rx="2" fill="#8b7fc7"/><rect x="19" y="9" width="15" height="4" rx="2" fill="#8b7fc7"/><rect x="0" y="16" width="15" height="4" rx="2" fill="#8b7fc7"/><rect x="19" y="16" width="15" height="4" rx="2" fill="#8b7fc7"/><rect x="0" y="23" width="34" height="4" rx="2" fill="#d4a843"/><rect x="0" y="30" width="15" height="4" rx="2" fill="#8b7fc7"/><rect x="19" y="30" width="15" height="4" rx="2" fill="#8b7fc7"/><rect x="0" y="37" width="34" height="4" rx="2" fill="#d4a843"/></svg>
+          </span>
+          <span class="gate-center">Solar Plexus</span>
+          <span class="gate-name">Gate 36 &mdash; Crisis</span>
+          <span class="gate-teaser">Feelings that rise and fall — crisis that can open the way to new experience.</span>
+          <span class="gate-more">Read the full guide <span aria-hidden="true">&rarr;</span></span>
+        </a>
+
+        <a href="gates/37.html" class="gate-card glass-card encyclopedia-card rounded-2xl p-5 sm:p-6 border border-white/10 text-left group" data-category="solar-plexus" data-center="Solar Plexus">
+          <span class="gate-card-top">
+            <span class="gate-number">37</span>
+            <span class="gate-glyph" aria-hidden="true">䷤</span>
+            <svg class="hexagram" width="34" height="44" viewBox="0 0 34 44" role="img" aria-label="Hexagram 37" focusable="false"><rect x="0" y="2" width="34" height="4" rx="2" fill="#d4a843"/><rect x="0" y="9" width="34" height="4" rx="2" fill="#d4a843"/><rect x="0" y="16" width="15" height="4" rx="2" fill="#8b7fc7"/><rect x="19" y="16" width="15" height="4" rx="2" fill="#8b7fc7"/><rect x="0" y="23" width="15" height="4" rx="2" fill="#8b7fc7"/><rect x="19" y="23" width="15" height="4" rx="2" fill="#8b7fc7"/><rect x="0" y="30" width="34" height="4" rx="2" fill="#d4a843"/><rect x="0" y="37" width="15" height="4" rx="2" fill="#8b7fc7"/><rect x="19" y="37" width="15" height="4" rx="2" fill="#8b7fc7"/></svg>
+          </span>
+          <span class="gate-center">Solar Plexus</span>
+          <span class="gate-name">Gate 37 &mdash; Friendship</span>
+          <span class="gate-teaser">The warmth of family and friendship — belonging built on care.</span>
+          <span class="gate-more">Read the full guide <span aria-hidden="true">&rarr;</span></span>
+        </a>
+
+        <a href="gates/38.html" class="gate-card glass-card encyclopedia-card rounded-2xl p-5 sm:p-6 border border-white/10 text-left group" data-category="root" data-center="Root">
+          <span class="gate-card-top">
+            <span class="gate-number">38</span>
+            <span class="gate-glyph" aria-hidden="true">䷥</span>
+            <svg class="hexagram" width="34" height="44" viewBox="0 0 34 44" role="img" aria-label="Hexagram 38" focusable="false"><rect x="0" y="2" width="34" height="4" rx="2" fill="#d4a843"/><rect x="0" y="9" width="15" height="4" rx="2" fill="#8b7fc7"/><rect x="19" y="9" width="15" height="4" rx="2" fill="#8b7fc7"/><rect x="0" y="16" width="34" height="4" rx="2" fill="#d4a843"/><rect x="0" y="23" width="15" height="4" rx="2" fill="#8b7fc7"/><rect x="19" y="23" width="15" height="4" rx="2" fill="#8b7fc7"/><rect x="0" y="30" width="34" height="4" rx="2" fill="#d4a843"/><rect x="0" y="37" width="34" height="4" rx="2" fill="#d4a843"/></svg>
+          </span>
+          <span class="gate-center">Root</span>
+          <span class="gate-name">Gate 38 &mdash; The Fighter</span>
+          <span class="gate-teaser">Standing up for what matters — fighting for purpose, not for a fight.</span>
+          <span class="gate-more">Read the full guide <span aria-hidden="true">&rarr;</span></span>
+        </a>
+
+        <a href="gates/39.html" class="gate-card glass-card encyclopedia-card rounded-2xl p-5 sm:p-6 border border-white/10 text-left group" data-category="root" data-center="Root">
+          <span class="gate-card-top">
+            <span class="gate-number">39</span>
+            <span class="gate-glyph" aria-hidden="true">䷦</span>
+            <svg class="hexagram" width="34" height="44" viewBox="0 0 34 44" role="img" aria-label="Hexagram 39" focusable="false"><rect x="0" y="2" width="15" height="4" rx="2" fill="#8b7fc7"/><rect x="19" y="2" width="15" height="4" rx="2" fill="#8b7fc7"/><rect x="0" y="9" width="34" height="4" rx="2" fill="#d4a843"/><rect x="0" y="16" width="15" height="4" rx="2" fill="#8b7fc7"/><rect x="19" y="16" width="15" height="4" rx="2" fill="#8b7fc7"/><rect x="0" y="23" width="34" height="4" rx="2" fill="#d4a843"/><rect x="0" y="30" width="15" height="4" rx="2" fill="#8b7fc7"/><rect x="19" y="30" width="15" height="4" rx="2" fill="#8b7fc7"/><rect x="0" y="37" width="15" height="4" rx="2" fill="#8b7fc7"/><rect x="19" y="37" width="15" height="4" rx="2" fill="#8b7fc7"/></svg>
+          </span>
+          <span class="gate-center">Root</span>
+          <span class="gate-name">Gate 39 &mdash; Provocation</span>
+          <span class="gate-teaser">The push that wakes others up — provoking feeling so something moves.</span>
+          <span class="gate-more">Read the full guide <span aria-hidden="true">&rarr;</span></span>
+        </a>
+
+        <a href="gates/40.html" class="gate-card glass-card encyclopedia-card rounded-2xl p-5 sm:p-6 border border-white/10 text-left group" data-category="heart" data-center="Heart">
+          <span class="gate-card-top">
+            <span class="gate-number">40</span>
+            <span class="gate-glyph" aria-hidden="true">䷧</span>
+            <svg class="hexagram" width="34" height="44" viewBox="0 0 34 44" role="img" aria-label="Hexagram 40" focusable="false"><rect x="0" y="2" width="15" height="4" rx="2" fill="#8b7fc7"/><rect x="19" y="2" width="15" height="4" rx="2" fill="#8b7fc7"/><rect x="0" y="9" width="15" height="4" rx="2" fill="#8b7fc7"/><rect x="19" y="9" width="15" height="4" rx="2" fill="#8b7fc7"/><rect x="0" y="16" width="34" height="4" rx="2" fill="#d4a843"/><rect x="0" y="23" width="15" height="4" rx="2" fill="#8b7fc7"/><rect x="19" y="23" width="15" height="4" rx="2" fill="#8b7fc7"/><rect x="0" y="30" width="34" height="4" rx="2" fill="#d4a843"/><rect x="0" y="37" width="15" height="4" rx="2" fill="#8b7fc7"/><rect x="19" y="37" width="15" height="4" rx="2" fill="#8b7fc7"/></svg>
+          </span>
+          <span class="gate-center">Heart</span>
+          <span class="gate-name">Gate 40 &mdash; Aloneness</span>
+          <span class="gate-teaser">Needing time alone to rest, recover and be yourself again.</span>
+          <span class="gate-more">Read the full guide <span aria-hidden="true">&rarr;</span></span>
+        </a>
+
+        <a href="gates/41.html" class="gate-card glass-card encyclopedia-card rounded-2xl p-5 sm:p-6 border border-white/10 text-left group" data-category="root" data-center="Root">
+          <span class="gate-card-top">
+            <span class="gate-number">41</span>
+            <span class="gate-glyph" aria-hidden="true">䷨</span>
+            <svg class="hexagram" width="34" height="44" viewBox="0 0 34 44" role="img" aria-label="Hexagram 41" focusable="false"><rect x="0" y="2" width="34" height="4" rx="2" fill="#d4a843"/><rect x="0" y="9" width="15" height="4" rx="2" fill="#8b7fc7"/><rect x="19" y="9" width="15" height="4" rx="2" fill="#8b7fc7"/><rect x="0" y="16" width="15" height="4" rx="2" fill="#8b7fc7"/><rect x="19" y="16" width="15" height="4" rx="2" fill="#8b7fc7"/><rect x="0" y="23" width="15" height="4" rx="2" fill="#8b7fc7"/><rect x="19" y="23" width="15" height="4" rx="2" fill="#8b7fc7"/><rect x="0" y="30" width="34" height="4" rx="2" fill="#d4a843"/><rect x="0" y="37" width="34" height="4" rx="2" fill="#d4a843"/></svg>
+          </span>
+          <span class="gate-center">Root</span>
+          <span class="gate-name">Gate 41 &mdash; Contraction</span>
+          <span class="gate-teaser">A dream or fantasy waiting for its moment — the seed of a new cycle.</span>
+          <span class="gate-more">Read the full guide <span aria-hidden="true">&rarr;</span></span>
+        </a>
+
+        <a href="gates/42.html" class="gate-card glass-card encyclopedia-card rounded-2xl p-5 sm:p-6 border border-white/10 text-left group" data-category="sacral" data-center="Sacral">
+          <span class="gate-card-top">
+            <span class="gate-number">42</span>
+            <span class="gate-glyph" aria-hidden="true">䷩</span>
+            <svg class="hexagram" width="34" height="44" viewBox="0 0 34 44" role="img" aria-label="Hexagram 42" focusable="false"><rect x="0" y="2" width="34" height="4" rx="2" fill="#d4a843"/><rect x="0" y="9" width="34" height="4" rx="2" fill="#d4a843"/><rect x="0" y="16" width="15" height="4" rx="2" fill="#8b7fc7"/><rect x="19" y="16" width="15" height="4" rx="2" fill="#8b7fc7"/><rect x="0" y="23" width="15" height="4" rx="2" fill="#8b7fc7"/><rect x="19" y="23" width="15" height="4" rx="2" fill="#8b7fc7"/><rect x="0" y="30" width="15" height="4" rx="2" fill="#8b7fc7"/><rect x="19" y="30" width="15" height="4" rx="2" fill="#8b7fc7"/><rect x="0" y="37" width="34" height="4" rx="2" fill="#d4a843"/></svg>
+          </span>
+          <span class="gate-center">Sacral</span>
+          <span class="gate-name">Gate 42 &mdash; Growth</span>
+          <span class="gate-teaser">Finishing what you start, so a cycle can close and growth can land.</span>
+          <span class="gate-more">Read the full guide <span aria-hidden="true">&rarr;</span></span>
+        </a>
+
+        <a href="gates/43.html" class="gate-card glass-card encyclopedia-card rounded-2xl p-5 sm:p-6 border border-white/10 text-left group" data-category="ajna" data-center="Ajna">
+          <span class="gate-card-top">
+            <span class="gate-number">43</span>
+            <span class="gate-glyph" aria-hidden="true">䷪</span>
+            <svg class="hexagram" width="34" height="44" viewBox="0 0 34 44" role="img" aria-label="Hexagram 43" focusable="false"><rect x="0" y="2" width="15" height="4" rx="2" fill="#8b7fc7"/><rect x="19" y="2" width="15" height="4" rx="2" fill="#8b7fc7"/><rect x="0" y="9" width="34" height="4" rx="2" fill="#d4a843"/><rect x="0" y="16" width="34" height="4" rx="2" fill="#d4a843"/><rect x="0" y="23" width="34" height="4" rx="2" fill="#d4a843"/><rect x="0" y="30" width="34" height="4" rx="2" fill="#d4a843"/><rect x="0" y="37" width="34" height="4" rx="2" fill="#d4a843"/></svg>
+          </span>
+          <span class="gate-center">Ajna</span>
+          <span class="gate-name">Gate 43 &mdash; Insight</span>
+          <span class="gate-teaser">A sudden inner knowing that breaks through — before words can catch it.</span>
+          <span class="gate-more">Read the full guide <span aria-hidden="true">&rarr;</span></span>
+        </a>
+
+        <a href="gates/44.html" class="gate-card glass-card encyclopedia-card rounded-2xl p-5 sm:p-6 border border-white/10 text-left group" data-category="spleen" data-center="Spleen">
+          <span class="gate-card-top">
+            <span class="gate-number">44</span>
+            <span class="gate-glyph" aria-hidden="true">䷫</span>
+            <svg class="hexagram" width="34" height="44" viewBox="0 0 34 44" role="img" aria-label="Hexagram 44" focusable="false"><rect x="0" y="2" width="34" height="4" rx="2" fill="#d4a843"/><rect x="0" y="9" width="34" height="4" rx="2" fill="#d4a843"/><rect x="0" y="16" width="34" height="4" rx="2" fill="#d4a843"/><rect x="0" y="23" width="34" height="4" rx="2" fill="#d4a843"/><rect x="0" y="30" width="34" height="4" rx="2" fill="#d4a843"/><rect x="0" y="37" width="15" height="4" rx="2" fill="#8b7fc7"/><rect x="19" y="37" width="15" height="4" rx="2" fill="#8b7fc7"/></svg>
+          </span>
+          <span class="gate-center">Spleen</span>
+          <span class="gate-name">Gate 44 &mdash; Alertness</span>
+          <span class="gate-teaser">A sharp nose for people and patterns — sensing what is coming.</span>
+          <span class="gate-more">Read the full guide <span aria-hidden="true">&rarr;</span></span>
+        </a>
+
+        <a href="gates/45.html" class="gate-card glass-card encyclopedia-card rounded-2xl p-5 sm:p-6 border border-white/10 text-left group" data-category="throat" data-center="Throat">
+          <span class="gate-card-top">
+            <span class="gate-number">45</span>
+            <span class="gate-glyph" aria-hidden="true">䷬</span>
+            <svg class="hexagram" width="34" height="44" viewBox="0 0 34 44" role="img" aria-label="Hexagram 45" focusable="false"><rect x="0" y="2" width="15" height="4" rx="2" fill="#8b7fc7"/><rect x="19" y="2" width="15" height="4" rx="2" fill="#8b7fc7"/><rect x="0" y="9" width="15" height="4" rx="2" fill="#8b7fc7"/><rect x="19" y="9" width="15" height="4" rx="2" fill="#8b7fc7"/><rect x="0" y="16" width="15" height="4" rx="2" fill="#8b7fc7"/><rect x="19" y="16" width="15" height="4" rx="2" fill="#8b7fc7"/><rect x="0" y="23" width="15" height="4" rx="2" fill="#8b7fc7"/><rect x="19" y="23" width="15" height="4" rx="2" fill="#8b7fc7"/><rect x="0" y="30" width="34" height="4" rx="2" fill="#d4a843"/><rect x="0" y="37" width="34" height="4" rx="2" fill="#d4a843"/></svg>
+          </span>
+          <span class="gate-center">Throat</span>
+          <span class="gate-name">Gate 45 &mdash; Gatherer</span>
+          <span class="gate-teaser">Bringing people and resources together around a shared purpose.</span>
+          <span class="gate-more">Read the full guide <span aria-hidden="true">&rarr;</span></span>
+        </a>
+
+        <a href="gates/46.html" class="gate-card glass-card encyclopedia-card rounded-2xl p-5 sm:p-6 border border-white/10 text-left group" data-category="g-center" data-center="G Center">
+          <span class="gate-card-top">
+            <span class="gate-number">46</span>
+            <span class="gate-glyph" aria-hidden="true">䷭</span>
+            <svg class="hexagram" width="34" height="44" viewBox="0 0 34 44" role="img" aria-label="Hexagram 46" focusable="false"><rect x="0" y="2" width="15" height="4" rx="2" fill="#8b7fc7"/><rect x="19" y="2" width="15" height="4" rx="2" fill="#8b7fc7"/><rect x="0" y="9" width="15" height="4" rx="2" fill="#8b7fc7"/><rect x="19" y="9" width="15" height="4" rx="2" fill="#8b7fc7"/><rect x="0" y="16" width="15" height="4" rx="2" fill="#8b7fc7"/><rect x="19" y="16" width="15" height="4" rx="2" fill="#8b7fc7"/><rect x="0" y="23" width="34" height="4" rx="2" fill="#d4a843"/><rect x="0" y="30" width="34" height="4" rx="2" fill="#d4a843"/><rect x="0" y="37" width="15" height="4" rx="2" fill="#8b7fc7"/><rect x="19" y="37" width="15" height="4" rx="2" fill="#8b7fc7"/></svg>
+          </span>
+          <span class="gate-center">G Center</span>
+          <span class="gate-name">Gate 46 &mdash; Determination of the Self</span>
+          <span class="gate-teaser">Loving your body and your life exactly as they are — and living it fully.</span>
+          <span class="gate-more">Read the full guide <span aria-hidden="true">&rarr;</span></span>
+        </a>
+
+        <a href="gates/47.html" class="gate-card glass-card encyclopedia-card rounded-2xl p-5 sm:p-6 border border-white/10 text-left group" data-category="ajna" data-center="Ajna">
+          <span class="gate-card-top">
+            <span class="gate-number">47</span>
+            <span class="gate-glyph" aria-hidden="true">䷮</span>
+            <svg class="hexagram" width="34" height="44" viewBox="0 0 34 44" role="img" aria-label="Hexagram 47" focusable="false"><rect x="0" y="2" width="15" height="4" rx="2" fill="#8b7fc7"/><rect x="19" y="2" width="15" height="4" rx="2" fill="#8b7fc7"/><rect x="0" y="9" width="34" height="4" rx="2" fill="#d4a843"/><rect x="0" y="16" width="34" height="4" rx="2" fill="#d4a843"/><rect x="0" y="23" width="15" height="4" rx="2" fill="#8b7fc7"/><rect x="19" y="23" width="15" height="4" rx="2" fill="#8b7fc7"/><rect x="0" y="30" width="34" height="4" rx="2" fill="#d4a843"/><rect x="0" y="37" width="15" height="4" rx="2" fill="#8b7fc7"/><rect x="19" y="37" width="15" height="4" rx="2" fill="#8b7fc7"/></svg>
+          </span>
+          <span class="gate-center">Ajna</span>
+          <span class="gate-name">Gate 47 &mdash; Realization</span>
+          <span class="gate-teaser">Making sense of the past, so its meaning can finally land.</span>
+          <span class="gate-more">Read the full guide <span aria-hidden="true">&rarr;</span></span>
+        </a>
+
+        <a href="gates/48.html" class="gate-card glass-card encyclopedia-card rounded-2xl p-5 sm:p-6 border border-white/10 text-left group" data-category="spleen" data-center="Spleen">
+          <span class="gate-card-top">
+            <span class="gate-number">48</span>
+            <span class="gate-glyph" aria-hidden="true">䷯</span>
+            <svg class="hexagram" width="34" height="44" viewBox="0 0 34 44" role="img" aria-label="Hexagram 48" focusable="false"><rect x="0" y="2" width="15" height="4" rx="2" fill="#8b7fc7"/><rect x="19" y="2" width="15" height="4" rx="2" fill="#8b7fc7"/><rect x="0" y="9" width="34" height="4" rx="2" fill="#d4a843"/><rect x="0" y="16" width="15" height="4" rx="2" fill="#8b7fc7"/><rect x="19" y="16" width="15" height="4" rx="2" fill="#8b7fc7"/><rect x="0" y="23" width="34" height="4" rx="2" fill="#d4a843"/><rect x="0" y="30" width="34" height="4" rx="2" fill="#d4a843"/><rect x="0" y="37" width="15" height="4" rx="2" fill="#8b7fc7"/><rect x="19" y="37" width="15" height="4" rx="2" fill="#8b7fc7"/></svg>
+          </span>
+          <span class="gate-center">Spleen</span>
+          <span class="gate-name">Gate 48 &mdash; Depth</span>
+          <span class="gate-teaser">A well of knowledge that runs deep — and a fear of not knowing enough.</span>
+          <span class="gate-more">Read the full guide <span aria-hidden="true">&rarr;</span></span>
+        </a>
+
+        <a href="gates/49.html" class="gate-card glass-card encyclopedia-card rounded-2xl p-5 sm:p-6 border border-white/10 text-left group" data-category="solar-plexus" data-center="Solar Plexus">
+          <span class="gate-card-top">
+            <span class="gate-number">49</span>
+            <span class="gate-glyph" aria-hidden="true">䷰</span>
+            <svg class="hexagram" width="34" height="44" viewBox="0 0 34 44" role="img" aria-label="Hexagram 49" focusable="false"><rect x="0" y="2" width="15" height="4" rx="2" fill="#8b7fc7"/><rect x="19" y="2" width="15" height="4" rx="2" fill="#8b7fc7"/><rect x="0" y="9" width="34" height="4" rx="2" fill="#d4a843"/><rect x="0" y="16" width="34" height="4" rx="2" fill="#d4a843"/><rect x="0" y="23" width="34" height="4" rx="2" fill="#d4a843"/><rect x="0" y="30" width="15" height="4" rx="2" fill="#8b7fc7"/><rect x="19" y="30" width="15" height="4" rx="2" fill="#8b7fc7"/><rect x="0" y="37" width="34" height="4" rx="2" fill="#d4a843"/></svg>
+          </span>
+          <span class="gate-center">Solar Plexus</span>
+          <span class="gate-name">Gate 49 &mdash; Principles</span>
+          <span class="gate-teaser">Clear principles about what is fair — and a refusal to bend them.</span>
+          <span class="gate-more">Read the full guide <span aria-hidden="true">&rarr;</span></span>
+        </a>
+
+        <a href="gates/50.html" class="gate-card glass-card encyclopedia-card rounded-2xl p-5 sm:p-6 border border-white/10 text-left group" data-category="spleen" data-center="Spleen">
+          <span class="gate-card-top">
+            <span class="gate-number">50</span>
+            <span class="gate-glyph" aria-hidden="true">䷱</span>
+            <svg class="hexagram" width="34" height="44" viewBox="0 0 34 44" role="img" aria-label="Hexagram 50" focusable="false"><rect x="0" y="2" width="34" height="4" rx="2" fill="#d4a843"/><rect x="0" y="9" width="15" height="4" rx="2" fill="#8b7fc7"/><rect x="19" y="9" width="15" height="4" rx="2" fill="#8b7fc7"/><rect x="0" y="16" width="34" height="4" rx="2" fill="#d4a843"/><rect x="0" y="23" width="34" height="4" rx="2" fill="#d4a843"/><rect x="0" y="30" width="34" height="4" rx="2" fill="#d4a843"/><rect x="0" y="37" width="15" height="4" rx="2" fill="#8b7fc7"/><rect x="19" y="37" width="15" height="4" rx="2" fill="#8b7fc7"/></svg>
+          </span>
+          <span class="gate-center">Spleen</span>
+          <span class="gate-name">Gate 50 &mdash; Values</span>
+          <span class="gate-teaser">The values that hold a community together — and keep its people safe.</span>
+          <span class="gate-more">Read the full guide <span aria-hidden="true">&rarr;</span></span>
+        </a>
+
+        <a href="gates/51.html" class="gate-card glass-card encyclopedia-card rounded-2xl p-5 sm:p-6 border border-white/10 text-left group" data-category="heart" data-center="Heart">
+          <span class="gate-card-top">
+            <span class="gate-number">51</span>
+            <span class="gate-glyph" aria-hidden="true">䷲</span>
+            <svg class="hexagram" width="34" height="44" viewBox="0 0 34 44" role="img" aria-label="Hexagram 51" focusable="false"><rect x="0" y="2" width="15" height="4" rx="2" fill="#8b7fc7"/><rect x="19" y="2" width="15" height="4" rx="2" fill="#8b7fc7"/><rect x="0" y="9" width="15" height="4" rx="2" fill="#8b7fc7"/><rect x="19" y="9" width="15" height="4" rx="2" fill="#8b7fc7"/><rect x="0" y="16" width="34" height="4" rx="2" fill="#d4a843"/><rect x="0" y="23" width="15" height="4" rx="2" fill="#8b7fc7"/><rect x="19" y="23" width="15" height="4" rx="2" fill="#8b7fc7"/><rect x="0" y="30" width="15" height="4" rx="2" fill="#8b7fc7"/><rect x="19" y="30" width="15" height="4" rx="2" fill="#8b7fc7"/><rect x="0" y="37" width="34" height="4" rx="2" fill="#d4a843"/></svg>
+          </span>
+          <span class="gate-center">Heart</span>
+          <span class="gate-name">Gate 51 &mdash; Shock</span>
+          <span class="gate-teaser">A wake-up shock that shakes things loose — and starts something new.</span>
+          <span class="gate-more">Read the full guide <span aria-hidden="true">&rarr;</span></span>
+        </a>
+
+        <a href="gates/52.html" class="gate-card glass-card encyclopedia-card rounded-2xl p-5 sm:p-6 border border-white/10 text-left group" data-category="root" data-center="Root">
+          <span class="gate-card-top">
+            <span class="gate-number">52</span>
+            <span class="gate-glyph" aria-hidden="true">䷳</span>
+            <svg class="hexagram" width="34" height="44" viewBox="0 0 34 44" role="img" aria-label="Hexagram 52" focusable="false"><rect x="0" y="2" width="34" height="4" rx="2" fill="#d4a843"/><rect x="0" y="9" width="15" height="4" rx="2" fill="#8b7fc7"/><rect x="19" y="9" width="15" height="4" rx="2" fill="#8b7fc7"/><rect x="0" y="16" width="15" height="4" rx="2" fill="#8b7fc7"/><rect x="19" y="16" width="15" height="4" rx="2" fill="#8b7fc7"/><rect x="0" y="23" width="34" height="4" rx="2" fill="#d4a843"/><rect x="0" y="30" width="15" height="4" rx="2" fill="#8b7fc7"/><rect x="19" y="30" width="15" height="4" rx="2" fill="#8b7fc7"/><rect x="0" y="37" width="15" height="4" rx="2" fill="#8b7fc7"/><rect x="19" y="37" width="15" height="4" rx="2" fill="#8b7fc7"/></svg>
+          </span>
+          <span class="gate-center">Root</span>
+          <span class="gate-name">Gate 52 &mdash; Stillness</span>
+          <span class="gate-teaser">The power of sitting still — focused, calm, and under no pressure.</span>
+          <span class="gate-more">Read the full guide <span aria-hidden="true">&rarr;</span></span>
+        </a>
+
+        <a href="gates/53.html" class="gate-card glass-card encyclopedia-card rounded-2xl p-5 sm:p-6 border border-white/10 text-left group" data-category="root" data-center="Root">
+          <span class="gate-card-top">
+            <span class="gate-number">53</span>
+            <span class="gate-glyph" aria-hidden="true">䷴</span>
+            <svg class="hexagram" width="34" height="44" viewBox="0 0 34 44" role="img" aria-label="Hexagram 53" focusable="false"><rect x="0" y="2" width="34" height="4" rx="2" fill="#d4a843"/><rect x="0" y="9" width="34" height="4" rx="2" fill="#d4a843"/><rect x="0" y="16" width="15" height="4" rx="2" fill="#8b7fc7"/><rect x="19" y="16" width="15" height="4" rx="2" fill="#8b7fc7"/><rect x="0" y="23" width="34" height="4" rx="2" fill="#d4a843"/><rect x="0" y="30" width="15" height="4" rx="2" fill="#8b7fc7"/><rect x="19" y="30" width="15" height="4" rx="2" fill="#8b7fc7"/><rect x="0" y="37" width="15" height="4" rx="2" fill="#8b7fc7"/><rect x="19" y="37" width="15" height="4" rx="2" fill="#8b7fc7"/></svg>
+          </span>
+          <span class="gate-center">Root</span>
+          <span class="gate-name">Gate 53 &mdash; Beginnings</span>
+          <span class="gate-teaser">The pressure to start — a new cycle beginning, ready or not.</span>
+          <span class="gate-more">Read the full guide <span aria-hidden="true">&rarr;</span></span>
+        </a>
+
+        <a href="gates/54.html" class="gate-card glass-card encyclopedia-card rounded-2xl p-5 sm:p-6 border border-white/10 text-left group" data-category="root" data-center="Root">
+          <span class="gate-card-top">
+            <span class="gate-number">54</span>
+            <span class="gate-glyph" aria-hidden="true">䷵</span>
+            <svg class="hexagram" width="34" height="44" viewBox="0 0 34 44" role="img" aria-label="Hexagram 54" focusable="false"><rect x="0" y="2" width="15" height="4" rx="2" fill="#8b7fc7"/><rect x="19" y="2" width="15" height="4" rx="2" fill="#8b7fc7"/><rect x="0" y="9" width="15" height="4" rx="2" fill="#8b7fc7"/><rect x="19" y="9" width="15" height="4" rx="2" fill="#8b7fc7"/><rect x="0" y="16" width="34" height="4" rx="2" fill="#d4a843"/><rect x="0" y="23" width="15" height="4" rx="2" fill="#8b7fc7"/><rect x="19" y="23" width="15" height="4" rx="2" fill="#8b7fc7"/><rect x="0" y="30" width="34" height="4" rx="2" fill="#d4a843"/><rect x="0" y="37" width="34" height="4" rx="2" fill="#d4a843"/></svg>
+          </span>
+          <span class="gate-center">Root</span>
+          <span class="gate-name">Gate 54 &mdash; Ambition</span>
+          <span class="gate-teaser">The drive to rise, transform and make your mark on the world.</span>
+          <span class="gate-more">Read the full guide <span aria-hidden="true">&rarr;</span></span>
+        </a>
+
+        <a href="gates/55.html" class="gate-card glass-card encyclopedia-card rounded-2xl p-5 sm:p-6 border border-white/10 text-left group" data-category="solar-plexus" data-center="Solar Plexus">
+          <span class="gate-card-top">
+            <span class="gate-number">55</span>
+            <span class="gate-glyph" aria-hidden="true">䷶</span>
+            <svg class="hexagram" width="34" height="44" viewBox="0 0 34 44" role="img" aria-label="Hexagram 55" focusable="false"><rect x="0" y="2" width="15" height="4" rx="2" fill="#8b7fc7"/><rect x="19" y="2" width="15" height="4" rx="2" fill="#8b7fc7"/><rect x="0" y="9" width="15" height="4" rx="2" fill="#8b7fc7"/><rect x="19" y="9" width="15" height="4" rx="2" fill="#8b7fc7"/><rect x="0" y="16" width="34" height="4" rx="2" fill="#d4a843"/><rect x="0" y="23" width="34" height="4" rx="2" fill="#d4a843"/><rect x="0" y="30" width="15" height="4" rx="2" fill="#8b7fc7"/><rect x="19" y="30" width="15" height="4" rx="2" fill="#8b7fc7"/><rect x="0" y="37" width="34" height="4" rx="2" fill="#d4a843"/></svg>
+          </span>
+          <span class="gate-center">Solar Plexus</span>
+          <span class="gate-name">Gate 55 &mdash; Spirit</span>
+          <span class="gate-teaser">Emotional spirit — feeling deeply, and trusting the mood will turn.</span>
+          <span class="gate-more">Read the full guide <span aria-hidden="true">&rarr;</span></span>
+        </a>
+
+        <a href="gates/56.html" class="gate-card glass-card encyclopedia-card rounded-2xl p-5 sm:p-6 border border-white/10 text-left group" data-category="throat" data-center="Throat">
+          <span class="gate-card-top">
+            <span class="gate-number">56</span>
+            <span class="gate-glyph" aria-hidden="true">䷷</span>
+            <svg class="hexagram" width="34" height="44" viewBox="0 0 34 44" role="img" aria-label="Hexagram 56" focusable="false"><rect x="0" y="2" width="34" height="4" rx="2" fill="#d4a843"/><rect x="0" y="9" width="15" height="4" rx="2" fill="#8b7fc7"/><rect x="19" y="9" width="15" height="4" rx="2" fill="#8b7fc7"/><rect x="0" y="16" width="34" height="4" rx="2" fill="#d4a843"/><rect x="0" y="23" width="34" height="4" rx="2" fill="#d4a843"/><rect x="0" y="30" width="15" height="4" rx="2" fill="#8b7fc7"/><rect x="19" y="30" width="15" height="4" rx="2" fill="#8b7fc7"/><rect x="0" y="37" width="15" height="4" rx="2" fill="#8b7fc7"/><rect x="19" y="37" width="15" height="4" rx="2" fill="#8b7fc7"/></svg>
+          </span>
+          <span class="gate-center">Throat</span>
+          <span class="gate-name">Gate 56 &mdash; Stimulation</span>
+          <span class="gate-teaser">Stories that spark life — sharing experience so others feel it too.</span>
+          <span class="gate-more">Read the full guide <span aria-hidden="true">&rarr;</span></span>
+        </a>
+
+        <a href="gates/57.html" class="gate-card glass-card encyclopedia-card rounded-2xl p-5 sm:p-6 border border-white/10 text-left group" data-category="spleen" data-center="Spleen">
+          <span class="gate-card-top">
+            <span class="gate-number">57</span>
+            <span class="gate-glyph" aria-hidden="true">䷸</span>
+            <svg class="hexagram" width="34" height="44" viewBox="0 0 34 44" role="img" aria-label="Hexagram 57" focusable="false"><rect x="0" y="2" width="34" height="4" rx="2" fill="#d4a843"/><rect x="0" y="9" width="34" height="4" rx="2" fill="#d4a843"/><rect x="0" y="16" width="15" height="4" rx="2" fill="#8b7fc7"/><rect x="19" y="16" width="15" height="4" rx="2" fill="#8b7fc7"/><rect x="0" y="23" width="34" height="4" rx="2" fill="#d4a843"/><rect x="0" y="30" width="34" height="4" rx="2" fill="#d4a843"/><rect x="0" y="37" width="15" height="4" rx="2" fill="#8b7fc7"/><rect x="19" y="37" width="15" height="4" rx="2" fill="#8b7fc7"/></svg>
+          </span>
+          <span class="gate-center">Spleen</span>
+          <span class="gate-name">Gate 57 &mdash; Intuition</span>
+          <span class="gate-teaser">A quiet, instant knowing in the body — hearing what is really there.</span>
+          <span class="gate-more">Read the full guide <span aria-hidden="true">&rarr;</span></span>
+        </a>
+
+        <a href="gates/58.html" class="gate-card glass-card encyclopedia-card rounded-2xl p-5 sm:p-6 border border-white/10 text-left group" data-category="root" data-center="Root">
+          <span class="gate-card-top">
+            <span class="gate-number">58</span>
+            <span class="gate-glyph" aria-hidden="true">䷹</span>
+            <svg class="hexagram" width="34" height="44" viewBox="0 0 34 44" role="img" aria-label="Hexagram 58" focusable="false"><rect x="0" y="2" width="15" height="4" rx="2" fill="#8b7fc7"/><rect x="19" y="2" width="15" height="4" rx="2" fill="#8b7fc7"/><rect x="0" y="9" width="34" height="4" rx="2" fill="#d4a843"/><rect x="0" y="16" width="34" height="4" rx="2" fill="#d4a843"/><rect x="0" y="23" width="15" height="4" rx="2" fill="#8b7fc7"/><rect x="19" y="23" width="15" height="4" rx="2" fill="#8b7fc7"/><rect x="0" y="30" width="34" height="4" rx="2" fill="#d4a843"/><rect x="0" y="37" width="34" height="4" rx="2" fill="#d4a843"/></svg>
+          </span>
+          <span class="gate-center">Root</span>
+          <span class="gate-name">Gate 58 &mdash; Joy</span>
+          <span class="gate-teaser">The joy of being alive — and the push to make life better.</span>
+          <span class="gate-more">Read the full guide <span aria-hidden="true">&rarr;</span></span>
+        </a>
+
+        <a href="gates/59.html" class="gate-card glass-card encyclopedia-card rounded-2xl p-5 sm:p-6 border border-white/10 text-left group" data-category="sacral" data-center="Sacral">
+          <span class="gate-card-top">
+            <span class="gate-number">59</span>
+            <span class="gate-glyph" aria-hidden="true">䷺</span>
+            <svg class="hexagram" width="34" height="44" viewBox="0 0 34 44" role="img" aria-label="Hexagram 59" focusable="false"><rect x="0" y="2" width="34" height="4" rx="2" fill="#d4a843"/><rect x="0" y="9" width="34" height="4" rx="2" fill="#d4a843"/><rect x="0" y="16" width="15" height="4" rx="2" fill="#8b7fc7"/><rect x="19" y="16" width="15" height="4" rx="2" fill="#8b7fc7"/><rect x="0" y="23" width="15" height="4" rx="2" fill="#8b7fc7"/><rect x="19" y="23" width="15" height="4" rx="2" fill="#8b7fc7"/><rect x="0" y="30" width="34" height="4" rx="2" fill="#d4a843"/><rect x="0" y="37" width="15" height="4" rx="2" fill="#8b7fc7"/><rect x="19" y="37" width="15" height="4" rx="2" fill="#8b7fc7"/></svg>
+          </span>
+          <span class="gate-center">Sacral</span>
+          <span class="gate-name">Gate 59 &mdash; Sexuality</span>
+          <span class="gate-teaser">The pull toward closeness and bonding — breaking down the walls between people.</span>
+          <span class="gate-more">Read the full guide <span aria-hidden="true">&rarr;</span></span>
+        </a>
+
+        <a href="gates/60.html" class="gate-card glass-card encyclopedia-card rounded-2xl p-5 sm:p-6 border border-white/10 text-left group" data-category="root" data-center="Root">
+          <span class="gate-card-top">
+            <span class="gate-number">60</span>
+            <span class="gate-glyph" aria-hidden="true">䷻</span>
+            <svg class="hexagram" width="34" height="44" viewBox="0 0 34 44" role="img" aria-label="Hexagram 60" focusable="false"><rect x="0" y="2" width="15" height="4" rx="2" fill="#8b7fc7"/><rect x="19" y="2" width="15" height="4" rx="2" fill="#8b7fc7"/><rect x="0" y="9" width="34" height="4" rx="2" fill="#d4a843"/><rect x="0" y="16" width="15" height="4" rx="2" fill="#8b7fc7"/><rect x="19" y="16" width="15" height="4" rx="2" fill="#8b7fc7"/><rect x="0" y="23" width="15" height="4" rx="2" fill="#8b7fc7"/><rect x="19" y="23" width="15" height="4" rx="2" fill="#8b7fc7"/><rect x="0" y="30" width="34" height="4" rx="2" fill="#d4a843"/><rect x="0" y="37" width="34" height="4" rx="2" fill="#d4a843"/></svg>
+          </span>
+          <span class="gate-center">Root</span>
+          <span class="gate-name">Gate 60 &mdash; Limitation</span>
+          <span class="gate-teaser">Accepting what cannot change — and finding freedom inside the limit.</span>
+          <span class="gate-more">Read the full guide <span aria-hidden="true">&rarr;</span></span>
+        </a>
+
+        <a href="gates/61.html" class="gate-card glass-card encyclopedia-card rounded-2xl p-5 sm:p-6 border border-white/10 text-left group" data-category="head" data-center="Head">
+          <span class="gate-card-top">
+            <span class="gate-number">61</span>
+            <span class="gate-glyph" aria-hidden="true">䷼</span>
+            <svg class="hexagram" width="34" height="44" viewBox="0 0 34 44" role="img" aria-label="Hexagram 61" focusable="false"><rect x="0" y="2" width="34" height="4" rx="2" fill="#d4a843"/><rect x="0" y="9" width="34" height="4" rx="2" fill="#d4a843"/><rect x="0" y="16" width="15" height="4" rx="2" fill="#8b7fc7"/><rect x="19" y="16" width="15" height="4" rx="2" fill="#8b7fc7"/><rect x="0" y="23" width="15" height="4" rx="2" fill="#8b7fc7"/><rect x="19" y="23" width="15" height="4" rx="2" fill="#8b7fc7"/><rect x="0" y="30" width="34" height="4" rx="2" fill="#d4a843"/><rect x="0" y="37" width="34" height="4" rx="2" fill="#d4a843"/></svg>
+          </span>
+          <span class="gate-center">Head</span>
+          <span class="gate-name">Gate 61 &mdash; Inner Truth</span>
+          <span class="gate-teaser">The pressure to know the mystery — a question that will not let go.</span>
+          <span class="gate-more">Read the full guide <span aria-hidden="true">&rarr;</span></span>
+        </a>
+
+        <a href="gates/62.html" class="gate-card glass-card encyclopedia-card rounded-2xl p-5 sm:p-6 border border-white/10 text-left group" data-category="throat" data-center="Throat">
+          <span class="gate-card-top">
+            <span class="gate-number">62</span>
+            <span class="gate-glyph" aria-hidden="true">䷽</span>
+            <svg class="hexagram" width="34" height="44" viewBox="0 0 34 44" role="img" aria-label="Hexagram 62" focusable="false"><rect x="0" y="2" width="15" height="4" rx="2" fill="#8b7fc7"/><rect x="19" y="2" width="15" height="4" rx="2" fill="#8b7fc7"/><rect x="0" y="9" width="15" height="4" rx="2" fill="#8b7fc7"/><rect x="19" y="9" width="15" height="4" rx="2" fill="#8b7fc7"/><rect x="0" y="16" width="34" height="4" rx="2" fill="#d4a843"/><rect x="0" y="23" width="34" height="4" rx="2" fill="#d4a843"/><rect x="0" y="30" width="15" height="4" rx="2" fill="#8b7fc7"/><rect x="19" y="30" width="15" height="4" rx="2" fill="#8b7fc7"/><rect x="0" y="37" width="15" height="4" rx="2" fill="#8b7fc7"/><rect x="19" y="37" width="15" height="4" rx="2" fill="#8b7fc7"/></svg>
+          </span>
+          <span class="gate-center">Throat</span>
+          <span class="gate-name">Gate 62 &mdash; Details</span>
+          <span class="gate-teaser">Naming the facts, precisely — so the detail can be understood.</span>
+          <span class="gate-more">Read the full guide <span aria-hidden="true">&rarr;</span></span>
+        </a>
+
+        <a href="gates/63.html" class="gate-card glass-card encyclopedia-card rounded-2xl p-5 sm:p-6 border border-white/10 text-left group" data-category="head" data-center="Head">
+          <span class="gate-card-top">
+            <span class="gate-number">63</span>
+            <span class="gate-glyph" aria-hidden="true">䷾</span>
+            <svg class="hexagram" width="34" height="44" viewBox="0 0 34 44" role="img" aria-label="Hexagram 63" focusable="false"><rect x="0" y="2" width="15" height="4" rx="2" fill="#8b7fc7"/><rect x="19" y="2" width="15" height="4" rx="2" fill="#8b7fc7"/><rect x="0" y="9" width="34" height="4" rx="2" fill="#d4a843"/><rect x="0" y="16" width="15" height="4" rx="2" fill="#8b7fc7"/><rect x="19" y="16" width="15" height="4" rx="2" fill="#8b7fc7"/><rect x="0" y="23" width="34" height="4" rx="2" fill="#d4a843"/><rect x="0" y="30" width="15" height="4" rx="2" fill="#8b7fc7"/><rect x="19" y="30" width="15" height="4" rx="2" fill="#8b7fc7"/><rect x="0" y="37" width="34" height="4" rx="2" fill="#d4a843"/></svg>
+          </span>
+          <span class="gate-center">Head</span>
+          <span class="gate-name">Gate 63 &mdash; Doubt</span>
+          <span class="gate-teaser">Asking the hard questions — doubt that pushes toward proof.</span>
+          <span class="gate-more">Read the full guide <span aria-hidden="true">&rarr;</span></span>
+        </a>
+
+        <a href="gates/64.html" class="gate-card glass-card encyclopedia-card rounded-2xl p-5 sm:p-6 border border-white/10 text-left group" data-category="head" data-center="Head">
+          <span class="gate-card-top">
+            <span class="gate-number">64</span>
+            <span class="gate-glyph" aria-hidden="true">䷿</span>
+            <svg class="hexagram" width="34" height="44" viewBox="0 0 34 44" role="img" aria-label="Hexagram 64" focusable="false"><rect x="0" y="2" width="34" height="4" rx="2" fill="#d4a843"/><rect x="0" y="9" width="15" height="4" rx="2" fill="#8b7fc7"/><rect x="19" y="9" width="15" height="4" rx="2" fill="#8b7fc7"/><rect x="0" y="16" width="34" height="4" rx="2" fill="#d4a843"/><rect x="0" y="23" width="15" height="4" rx="2" fill="#8b7fc7"/><rect x="19" y="23" width="15" height="4" rx="2" fill="#8b7fc7"/><rect x="0" y="30" width="34" height="4" rx="2" fill="#d4a843"/><rect x="0" y="37" width="15" height="4" rx="2" fill="#8b7fc7"/><rect x="19" y="37" width="15" height="4" rx="2" fill="#8b7fc7"/></svg>
+          </span>
+          <span class="gate-center">Head</span>
+          <span class="gate-name">Gate 64 &mdash; Confusion</span>
+          <span class="gate-teaser">A head full of images from the past — confusion waiting to become clarity.</span>
+          <span class="gate-more">Read the full guide <span aria-hidden="true">&rarr;</span></span>
+        </a>
+      </div>
+      <p id="gate-no-results" class="text-center text-cosmic-mist py-12 px-6">No gates match that search. Try a different word, or clear the center filter.</p>
+      <p class="text-center text-slate-400 text-sm px-6 mt-12 max-w-2xl mx-auto leading-relaxed">
+        The 64 Gates come from the 64 hexagrams of the I Ching. For the classic reference, see
+        <a href="https://jovianarchive.com/pages/gates-and-hexagrams-in-human-design" target="_blank" rel="noopener noreferrer" class="text-cosmic-gold underline underline-offset-2">Jovian Archive &mdash; Gates &amp; Hexagrams</a>.
+        Hexagram diagrams on this page are original drawings in The Cosmic Mirror&rsquo;s own colours.
+      </p>
     </div>
   </section>
 
@@ -394,77 +942,55 @@
         <p class="text-cosmic-gold text-sm mb-1">The Cosmic Mirror</p>
         <p class="text-slate-400 text-xs">Human Design 1:1 Evaluations by Ambrosio</p>
       </div>
-
-      <!-- Mobile Menu Toggle -->
-      <button id="mobile-menu-toggle" class="md:hidden flex items-center gap-2 text-cosmic-gold border border-cosmic-gold/30 rounded-full px-4 py-2 text-xs uppercase tracking-wider hover:bg-cosmic-gold/5 transition-colors">
-        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
-          <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
-        </svg>
-        Menu
-      </button>
-
-      <!-- Desktop Nav -->
-      <nav class="hidden md:flex gap-6">
+      <div class="flex flex-wrap justify-center gap-x-6 gap-y-2">
         <a href="index.html" class="text-cosmic-mist hover:text-cosmic-gold transition-colors text-sm">Home</a>
         <a href="about.html" class="text-cosmic-mist hover:text-cosmic-gold transition-colors text-sm">About</a>
         <a href="services.html" class="text-cosmic-mist hover:text-cosmic-gold transition-colors text-sm">Services</a>
         <a href="resources.html" class="text-cosmic-mist hover:text-cosmic-gold transition-colors text-sm">Resources</a>
-        <a href="gates.html" class="text-cosmic-gold transition-colors text-sm">Gates</a>
+        <a href="gates.html" class="text-cosmic-gold transition-colors text-sm" aria-current="page">Gates</a>
         <a href="privacy.html" class="text-cosmic-mist hover:text-cosmic-gold transition-colors text-sm">Privacy Policy</a>
         <a href="terms.html" class="text-cosmic-mist hover:text-cosmic-gold transition-colors text-sm">Terms</a>
-      </nav>
+      </div>
     </div>
   </footer>
 
-  <script src="../js/nav.js"></script>
+  <script src="js/nav.js"></script>
   <script>
     (function () {
-      const search = document.getElementById('resource-search');
-      const filter = document.getElementById('resource-filter');
-      const cards = document.querySelectorAll('.resource-card');
+      // Working gate search + center filter (the old page's scripts pointed at
+      // search/filter elements that did not exist on this page).
+      var search = document.getElementById('gate-search');
+      var filter = document.getElementById('gate-filter');
+      var cards = document.querySelectorAll('#gates-grid .gate-card');
+      var empty = document.getElementById('gate-no-results');
       if (!search || !filter || !cards.length) return;
-
-      function matches(card, term, cat) {
-        const text = card.textContent.toLowerCase();
-        const matchesSearch = term === '' || text.includes(term.toLowerCase());
-        const matchesCat = cat === 'all' || card.dataset.category === cat;
-        return matchesSearch && matchesCat;
-      }
-
       function update() {
-        const term = search.value.trim();
-        const cat = filter.value;
-        cards.forEach(c => {
-          const show = matches(c, term, cat);
-          c.style.display = show ? '' : 'none';
+        var term = search.value.trim().toLowerCase();
+        var cat = filter.value;
+        var visible = 0;
+        cards.forEach(function (c) {
+          var text = c.textContent.toLowerCase();
+          var ok = (term === '' || text.indexOf(term) !== -1) &&
+                   (cat === 'all' || c.dataset.category === cat);
+          c.style.display = ok ? '' : 'none';
+          if (ok) visible++;
         });
+        if (empty) empty.style.display = visible === 0 ? 'block' : 'none';
       }
-
       search.addEventListener('input', update);
       filter.addEventListener('change', update);
-    })();
-  </script>
-  <script>
-    (function () {
-      const inputs = document.querySelectorAll('#gates-grid .resource-card input, #gates-grid input[type="text"]');
-      const cards = document.querySelectorAll('#gates-grid .resource-card');
-      if (!cards.length) return;
-
-      function update() {
-        const term = (document.getElementById('gate-search')?.value || '').toLowerCase();
-        const cat = document.getElementById('gate-filter')?.value || 'all';
-        cards.forEach(c => {
-          const text = c.textContent.toLowerCase();
-          const matchSearch = term === '' || text.includes(term);
-          const matchCat = cat === 'all' || c.dataset.category === cat;
-          c.style.display = (matchSearch && matchCat) ? '' : 'none';
+      // Close button for the mobile overlay (js/nav.js wires the toggle + links).
+      var closeBtn = document.getElementById('mobile-close');
+      var overlay = document.getElementById('mobile-menu-overlay');
+      var toggle = document.getElementById('menu-toggle');
+      if (closeBtn && overlay) {
+        closeBtn.addEventListener('click', function () {
+          overlay.classList.remove('opacity-100', 'pointer-events-auto');
+          overlay.classList.add('opacity-0', 'pointer-events-none');
+          overlay.setAttribute('inert', '');
+          if (toggle) toggle.setAttribute('aria-expanded', 'false');
         });
       }
-
-      const search = document.getElementById('gate-search');
-      const filter = document.getElementById('gate-filter');
-      if (search) search.addEventListener('input', update);
-      if (filter) filter.addEventListener('change', update);
     })();
   </script>
 <!-- Vercel Web Analytics -->
