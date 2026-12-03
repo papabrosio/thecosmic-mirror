@@ -1,5 +1,4 @@
 User-agent: *
 Allow: /
-Disallow: /backup/
 
 Sitemap: https://thecosmicmirror.vercel.app/sitemap.xml
